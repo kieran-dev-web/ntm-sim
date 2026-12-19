@@ -1,0 +1,2123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NTM 模拟器">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#05060a">
+<title>NTM 主题模拟器 · MiOS（单文件离线版）</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+/* NTM 主题模拟器（纯 HTML 网页版）— 移动端优先的 TRON 风格控制面板 */
+:root {
+  --bg: #04060a;
+  --panel: rgba(10, 13, 20, 0.94);
+  --line: rgba(255, 150, 50, 0.28);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --orange: #ff922b;
+  --orange2: #ffb347;
+  --cyan: #00e5ff;
+  --text: #f3ead9;
+  --dim: #8c96a2;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--bg); color: var(--text); overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+/* ---------- stage / canvas ---------- */
+#stage {
+  position: fixed; inset: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 95% at 50% 45%, #0b0f17 0%, #04060a 62%, #000 100%);
+}
+#screenWrap {
+  position: relative; background: #000;
+  width: min(100vw, calc(100vh * 854 / 480));
+  max-width: calc(100vh * 854 / 480);
+  aspect-ratio: 854 / 480;
+  container-type: size;
+  box-shadow: 0 0 0 1px rgba(255, 150, 50, 0.16), 0 0 70px rgba(255, 120, 20, 0.10);
+}
+@supports (height: 100dvh) {
+  #screenWrap { width: min(100vw, calc(100dvh * 854 / 480)); max-width: calc(100dvh * 854 / 480); }
+}
+#screen {
+  display: block; width: 100%; height: 100%;
+  background: #000;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+#bootCover {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: radial-gradient(90% 90% at 50% 50%, #0c1018 0%, #04060a 70%);
+  transition: opacity 0.45s ease; pointer-events: none;
+}
+#bootCover.hide { opacity: 0; display: none; }
+
+/* ---------- 空状态（未导入任何主题） ---------- */
+#emptyState {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(6px, 1.7cqh, 14px);
+  padding: 4cqh 5cqw; text-align: center;
+  background: radial-gradient(95% 95% at 50% 45%, #0e131d 0%, #05070c 62%, #030407 100%);
+}
+#emptyState.hide { display: none; }
+.es-kicker {
+  font-family: var(--mono); font-size: clamp(9px, 2.3cqh, 12px); letter-spacing: 0.32em;
+  color: var(--orange2); opacity: 0.85; padding-left: 0.32em;
+}
+.es-title {
+  font-size: clamp(18px, 8.6cqh, 42px); font-weight: 800; letter-spacing: 0.16em;
+  color: #fff4e2; text-shadow: 0 0 18px rgba(255, 130, 20, 0.6), 0 0 46px rgba(255, 120, 20, 0.32);
+  padding-left: 0.16em; line-height: 1.25;
+}
+.es-sub { font-size: clamp(11px, 3.4cqh, 16px); color: #b9c2ce; letter-spacing: 0.04em; }
+.es-sub b { color: var(--orange2); font-family: var(--mono); font-weight: 600; }
+.es-btn {
+  appearance: none; font-family: inherit; cursor: pointer;
+  font-size: clamp(12px, 3.8cqh, 17px); font-weight: 800; letter-spacing: 0.08em;
+  color: #170b02; background: linear-gradient(180deg, #ffa03c, #ef7a18);
+  border: 1px solid #ffc266; padding: clamp(7px, 1.9cqh, 13px) clamp(16px, 4.4cqw, 34px);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  margin-top: clamp(2px, 0.8cqh, 8px); touch-action: manipulation;
+  box-shadow: 0 0 30px rgba(255, 130, 20, 0.35);
+}
+.es-btn:active { background: linear-gradient(180deg, #ffb65c, #f58a2a); }
+@media (hover: hover) { .es-btn:hover { background: linear-gradient(180deg, #ffb65c, #f58a2a); } }
+.es-tip { font-size: clamp(10px, 2.7cqh, 13px); color: #7f8a97; line-height: 1.6; max-width: 78cqw; }
+@container (max-height: 300px) {
+  .es-tip { display: none; }
+  .es-sub { display: none; }
+}
+.bc-logo {
+  font-weight: 800; font-size: clamp(34px, 7vw, 72px); letter-spacing: 0.22em; color: #fff4e2;
+  text-shadow: 0 0 18px rgba(255, 130, 20, 0.85), 0 0 46px rgba(255, 120, 20, 0.55);
+  padding-left: 0.22em;
+}
+.bc-sub { font-family: var(--mono); font-size: clamp(9px, 1.4vw, 13px); letter-spacing: 0.42em; color: var(--orange2); padding-left: 0.42em; }
+.bc-bar { width: min(220px, 40vw); height: 2px; background: rgba(255, 255, 255, 0.10); margin-top: 12px; overflow: hidden; }
+.bc-bar i { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, transparent, var(--orange), var(--orange2), transparent); animation: bcscan 1.1s linear infinite; }
+@keyframes bcscan { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+
+#rotHint {
+  display: none; position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  z-index: 5; pointer-events: none; white-space: nowrap;
+  font-size: 11.5px; letter-spacing: 0.08em; color: rgba(255, 190, 120, 0.82);
+  padding: 6px 12px; background: rgba(6, 8, 12, 0.62); border: 1px solid rgba(255, 150, 50, 0.22);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  #rotHint { display: block; }
+}
+
+/* ---------- console handle ---------- */
+#handle {
+  position: fixed; z-index: 20;
+  right: max(8px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%);
+  appearance: none; border: 1px solid var(--line); border-radius: 3px;
+  background: rgba(7, 9, 14, 0.62); color: var(--orange2);
+  font-family: inherit; font-size: 12px; letter-spacing: 0.28em;
+  writing-mode: vertical-rl; text-orientation: upright;
+  padding: 12px 7px 12px 8px; line-height: 1;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0.78; cursor: pointer; transition: opacity 0.2s, background 0.2s;
+  box-shadow: 0 0 22px rgba(255, 120, 20, 0.12);
+  touch-action: manipulation;
+}
+#handle span { display: inline-block; }
+#handle:active { background: rgba(255, 146, 43, 0.25); opacity: 1; }
+@media (hover: hover) { #handle:hover { opacity: 1; } }
+body.sheet-open #handle { opacity: 0; pointer-events: none; }
+
+/* ---------- sheet ---------- */
+#scrim {
+  position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.5);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+}
+body.sheet-open #scrim { opacity: 1; pointer-events: auto; }
+#sheet {
+  position: fixed; z-index: 40; top: 0; right: 0; height: 100%;
+  width: min(430px, 100vw);
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(11, 14, 21, 0.975), rgba(6, 8, 12, 0.985));
+  border-left: 1px solid var(--line);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  transform: translateX(104%); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); padding-right: env(safe-area-inset-right);
+  box-shadow: -18px 0 50px rgba(0, 0, 0, 0.55);
+}
+body.sheet-open #sheet { transform: translateX(0); }
+.sh-head {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 12px; border-bottom: 1px solid var(--line-soft);
+  background: linear-gradient(90deg, rgba(255, 146, 43, 0.10), transparent 70%);
+}
+.sh-title { display: flex; align-items: baseline; gap: 10px; }
+.sh-title b { font-size: 17px; font-weight: 800; letter-spacing: 0.2em; color: #fff4e2; text-shadow: 0 0 14px rgba(255, 130, 20, 0.7); }
+.sh-title span { font-size: 12px; color: var(--orange2); letter-spacing: 0.14em; }
+.ic {
+  appearance: none; background: transparent; border: 1px solid var(--line-soft); color: var(--dim);
+  width: 32px; height: 32px; border-radius: 3px; font-size: 14px; cursor: pointer; font-family: inherit;
+}
+.ic:active { color: var(--orange2); border-color: var(--line); }
+.sh-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 16px 30px; }
+body.mode-demo #manualBlk { opacity: 0.78; }
+body.mode-demo #manualBlk .blk-h::after { content: "· 点击任意控件自动接管"; color: var(--cyan); opacity: 0.75; font-weight: 400; letter-spacing: 0.04em; }
+.blk { padding: 14px 0 10px; border-bottom: 1px dashed var(--line-soft); }
+.blk:last-child { border-bottom: 0; }
+.blk-h {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; color: var(--orange2);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.blk-h .dim { color: var(--dim); font-weight: 400; letter-spacing: 0.02em; font-size: 11px; text-transform: none; }
+.row { display: flex; flex-wrap: wrap; gap: 7px; }
+.btn {
+  appearance: none; font-family: inherit; cursor: pointer;
+  background: rgba(255, 255, 255, 0.045); color: var(--text);
+  border: 1px solid rgba(255, 150, 50, 0.26);
+  padding: 10px 13px; font-size: 13px; letter-spacing: 0.04em; border-radius: 2px; white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  min-height: 40px;
+}
+.btn:active { background: rgba(255, 146, 43, 0.24); }
+.btn.on { background: linear-gradient(180deg, #ffa03c, #ef7a18); color: #170b02; font-weight: 700; border-color: #ffc266; }
+.btn.accent { border-color: rgba(0, 229, 255, 0.4); color: #d5fbff; }
+.btn.big { padding: 13px 16px; font-size: 14px; width: 100%; font-weight: 700; letter-spacing: 0.08em; }
+.btn.sm { padding: 8px 10px; font-size: 12px; min-height: 36px; }
+.btn:disabled { opacity: 0.32; cursor: default; }
+@media (hover: hover) { .btn:hover { border-color: rgba(255, 170, 80, 0.6); } }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 9px; }
+.chip {
+  appearance: none; font-family: inherit; cursor: pointer;
+  font-size: 12.5px; letter-spacing: 0.03em; padding: 8px 11px; border-radius: 2px; min-height: 36px;
+  border: 1px solid rgba(255, 150, 50, 0.22); background: rgba(255, 255, 255, 0.035); color: var(--text);
+  user-select: none; -webkit-user-select: none; transition: background 0.15s, border-color 0.15s;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.chip.on { background: linear-gradient(180deg, #ffa03c, #ef7a18); color: #170b02; font-weight: 700; border-color: #ffc266; }
+.chip.ghost { border-color: rgba(0, 229, 255, 0.34); color: #cdf7ff; }
+.chip:disabled { opacity: 0.3; cursor: default; }
+.chip small { font-size: 10px; opacity: 0.65; margin-left: 4px; letter-spacing: 0; }
+@media (hover: hover) { .chip:hover { border-color: rgba(255, 170, 80, 0.55); } }
+.chips-empty { font-size: 12px; line-height: 1.6; color: var(--dim); padding: 2px 0; }
+
+.sliders { margin: 6px 0 4px; }
+.sl { display: block; margin: 4px 0 10px; font-size: 12px; color: var(--dim); }
+.sl > span { display: flex; justify-content: space-between; letter-spacing: 0.05em; }
+.sl b { color: var(--orange2); font-family: var(--mono); font-weight: 600; font-size: 12.5px; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 2px 0 0;
+  background: transparent; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 1px;
+  background: linear-gradient(90deg, rgba(255, 146, 43, 0.85), rgba(255, 146, 43, 0.25) 60%, rgba(255, 255, 255, 0.12));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 2px;
+  background: linear-gradient(180deg, #ffb24d, #f07a1a); border: 1px solid #ffd08a;
+  box-shadow: 0 0 12px rgba(255, 130, 20, 0.55);
+}
+input[type="range"]::-moz-range-track { height: 4px; background: rgba(255, 255, 255, 0.14); }
+input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 2px; background: #ff922b; border: 1px solid #ffd08a; }
+.sub-h { font-size: 11px; color: var(--dim); letter-spacing: 0.08em; margin: 10px 0 2px; }
+.tip { font-size: 11.5px; color: var(--dim); line-height: 1.65; margin-top: 8px; }
+.tip b { color: var(--orange2); font-weight: 600; }
+.mono { font-family: var(--mono); word-break: break-all; }
+.note { margin: 0 0 6px; font-size: 12px; line-height: 1.8; color: #a9b2bf; }
+.note code { font-family: var(--mono); font-size: 11px; color: #ffc37a; }
+
+/* ---------- toast ---------- */
+#toast {
+  position: fixed; z-index: 60; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translate(-50%, 14px);
+  max-width: 86vw; padding: 10px 18px; text-align: center;
+  font-size: 13px; letter-spacing: 0.04em; color: var(--orange2);
+  background: rgba(8, 10, 14, 0.95); border: 1px solid var(--line);
+  opacity: 0; pointer-events: none; transition: opacity 0.22s, transform 0.22s;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  #sheet, #toast, #bootCover { transition: none; }
+  .bc-bar i { animation: none; width: 100%; }
+}
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="screenWrap">
+      <canvas id="screen" width="854" height="480"></canvas>
+      <div id="emptyState">
+        <div class="es-kicker">NTM1 · ABI v1 · 854 × 480</div>
+        <div class="es-title">尚未加载主题</div>
+        <div class="es-sub">导入一个 <b>.ntm</b> 主题包即可开始运行</div>
+        <button id="btnEmptyImport" class="es-btn" type="button">＋ 导入 .ntm 文件并运行</button>
+        <div class="es-tip">手机：从「文件 / iCloud / 下载」里选；电脑：可直接把 .ntm 拖进页面</div>
+      </div>
+      <div id="bootCover" class="hide">
+        <div class="bc-logo">NTM</div>
+        <div class="bc-sub">MiOS NTM SIMULATOR</div>
+        <div class="bc-bar"><i></i></div>
+      </div>
+    </div>
+    <div id="rotHint">↻ 建议横屏 · 点右侧「控制台」可导入 .ntm 或调遥测</div>
+  </div>
+
+  <button id="handle" type="button" aria-label="打开控制台"><span>控制台</span></button>
+  <div id="scrim"></div>
+
+  <aside id="sheet" aria-hidden="true">
+    <header class="sh-head">
+      <div class="sh-title"><b>NTM</b><span>模拟器 · 控制台</span></div>
+      <button id="btnClose" class="ic" type="button" aria-label="关闭">✕</button>
+    </header>
+    <div class="sh-body">
+      <section class="blk">
+        <div class="blk-h">主题包 <span class="dim">NTM1 · ABI v1 · 854×480</span></div>
+        <div class="row">
+          <button id="btnImport" class="btn accent big" type="button">＋ 导入 .ntm 文件并运行</button>
+          <input type="file" id="filePick" hidden>
+        </div>
+        <div class="tip">手机：从「文件 / iCloud / 下载」里选 <b>.ntm</b>；电脑：也可直接把 .ntm 拖进页面。导入后自动校验 NTM1 包头并立即运行；本页不内置任何主题。</div>
+        <div class="sub-h">已加载主题（本次会话）</div>
+        <div id="themeList" class="chips"></div>
+        <div id="themeMeta" class="tip mono"></div>
+      </section>
+
+      <section class="blk">
+        <div class="blk-h">运行模式 <span class="dim" id="segLabel"></span></div>
+        <div class="row">
+          <button id="btnDemo" class="btn" type="button">▶ 自动演示</button>
+          <button id="btnManual" class="btn" type="button">✋ 手动接管</button>
+          <button id="btnBoot" class="btn" type="button">↻ 重播开机</button>
+          <button id="btnFull" class="btn" type="button">⛶ 全屏</button>
+        </div>
+        <div id="modeTip" class="tip"></div>
+      </section>
+
+      <section class="blk" id="manualBlk">
+        <div class="blk-h">手动遥测 <span class="dim">也可点仪表底部 DOCK 切弹窗</span></div>
+        <div class="chips" id="stateChips"></div>
+        <div class="sliders">
+          <label class="sl"><span>速度 <b id="valSpeed">0</b> km/h</span><input id="rgSpeed" type="range" min="0" max="80" step="1" value="0"></label>
+          <label class="sl"><span>功率 <b id="valPwr">0</b> W</span><input id="rgPwr" type="range" min="-1500" max="5000" step="50" value="0"></label>
+          <label class="sl"><span>电量 <b id="valBat">76</b> %</span><input id="rgBat" type="range" min="0" max="100" step="1" value="76"></label>
+        </div>
+        <div class="sub-h">顶部弹窗 · PROG_POPUP（1.6.0）</div>
+        <div class="chips" id="popupChips"></div>
+        <div class="sub-h">弹窗页面 · MODAL_*</div>
+        <div class="chips" id="modalChips"></div>
+        <div class="sub-h">设置项（设置弹窗内）</div>
+        <div class="row">
+          <button class="btn sm" id="btnSetPrev" type="button">◀ 上一项</button>
+          <button class="btn sm" id="btnSetEdit" type="button">编辑 / 取消</button>
+          <button class="btn sm" id="btnSetVal" type="button">切换值</button>
+          <button class="btn sm" id="btnSetNext" type="button">下一项 ▶</button>
+        </div>
+      </section>
+
+      </div>
+  </aside>
+
+  <div id="toast"></div>
+
+  <script>
+window.NTM_TB_ICONS=[[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVu+7//+7MmWYRAAAAAAAAAAAAAAAAAAAAAAAAAHdVIv////////////+ZIgAAAAAAAAAAAAAAAAAAAES7/yJm/91VREREd5nd////dwAAAAAAAAAAAAAAACKq//+qAMz/iAAAAAAAAABm3f//iAAAAAAAAAAAABF37v//uzMi//8zAAAAAAAAAAAAiP//mQAAAAAAAABV3f//3UQAAGb/3QAAAAAAAAAAAAAAiP//dwAAAAAAZv//7ogRRKoAiP+qAAAAAAAAAAAAAAAAiP/uEQAAAABE7ogRIqr/uwC7/4gAAAAAAAAAAAAAAAAR7v+IAAAAAAAAEXfu//+IAN3/VQAAAAAAAAAAAAAAAACI/7sAAAAAAFXd///dRAAA//9EAAAAAAAAAAAAAAAAAFX/7gAAAABm///uiBFEVQD//0QAAAAAAAAAAAAAAAAARP//AAAAAETuiBEiqv+IAP//RAAAAAAAAAAAAAAAAABE/+4AAAAAAAARd+7//3cA7v9EAAAAAAAAAAAAAAAAAJn/uwAAAAAAVd3//91EAADd/2YAAAAAAAAAAAAAAAAR3f9mAAAAAGb//+6IEUSIAKr/dwAAAAAAAAAAAAAAAHf/3SIAAAAARO6IESKq/+4AiP+ZAAAAAAAAAAAAAAB3//93AAAAAAAAABF37v//uxFm/+4AAAAAAAAAAAARiP//iAAAAAAAAABV3f//3UQAESL//0QAAAAAAAAAZt3//5kAAAAAAAAAZv//7ogRRLu7ALv/mURERFV3me7//+53AAAAAAAAAABE7ogRIqr//+4RiP///////////+6IIgAAAAAAAAAAAAAAEXfu//+7IgAAiMzu///uzJlmEQAAAAAAAAAAAAAAAGbd///dRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABm///uiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAETuiBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVu+7//+7MmWYRAAAAAAAAAAAAAAAAAAAAAAAAAHdVIv////////////+ZIgAAAAAAAAAAAAAAAAAAAES7/yJm/91VREREd5nd////dwAAAAAAAAAAAAAAACKq//+qAMz/iAAAAAAAAABm3f//iAAAAAAAAAAAABF37v//uzMi//8zAAAAd//dAAAAiP//mQAAAAAAAABV3f//3UQAAGb/3QAAAADd//9EAAAAiP//dwAAAAAAZv//7ogRRKoAiP+qAAAAM//M/4gAAAAAiP/uEQAAAABE7ogRIqr/uwC7/4gAAAB3/3f/uwAAAAAR7v+IAAAAAAAAEXfu//+IAN3/VQAAALv/M93/EQAAAACI/7sAAAAAAFXd///dRAAA//9EAAAi/90AiP93AAAAAFX/7gAAAABm///uiBFEVQD//0QAAGb/mQBE/7sAAAAARP//AAAAAETuiBEiqv+IAP//RAAAqv9mABHu7hEAAABE/+4AAAAAAAARd+7//3cA7v9EAADu////////RAAAAJn/uwAAAAAAVd3//91EAADd/2YARP/dmZmZu/+IAAAR3f9mAAAAAGb//+6IEUSIAKr/dwCI/4gAAABE/+4AAHf/3SIAAAAARO6IESKq/+4AiP+ZAHfuMwAAAADd3QB3//93AAAAAAAAABF37v//uxFm/+4AAAAAAAAAAAARiP//iAAAAAAAAABV3f//3UQAESL//0QAAAAAAAAAZt3//5kAAAAAAAAAZv//7ogRRLu7ALv/mURERFV3me7//+53AAAAAAAAAABE7ogRIqr//+4RiP///////////+6IIgAAAAAAAAAAAAAAEXfu//+7IgAAiMzu///uzJlmEQAAAAAAAAAAAAAAAGbd///dRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABm///uiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAETuiBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARVXeIiHdVIgAAAAAAAAAAAAAAAAARIiIiIiIiIiIAIt3/////////3YgiAAAAAAAAAAAAAN3//////////yJm/+7Mu7u77v////+ZIgAAAAAAAAAR3f////////+qAMz/iAAAAAAAImbd///dIgAAAAAAAAAAIiIiIiIiIhEi//8zAAAAAAAAAABm3f/uMwAAAAAAABEiIiIiIiIiAGb/3QAAAAAAAAAAAAAi3f/uIgAAAAAA3f///////+4AiP+qAAAAAAAAAAAAAAAi3f+7AAAAABHd////////uwC7/4gAAAAAAAAAAAAAAABE//9EAAAAAAAiIiIiIiIRAN3/VQAAAAAAAAAAAAAAAAC7/5kAAAAAESIiIiIiIhEA//9EAAAAAAAAAAAAAAAAAGb/3QAAAADd////////iAD//0QAAAAAAAAAAAAAAAAARP//AAAAEd3///////+IAP//RAAAAAAAAAAAAAAAAABE//8AAAAAACIiIiIiIhEA7v9EAAAAAAAAAAAAAAAAAGb/zAAAAAARIiIiIiIiEQDd/2YAAAAAAAAAAAAAAAAAu/+ZAAAAAN3////////MAKr/dwAAAAAAAAAAAAAAADP//0QAAAAR3f///////+4AiP+ZAAAAAAAAAAAAAAAi3f+qAAAAAAAAIiIiIiIiIgBm/+4AAAAAAAAAAAAAIt3/3SIAAAAAABEiIiIiIiIiESL//0QAAAAAAAAAAHfu/+4zAAAAAAAA3f////////+7ALv/iAAAAAAAInfd///dMwAAAAAAABHd/////////+4RiP//u7u7zO7/////iBEAAAAAAAAAAAAiIiIiIiIiIhER3f/////////diBEAAAAAAAAAAAAAAAAAAAAAAAAAAAARVXeIiHdVIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARVXeIiHdVIgAAAAAAAAAAAAAAAAAAM0REREREREQRIt3/////////3YgiAAAAAAAAAAAAAGb//////////yJm//////////////+ZIgAAAAAAAAAAZv////////+qAMz/3REAABFEd7v////dIgAAAAAAAAAARERERERERCIi//93AAAARGYiACKZ///uMwAAAAAAAAAzREREREREAGb//zMAAADd/7sAAACI///uIgAAAAAAZv///////+4AiP/uAAAARP///xEAAABm//+7AAAAAABm////////uwC7/7sAAACI/6r/ZgAAAACI//9EAAAAAABEREREREQiAN3/qgAAAN3/Vf+qAAAAABHu/5kAAAAAADNERERERCIA//+IAAAi/8wR7u4RAAAAALv/3QAAAABm////////iAD//4gAAHf/iAC7/0QAAAAAiP//AAAAAGb///////+IAP//iAAAu/9EAHf/iAAAAACI//8AAAAAAERERERERCIA7v+IABH//2Zmd//dAAAAAKr/zAAAAAAAM0REREREMwDd/5kAVf////////8iAAAi//+ZAAAAAGb////////MAKr/zACZ/4giIiKq/3cAAJn//0QAAAAAZv///////+4AiP/uAMz/MwAAAGb/qgB3//+qAAAAAAAARERERERERABm//8zVXcAAAAAEYgzd///3SIAAAAAAAAzREREREREIiL//4gAAAAAAAAARLv//+4zAAAAAAAAZv////////+7ALv/uxEAABEzd7v////dMwAAAAAAAABm/////////+4RiP//////////////iBEAAAAAAAAAAABERERERERERBER3f/////////diBEAAAAAAAAAAAAAAAAAAAAAAAAAAAARVXeIiHdVIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVcyIIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABF3zHeZ////mREAAAAAAAAAAAAAAAAAAAAAAAAAABF37v//mSKZ////dwAiqplEAAAAAAAAAAAAAESIzDMAiP///5kiAAAimd0zAJn///+qIgAAAAAAACK7////uwAzzIgiAAAAAAAAAAAA7v/////dMwAAAAAz3f/////uEQAAAAAAAAAAAAAAAET//zN3///dIgAAIt3/7ncz//9EAAAAAAAAAAAAAAAAd//uAAAz//+7AACZ//8zAADu/3cAAAAAAAAAAAAAAACZ/7sAAACI//8iIv//iAAAAMz/mQAAAAAAAAAAAAAAALv/qgAAABHu/3d3//8RAAAAmf+qAAAAAAAAu/////9Vu/+ZAAAAAMz/iIj/zAAAAACZ/7tV7v///7vu/////3e7/5kAAAAAu/+IiP/MAAAAAJn/u3f/////3SJmZmZmALv/mQAAABH//3d3/+4RAAAAmf+7AFVmZmYiAAAAAAAAmf/MAAAAd///IiL//4gAAAC7/5kAAAAAAAAAAAAAAAB3/+4AADP//5kAALv//zMAAO7/dwAAAAAAAAAAAAAAAET//zN37v/dIgAAIt3//3cz//9EAAAAAAAAAAAAAAAAEe7/////3TMAAAAAM93//////wAAAAAAAAAAAABEiCIAu////7siAAAAAAAAIqr///+ZACKIVQAAACKI7v//mQAzzJlEAAAAAAAAAAAAAESZqiIAiP//3Zkiu////8wzAAAAAAAAAAAAAAAAAAAAAAAAAAAz3f///6p33YhEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM5nMZgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB3zCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIj/3SIRVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJn/3czuAAAAAAAAAAARIkQzEQAAAAAAAAAAAAAAAAAAAJn///8iAAAAAESI3f//////zJlEAAAAAAAAAAAAAAARzP///3cAAES7///////////////dZgAAAAAAAAAAABGq3f//mRGI////7ohmzP/MVZnd////iBEAAAAAAAAAAAAAM2aIzP//3WYAAAC7/7sAAABm3f//zBEAAAAAAAAAAAAAEcz//4gRAAAAALv/uwAAAAARiP//zBEAAAAAAAAAAACI////dwAAAAAAiP+IAAAAAACI////iAAAAAAAAAAAZv//7v//mQAAAAAAMwAAAAAAmf//7v//RAAAAAAAAADd/90izP//iAAAAAAAAAAAAIj//7si3f+7AAAAAAAARP//ZgAAmf+IAAAAAAAAAAAAiP+ZAABm//9EAAAAAACZ/90AAAAAMwCI3TMAAAAAAAAAMwAAAADu/4gAAAAAAMz/mQAAAAAAAO7/7oiZZgAAAAAAAAAAAIj/3QAAAAAR//9VAAAAAAAAM+7/////3REAAAAAAAAAZv//EQAAADP//8y7uzMAAAAAd///////dwAAAAAzqrvM//8iAAAARP//////qgAAAACZ//////+ZAAAAAKr//////0QAAAAi///Mu6ozAAAAAHf//////2YAAAAAM7u7zP//MwAAABH//2YAAAAAAAAAEd3////dAAAAAAAAAABV//8RAAAAAN3/iAAAAAAAAAAAAGaZdxEAAAAAAAAAAJn/zAAAAAAAiP/uAAAAAAAAAAAAAAAAAAAAAAAAAAAA3f+ZAAAAAABE//9mAAB3iAAAAAAAAAAAAAAAd4gAAGb//0QAAAAAAAC7/90iu///MwAAAAAAAAAAADP//6oi3f/dAAAAAAAAAET//+7//5kAAAAAAAAAAAAAAJn//+7//2YAAAAAAAAAAIj///+IAAAAAAAAAAAAAAAAAIj///+IAAAAAAAAAAAAEcz/iAAAAAAAAAAAAAAAAAAAAIj/zBEAAAAAAAAAAAAAADMAAAAAAAAAAAAAAAAAAAAAACIRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHe7u7u7u7u7EQBEu+7/zHcRAAB3u///u2YAAAAAAAAA7v////////9Ed////////8wAd////////2YAAAAAAAAiRET//3dEMyL//5kiEWbduxH//4gAIojdVQAAAAAAAAAAAP//RAAAmf/dAAAAAAAAEf//iAAAAAAAAAAAAAAAAAAA//9EAAC7/4gAAAAAAAAAu///3ZlmAAAAAAAAAAAAAAD//0QAAN3/iAAAAAAAAAAAd93////dMwAAAAAAAAAAAP//RAAAqv+7AAAAAAAAAAAAADNm3f+7AAAAAAAAAAAA//9EAAB3//8zAAAAd1UAZmYAAAB3/+4AAAAAAAAAAAD//0QAABHd//+ZiLv//xH//8yIiO7/qgAAAAAAAAAAAO7/RAAAACLd/////+53AHfu/////8wiAAAAAAAAAAAAIkQAAAAAAABEd4hmEQAAACJViHdEAAAAAAAAAAAAAAAAAABEiIhVAAAAAEQiAAAAAEQiAAAAAAAAAAAAAAAAAAAi3f/////dIgBV/+4iAAAA/+4RAAAAAAAAAAAAAAAAAN3/7oiI3f/dEWb//8wAAAD//yIAAAAAAAAAAAAAAABm//8iAAAi7v93Zv///4gAAP//IgAAAAAAAAAAAAAAAKr/mQAAAACI/6pm/+7//0QA//8iAAAAAAAAAAAAAAAAu/+IAAAAAHf/u2b/u4j/3RH//yIAAAAAAAAAAAAAAACq/4gAAAAAiP+7Zv+7AMz/iP//IgAAAAAAAAAAAAAAAIj/uwAAAAC7/4hm/7sAIu7///8iAAAAAAAAAAAAAAAARP//dyIRiP//RGb/uwAAd////yIAAAAAAAAAAAAAAAAAiP///////4gAZv+7AAAAqv//IgAAAAAAAAAAAAAAAAAAZsz//7t3AAAiu3cAAAARu7sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHe7u7u7u7u7EQBEu+7/zHcRAAB3u///u2YAAAAAAAAA7v////////9Ed////////8wAd////////2YAAAAAAAAiRET//3dEMyL//4giEWbduxH//4gAIojdVQAAAAAAAAAAAP//RAAAmf/dAAAAAAAAEf//iAAAAAAAAAAAAAAAAAAA//9EAAC7/4gAAAAAAAAAu///3ZlmAAAAAAAAAAAAAAD//0QAAN3/iAAAAAAAAAAAd93////dIgAAAAAAAAAAAP//RAAAqv+7AAAAAAAAAAAAADNm3f+7AAAAAAAAAAAA//9EAAB3//8zAAAAd0QAZmYAAAB3/90AAAAAAAAAAAD//0QAABHd//+ZiLv/7hH//8yIiO7/qgAAAAAAAAAAAO7/RAAAACLd/////+53AHfu/////8wiAAAAAAAAAAAAIkQAAAAAAABEiIhmEQAAACJViHdEAAAAAAAAAAAAAABEd4hVIgAAABFmZmZmZkQARGZmZmZmIgAAAAAAAAAi3f//////dwAAzP///////yLu///////uAAAAAAAAIt3/7pmI3f//VQDd/927u7uIAP//zLu7u3cAAAAAAABm//8iAAAAu/+7AN3/ZgAAAAAA//9EAAAAAAAAAAAAALv/qgAAAABE//8R3f9mAAAAAAD//0QAAAAAAAAAAAAAu/+IAAAAACL//zPd//////+IAP///////3cAAAAAAAC7/4gAAAAAM///M93//////4gA////////dwAAAAAAAIj/zAAAAAB3//8A3f9mAAAAAAD//0QAAAAAAAAAAAAARP//iCIRVe7/mQDd/2YAAAAAAP//RAAAAAAAAAAAAAAAiP///////90iAN3/ZgAAAAAA//9EAAAAAAAAAAAAAAAAZrv//92IEQAAiLsiAAAAAACIuyIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHfddwAAAAB3u7u7u2YAAAAiu+7/zGYAAAAAAAAAAAAA7v/uEQAAIv///////7sAIt3//////3cAAAAAAAAAAGb///93AAAi/7sAACLu/xGI/90RAGbMVQAAAAAAAAAAu/+I/7sAACL/uwAAEe7/AIj/zCIAAAAAAAAAAAAAACL/3QDM/0QAIv/uu7vu/4gAM+7//7tmIgAAAAAAAAAAd/+7RKr/iAAi////////mREAIrv////dMwAAAAAAAADd///////uACL/uwAAEZn/dwAAABFm3f/uAAAAAAAARP/dmZmZ3f9EIv+7AAAAd/+IIogiAAAz//8AAAAAAACZ/3cAAAB3/7si/92IiIju/2aI/92IiMz/zAAAAAAAAN3/IgAAABHuzBHd//////+IABHM/////90iAAAAAAAAIkQAAAAAADNEACJEREREEQAAAABEiIhmEQAAAAAAAAAAAAAAAABEiIhVAAAAAEQiAAAAAEQiAAAAAAAAAAAAAAAAAAAi3f/////dIgBV/+4iAAAA/+4RAAAAAAAAAAAAAAAAAN3/7oiI3f/dEWb//8wAAAD//yIAAAAAAAAAAAAAAABm//8iAAAi7v93Zv///4gAAP//IgAAAAAAAAAAAAAAAKr/mQAAAACI/6pm/+7//0QA//8iAAAAAAAAAAAAAAAAu/+IAAAAAHf/u2b/u4j/3RH//yIAAAAAAAAAAAAAAACq/4gAAAAAiP+7Zv+7AMz/iP//IgAAAAAAAAAAAAAAAIj/uwAAAAC7/4hm/7sAIu7///8iAAAAAAAAAAAAAAAARP//dyIRiP//RGb/uwAAd////yIAAAAAAAAAAAAAAAAAiP///////4gAZv+7AAAAqv//IgAAAAAAAAAAAAAAAAAAZsz//7t3AAAiu3cAAAARu7sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB3/3cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJn//3cAAABEiKq7u6qIRAAAAAAAAAAAAAAAAAAAAAAAIt3//3d37v//////////3WYAACKqVQAAAAAAAAAAADMRIt3/////7rt3ZmaIqv///90iZv//RAAAAAAAAAAi3cwRIt3//8wRAAAAAAAAIoju/90zu//dEQAAAAAAAJn/3UQRIt3//3cAAAAAAAAAACLd/+4z3f+qAAAAAAAi//9V3cwRIt3//3cAAAAAAAAAABHd/8xE//9EAAAAAJn/mWb/7iIAIt3//3cAAAAAAAAAACLu/3e7/6oAAAAA//9E3f+IAAAAIt3//3cAAAAAAAAAAIj/7kT/7hEAAET/7kT//yIAd6oRIt3//7uqVQBEu927M+7/RO7/RAAAiP+qiP+qACL//4gAIt3/////M//uu//uqv+Iqv+IAACZ/4iq/4gAZv/u7hEAIt3///+Z/5kAIkR3/6qI/5kAALv/iLv/ZgDM3Xf/ZjMRIt3//4ju/92IImb/u3f/qgAAqv+Iu/9mM//uqv+7ZswRIt3//5mIzP/dd/+7iP+7AACZ/4iq/3eZ//////93/2YAIt3//3cAmf/M/6qI/5kAAHf/qoj/u93dAABm/93/7rsRIt3//7vu/8z/iKr/iAAARP/uRP/umXcAABG7Zru7u4gAIt3//+5m//9E3f9EAAAR7v9E7v+IAAAAAAAAAAAAAAAAIt3//7v/3UT//xEAAACZ/7t3/+4iAAAAAAAAAAAAAAAAIt3///9mmf+ZAAAAAET//0TM/90RAAAAAAAAAAAAAAAAIt3//5n//yIAAAAAAKr/3TPu/90iAAAAAAAAAAAAACIRIt3///+ZAAAAAAAAEd3/uzPd/+53IgAAAAAAABF37swRIt3//4gAAAAAAAAARP//ZiLd////qohmZne77v//zCIAIt3//xEAAAAAAAAAVaoiAABm3f//////////7ncAAAAAIpl3AAAAAAAAAAAAAAAAAAAARIiqu7uqiEQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFmmczd3cyqZiIAAAAAAAAAAAAAAAAAAAARu90RABF37v///93d/////5kiACLdzBEAAAAAAAAAALv//yJE3f/uiEQRAAAARJnd/91EEf//uwAAAAAAAAB3//9mZv//iBEAAAAAAAAAAACI//9mZv//dwAAAAAAIv//iET/7kQAAAAAAAAAAAAAAABV7v9EiP/uIgAAAACZ/90i3f9VAAAAAAAAAAAAAAAAAABE/90R3f+ZAAAAIv//Zpn/iAAAAAAAAAAAAAAAAAAAAACI/4hE//8RAABm/90i/90AAAAAAAAAAAAAAAAAAAARERHu7hHu/3cAAKr/mWb/mQBV7ogAAFXu///uiAAiu///u5n/Zoj/qgAA7v9Vqv9EAMz//xEAiP/du93/Vd3/qqr/3f+ZZv/dAAD//zPM/wAi////iACI/2YAiP93/+4iAEQi/8wz//8AIv//It3dAJn/Zu7uAIj/7t3/7iK7//+7ZgDd3SL//yIi//8i3d0A3f+Z3f9EiP/du93/dwBmu///qt3dIv//IgD//zPM/2b//////5mI/2YAM//dRCIAIu7//8wz//8AAN3/Zpn/3f9VIiLu7oj/zLvu/5n//6q7////qlX/7gAAqv+IZv/u3QAAAHfdVf///+67IlXd//+7u/9mmf+qAAB3/+4R7u4RAAAAAAAAAAAAAAAAAAAREQDd/yLd/2YAABH//0SI/4gAAAAAAAAAAAAAAAAAAAAAd/+ZZv//IgAAAJn/3RHd/0QAAAAAAAAAAAAAAAAAAFX/3SLd/5kAAAAAIu7/iET/7lUAAAAAAAAAAAAAAABE7v9Ed///IgAAAAAAd///Zmb//3cAAAAAAAAAAAARiP//Zmb//4gAAAAAAAAAu///EUTd/92ZRAAAABFEd+7/3UQi//+7AAAAAAAAAAARzN0iACKZ/////93d////7ogRABHduxEAAAAAAAAAAAAAAAAAAAAiZqrM3d3MmWYRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARJmZmZmZ7v/umZmZmYgAAAAAAAAAAAAAAAAAAAAAABH//////////////////4gAAAAAAAAAAAAAAAAAAAAAEf//////////////////iAAAAAAAAAAAAAAAAAAAAAAARJmZmZn/////7pmZmYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqv///+5VAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGb///+ZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAR7v//7hEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJn///9mAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABE////uwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMz///8zAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB3/////8yIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIv///93///9EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACq////VSJmiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVf///6oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADd////IgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiP///3cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIqqr///+7qiIAAAAAAAAAAAAAAAAAAAAAAAAAAAAARP//////////qgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAi//////////+IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiVVVVVVVVRAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEzMzMzMzMzMzMzMxEAKrMzMzMzMzMzEQAAAAAAAAAAHf//////////////3cA7v//////////dwAAAAAAAAAAADMzMzMzMzMzMzMzAAAiMzMzMzMzMzMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFVAAAAAAAAAAAAAAAAAAAAAAAAAABmEQAAAAAAAAAAd//MIgAAAAAAAGaZqmYAAAAAAAAizP93AAAAAAAAAAARzP/dIgAAAACI/////4gAAAAAIt3/3REAAAAAAAAAAHf//+4zAAAARP/ud2bu/0QAAABE7v//dwAAAAAAAABm/91EAAAAAACI/4gAAIj/iAAAAAAAIt3/RAAAAAAAALv/MwAAAAAAAIj/iAAAiP+IAAAAAAAARP+7AAAAAAAA3e4AAAAAAAB3//////////+IAAAAAAAA7t0AAAAAAADd7gAAAAAAM/////////////8zAAAAAADuzAAAAAAAAIj/dwAAAABE/7sAAAAAAAC7/0QAAAAAd/+ZAAAAAAAAIu7/iEQAAET/uwAAAAAAALv/RAAARHf/7iIAAAAAAAAAVd3//0QARP/MREREREREzP9EAFX//+5mAAAAAAAAAAARzP/MEQAR/////////////yIAEcz/zBEAAAAAAAAAAHf/qhEAAABVu7u7u7u7u6pVAAAAEar/dwAAAAAAAAAAEWYAAAAAAAAAAAAAAAAAAAAAAAAAAFURAAAAAAAAAAAAd8z//8xmAAAAu93d3d3diBG73d3d3cx3AAAAAAAAALv///////+7AAD////////dRP///////7sAAAAAAABm//+IERGI//93AP//d0RERBFE//9mREREEQAAAAAAALv/mQAAAACq/7sA//9EAAAAAET//yIAAAAAAAAAAAAA//93AAAAAGb//wD//5mIiIgiRP//iIiIiBEAAAAAAAD//2YAAAAAZv//AP///////5lE////////dwAAAAAAAN3/iAAAAAB3/+4A//+ZiIiIIkT//4iIiIgiAAAAAAAAmf/dIgAAIt3/mQD//0QAAAAARP//IgAAAAAAAAAAAAAz7v/diIju//8iAP//RAAAAABE//8iAAAAAAAAAAAAAABV3f/////uRAAA7v9EAAAAADP//xEAAAAAAAAAAAAAAAAAVYiIZhEAAAAiRAAAAAAAAEREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAAAAAADd3REAAAAAAAAAAAAAAAAA3d0RAAAAAAAAAAAAAAAAIv//IgAAAAAAAAAAAAAAACL//yIAAAAAAAAAAAAAAAAi//8iAAAAAAARAAAAAAAAIv//IgAAAAAAAAAAAAAAADP//yIAAAAAAN3dEQAAAAAi//8zAAAAAAAAAAAAAAAi3f/dAAAAAAAi//8iAAAAAADd/90RAAAAAAAAAAAAAJn/3SIAAAAAACL//yIAAAAAACLu/4gAAAAAAAAAAAAi//9mAAAAAAAAIv//IgAAAAAAAFX//0QAAAAAAAAAAJn/3QAAAAAAAAAi//8iAAAAAAAAALv/iAAAAAAAAAAA3f9mAAAAAAAAACL//yIAAAAAAAAAd//uAAAAAAAAADP//yIAAAAAAAAAIv//IgAAAAAAAAAi//8iAAAAAAAARP/uAAAAAAAAAAAR3d0AAAAAAAAAAADu/0QAAAAAAABV/90AAAAAAAAAAAARIgAAAAAAAAAAAN3/RAAAAAAAAET/7gAAAAAAAAAARO7uRAAAAAAAAAAA7v9EAAAAAAAAIv//IgAAAAAAAACZ//+ZAAAAAAAAACL//zMAAAAAAAAA7v93AAAAAAAAAETu7kQAAAAAAAAAZv/dAAAAAAAAAACI/7sAAAAAAAAAABERAAAAAAAAAADd/5kAAAAAAAAAACL//3cAAAAAAAAAAAAAAAAAAAAAd///IgAAAAAAAAAAAIj/7kQiIiIiIiIiIiIiIiIiIjPu/4gAAAAAAAAAAAAAEd3////////////////////////dEQAAAAAAAAAAAAAAM////////////////////////zMAAAAAAAAAAAAAAAAi//9ERP//RET//0RE//9ERP//IgAAAAAAAAAAAAAAABHd3QAR3d0AEd3dABHd3QAR3d0AAAAAAAAAAAAAAAAAAAARAAAAEQAAABEAAAARAAAAEQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARREREREREREQiAAAAAAAAAAAAAAAAAAAAAAAAAAAAIu7//////////+4RAAAAAAAAAAAAAAAAAAAAAAAAAAAR7v//////////7iIAAAAAAAAAAAAAAAAAAAAAAAAAAAARImb/////VSIRAAAAAAAAAAAAAAAAAAAAAAAAAABm7v/////////////udwAAAAAAAAAAAAAAAAAAAAAAAN3/////////////////RAAAAAAAAAAAAAAAAAAAM7v//90AAAAAAAAAAAAAiP+IAAAAAAAAAAAAAAARuzPd///uZgAAAAAAAAAAAABE////uyJm////3QAAAMz/Zv/uAAAAAAAAAAAAAAAAAACI7v//u4j/////RABE//9m/90AAAAAAAAAAAAAAAAAAAAAIv//iP+IiP+IAET//2b/3QAAAAAAAAAAAAAAAAAAAAAA/////4hE/90AM///iP/dAAAAAAAAAAAAAAAAAAAAAADd////ZgD//wAAzP///90AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AAC7////3QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AALv/iP/dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAu/9m/90AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AACq/2b/3QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AADPdVf/uiHciAAAAAAAAAAAAAAAAAADd////ZgD//wAAAAAAiP////9VAAAAAAAAAAAAAAAAAP////+IRP/dAAAAAAAAZoiZ/+4zAAAAAAAAAAAAAAAA//+I/4iZ/5kAAAAAAAAAAACI/90iAAAAAAAAAAAAACL//4j/////RAAAAAAAAAAAAAC7//////////////////+7Zv///90AAAAAAAAAAAAAABGZ////////////////uyIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMwAAAAAzAAAAADMAAAAAAAAAAAAAAAAAAAAAAAAAAAD/mQAAIv+IAAAz/3cAAAAAAAAAAAAAAAAAAAAAAAAAAIj/IgAAiP8RAAC77hEAAAAAAAAAAAAAAAAAAAAAAAAAIv9mAABV/0QAAGb/MwAAAAAAAAAAAAAAAAAAAAAAAABE/0QAAGb/RAAAd/8zAAAAABEAAAAAAAAAAAAAAAAAAN3dAAAR3d0AACLdzAAAABG7//+IAAAAAAAAAAAAAABm/2YAAIj/RAAAmf8iAAAAmf/u//+IAAAAAAAAAHd3AMy7ACIA3aoAIgDumQB3u7v/7iIz/8wAAAAAAACI/5kA3ZkARADumQAzAP+IAN3///+IACL/3QAAAAAAALv/RACI7iIAALvuIgAAu+4iIkREIgAAIv/dAAAAAAAA3f8iACLdzAAAIu6qAAAz/6oAMwAAAAAi/90AAAAAAADd/yKIESJmAHcAIkQAZgBVMwDdiAAAACL/3QAAAAAAAN3/IiIRAAARRBEAABFEAAAAEUQRAAAAIv/dAAAAAAAA3f8iESIiIiIiIiIiIiIiIiIiIgAAAAAi/90AAAAAAADd/yK7////////////////////dwAAACL/3QAAAAAAAN3/IkRmZmZmZmZmZmZmZmZmZmYiAAAAIv/dAAAAAAAA3f8iAAAAAAAAAAAAAAAAAAAAAAAAAAAi/90AAAAAAACZ/////////////////////////91mACL/3QAAAAAAACKZ3d3d3d3d3d3d3d3d3d3d3d3d/+4AM//MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC7/8zM/5kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACLd//+7IgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEMwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAERERERERERERERERAAAAAAAAAAAAAAAAAAAAAAAAM3eIiIiIiIiIiIiIiIiIMwAAAAAAAAAAAAAAAAAAAACIiIiIiIiIiIiIiIiIiIh3AAAAAAAAAAAAAAAAAAAAEYiIMxEREREREREREREziIgRAAAAAAAAAAAAAAAAAAARiIgRAAAAAAAAAAAAABGIiBEAAAAAAAAAAAAAAAAAABGIiBEAAAAAAAAAAAAAEYiIEQAAAAAAAAAAAAAAAAAAEYiIEQAAAAAAAAAAAAARiIgRAAAAAAAAAAAAAAAAAAARiIgRAAAAAAAAAAAAABGIiBEAAAAAAAAAAAAAAAAAABGIiBEAAAAAAAAAAAAAEYiIEQAAAAAAAAAAAAAAAAAAEYiIEQAAAAAAAAAAAAARiIgRAAAAAAAAAAAAAAAAAAARiIgRAAAAAAAAAAAAABGIiBEAAAAAAAAAAAAAAAAAABGIiBEAAAAAAAAAAAAAEYiIEQAAAAAAAAAAAAAAAAAAEYiIEQAAAAAAAAAAAAARiIgRAAAAAAAAAAAAAAAAAAARiIgRAAAAAAAAAAAAABGIiBEAAAAAAAAAAAAAAAAAABGIiBEAAAAAAAAAAAAAEYiIEQAAAAAAAAAAAAAAAAAAEYiIEQAAAAAAAAAAAAARiIgRAAAAAAAAAAAAAAAAAAARiIgzERERERERERERETOIiBEAAAAAAAAAAAAAAAAAABGIiIiIiIiIiIiIiIiIiIiIEQAAAAAAAAAAAAAAAAAAEYiIiIiIiIiIiIiIiIiIiIgRAAAAAAAAAAAAAAAAAAARiIiIiIiIMxERM4iIiIiIiBEAAAAAAAAAAAAAAAAAABGIiIiIiIgzEREziIiIiIiIEQAAAAAAAAAAAAAAAAAAAHeIiIiIiIiIiIiIiIiIiIgAAAAAAAAAAAAAAAAAAAAAM4iIiIiIiIiIiIiIiIh3MwAAAAAAAAAAAAAAAAAAAAAAABEREREREREREREREQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmf/dIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC7////dwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALv/////3SIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAu/+7u////3cAAAAAAAAAAAAAAAAAAAAAAERVAAAAAAC7/5kAd+7//90iAAAAAAAAAAAAAAAAAAAR//+IEQAAALv/mQAAIpn//+4AAAAAAAAAAAAAAAAAABHd///dIgAAu/+ZAAARu///zAAAAAAAAAAAAAAAAAAAABGZ///udwC7/5kAIt3//5kRAAAAAAAAAAAAAAAAAAAAAAB37v//iMz/mTPd//+IAAAAAAAAAAAAAAAAAAAAAAAAAAAi3f/////d7v//dwAAAAAAAAAAAAAAAAAAAAAAAAAAAAARiP//////7kQAAAAAAAAAAFXuiAAAAAAAAAAAAAAAAAAAd////+4zAAAAAAAAAAAAiP//zCIAAAAAAAAAAAAAABG7/////90iAAAAAAAAAACI////3REAAAAAAAAAAAAi3f///+7///93AAAAAAAAAIj/////EQAAAAAAAAAAM93/////mXfu//+ZEQAAAAAAiP/dVUQAAAAAAAAAAGbu//93u/+ZACLd///dIgAAAACI/90AAAAAAAAAAAB3///uRAC7/5kAABGZ///uAFWIiJn/3QAAAAAAAAAAd///3SIAALv/mQARd+7////M///////dAAAAAAAAACL//8wiAAAAu/+ZRN3//+6Iqv//3f///90AAAAAAAAAAHeIEQAAAAC7/+7///+7IiL//4gAIu7/3QAAAAAAAAAAAAAAAAAAALv////dVQAARP//MwAAqv/MAAAAAAAAAAAAAAAAAAAAqv//iBEAAAAR//+IAETd/5kAAAAAAAAAAAAAAAAAAAAimTMAAAAAAACq////////IgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGZ////7mYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEZmYRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32,32,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN3//7tmIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAR3f//////iAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIkSI3f//mREAAAAAAAAAAAAAAAAAADOZIgAAAAAAAAAAAAAAiP//uwAAAAAAAAAAAAAAAAAz7v/dIgAAAAAAEREAAAAAZv//dwAAAAAAAAAAAAAAIt3////dIgAAAADd/91mAAAAiP/uEQAAAAAAAAAAAACZ/91E3f/dIgAAEd3///+ZAAAR7v+IAAAAAAAAAAAAIv//ZgAi3f/dIgAAADOI//93AACI/7sAAAAAAAAAAACI/90AAAAi3f/dIgAAAACI/90AAET/7gAAAAAAAAAAAMz/dwAAAAAi3f/dIgAAACL//xEAIv//IgAAAAAAAAAA//9EAAAAAAAi3f/dIgAAEd3dAAAR3d0AAAAAAAAAACL//yIAAAAAAAAi3f/dIgAAABEAAAAAEQAAAAAAAAAAIv//IgAAAAAAAAAi3f/dIgAAAAAAAAAAAAAAAAAAAAAA//8zAAAAAAAAAAAi3f/dIgAAAAAAAAAAAAAAAAAAAADM/3cAAAAAAAAAAAAi3f/dIgAAAAAAAAAAAAAAAAAAAIj/uwAAAAAAAAAAAAAi3f/dIgAAAAAAAAAAAAAAAAAAM///RAAAAAAAAAAAAAAi3f/dIgAAAAAAAAAAAAAAAAAAmf/dIgAAAAAAAAAAAAAi3f/dIgAAAAAAAAAAAAAAAAAR3f/dIgAAAAAAAAAAAABE//+ZAAAAAAAAAAAAAAAAAAAz7v/dZgAAAAAAAAAARN3/7jMAAAAAAAAAAAAAAAAAAAAz3f//3XdEIiIzd7v//90zAAAAAAAAAAAAAAAAAAAAAAAimf////////////+ZEQAAAAAAAAAAAAAAAAAAAAAAAAAAIojM/+7//8yIMwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIiIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[90,22,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiIiIiIiIiIgAAAAAAAAAAESIiIiIiIiIiIiIiEQAAAAAAAAARIiIiAAAAAAAAAAAAIiIiIiIiIiIAAAAAAAAAACIiIiIAAAAAAAAAABEiIiIRAAAAAAAAAADd//////////+7ZgAAAAAAmf//////////////ZgAAAAAAAAB3////dwAAAAAAAAAA////////////zJkiAAAAALv///8iAAAAAAAAAN3//90iAAAAAAAAAADd/////////////8wRAAAAmf//////////////ZgAAAAAAAADd////uwAAAAAAAAAA////////////////iAAAAET///+ZAAAAAAAAZv///2YAAAAAAAAAAADd///u3d3d//////+IAAAAmf//7t3d3d3d3d3dVQAAAAAAAET//////xEAAAAAAAAA/////////////////4gAAACZ////IgAAAAAA3f//3QAAAAAAAAAAAADd//9mAAAAAETd////EQAAmf//mQAAAAAAAAAAAAAAAAAAAJn//////4gAAAAAAAAA////RAAAAAAziO7///9VAAAR7v//uwAAAABm////MwAAAAAAAAAAAADd//9mAAAAAABE////ZgAAmf//mQAAAAAAAAAAAAAAAAAAAO7//8z//+4AAAAAAAAA////RAAAAAAAACLu///dAAAAd////0QAACLd//+ZAAAAAAAAAAAAAADd//9mAAAAAAAA////dwAAmf//mQAAAAAAAAAAAAAAAAAAZv//3RH///9EAAAAAAAA////RAAAAAAAAAB3////RAAAAN3//7sAAIj//+4iAAAAAAAAAAAAAADd//9mAAAAAAAi////ZgAAmf//mQAAAAAAAAAAAAAAAAAAu///mQC7//+IAAAAAAAA////RAAAAAAAAAAR7v//iAAAAET///9EIt3//4gAAAAAAAAAAAAAAADd//9mAAAAABG7////MwAAmf//3bu7u7u7u7uqAAAAAAAi////RABV///uEQAAAAAA////RAAAAAAAAAAAu///qgAAAACq//+7mf//3QAAAAAAAAAAAAAAAADd///Mu7u7zO7////dAAAAmf/////////////dAAAAAAB3///dAAAR7v//dwAAAAAA////RAAAAAAAAAAAmf//uwAAAAAi7v//////ZgAAAAAAAAAAAAAAAADd/////////////90iAAAAmf/////////////dAAAAAADd//+IAAAAiP//uwAAAAAA////RAAAAAAAAAAAmf//uwAAAAAAiP////+ZAAAAAAAAAAAAAAAAAADd////////////mSIAAAAAmf//u2ZmZmZmZmZVAAAAAET////u3d3d7v///xEAAAAA////RAAAAAAAAAAAu///uwAAAAAAEd3///8iAAAAAAAAAAAAAAAAAADd//+ZZmaI////RAAAAAAAmf//mQAAAAAAAAAAAAAAAJn//////////////4gAAAAA////RAAAAAAAAAAA7v//iAAAAAAAAIj//7sAAAAAAAAAAAAAAAAAAADd//9mAAAAu///3REAAAAAmf//mQAAAAAAAAAAAAAAAO7//////////////+4AAAAA////RAAAAAAAAABm////RAAAAAAAAIj//7sAAAAAAAAAAAAAAAAAAADd//9mAAAARP///4gAAAAAmf//mQAAAAAAAAAAAAAAZv///1VERERERGb///9EAAAA////RAAAAAAAACLd///dAAAAAAAAAIj//7sAAAAAAAAAAAAAAAAAAADd//9mAAAAAJn//+4iAAAAmf//mQAAAAAAAAAAAAAAu///uwAAAAAAAADM//+IAAAA////RAAAAAARiO7///9mAAAAAAAAAIj//7sAAAAAAAAAAAAAAAAAAADd//9mAAAAACLu//+7AAAAmf//3bu7u7u7u7u7iAAi////ZgAAAAAAAACI///uEQAA////7t3d3d3//////4gAAAAAAAAAAIj//7sAAAAAAAAAAAAAAAAAAADd//9mAAAAAACI////RAAAmf//////////////mQB3///uAAAAAAAAAAAR////ZgAA////////////////dwAAAAAAAAAAAIj//7sAAAAAAAAAAAAAAAAAAADd//9mAAAAAAAR7v//3REAmf//////////////mQDd//+ZAAAAAAAAAAAAu///uwAA////////////7ogiAAAAAAAAAAAAAIj//7sAAAAAAAAAAAAAAAAAAABEREQRAAAAAAAAIkRERBEAM0REREREREREREREIhFEREQRAAAAAAAAAAAAIkRERAAARERERERERDMiAAAAAAAAAAAAAAAAACJERDMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]];
+</script>
+  <script>
+/* NTM1 bytecode VM + Canvas 2D renderer (JS port of tools/ntm_preview.py, MiOS 1.6.0 / NTM1 ABI v1)
+ * Runs in any modern browser (mobile Safari / Chrome / Edge / WebView).
+ * Usage:
+ *   const pkg = new NTMVM.NTMPackage(arrayBuffer);
+ *   const sim = new NTMVM.NTMSimulator(pkg, canvasElement);
+ *   sim.renderFrame(telemetry, dt, dockCursor, menuPopT, modalProg, cardAnim);
+ */
+(function (global) {
+  'use strict';
+
+  const W = 854, H = 480, FUEL = 16384, BOOT_MAX_SEC = 2.8;
+  const IN_BASE = 48;
+
+  const PROG = { BOOT: 0, COCKPIT: 1, LEFT_MENU: 2, MODAL_PWR: 3, MODAL_MUSIC: 4, MODAL_TRIP: 5, MODAL_MSG: 6, MODAL_NAVI: 7, CHARGE: 8, MODAL_SET: 9, POPUP: 10 };
+  const FLAG = { HAS_BOOT: 1, LEFT_MENU: 2, MODAL_PWR: 4, MODAL_MUSIC: 8, MODAL_TRIP: 16, MODAL_MSG: 32, MODAL_NAVI: 64, HAS_CHARGE: 128, MODAL_SET: 256, CUSTOM_SLOTS: 512, HAS_POPUP: 1024, CUSTOM_TOPBAR: 2048 };
+  const FMT = { INT: 0, D1: 1, PCT: 2, PCT1: 3, HM: 4, MS: 5, ODO8: 6, S1: 7, INT2: 8, KM: 9, KW: 10, BAR: 11, DEGC: 12, KM1: 13, KMH: 14, PEAKKW: 15, ODODIM: 16, ODOMAIN: 17, KWNUM: 18, ODO8NUM: 19, SYNC: 20, D2: 21 };
+
+  // ---- helpers ----------------------------------------------------------
+  function cl(x, lo, hi) {
+    if (lo === undefined) lo = 0; if (hi === undefined) hi = 1;
+    if (typeof x !== 'number' || !isFinite(x)) return lo;
+    return x < lo ? lo : (x > hi ? hi : x);
+  }
+  function mixRgba(c1, c2, t) {
+    t = cl(t, 0, 1);
+    return [Math.trunc(c1[0] + (c2[0] - c1[0]) * t + 0.5), Math.trunc(c1[1] + (c2[1] - c1[1]) * t + 0.5),
+            Math.trunc(c1[2] + (c2[2] - c1[2]) * t + 0.5), Math.trunc(c1[3] + (c2[3] - c1[3]) * t + 0.5)];
+  }
+  function fmod1(x) { let f = x - Math.trunc(x); if (f < 0) f += 1; return f; }
+  function css(c, aOverride) {
+    const a = aOverride === undefined ? c[3] / 255 : aOverride;
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  }
+  function rgbStr(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+  function newCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function decodeA8Rle(u8, off, len, expected) {
+    const out = new Uint8Array(expected);
+    let pos = 0, o = 0; const end = off + len;
+    while (off + pos < end) {
+      const tag = u8[off + pos]; pos++;
+      if (tag < 0x80) { const run = tag + 1; o += run; }
+      else if (tag < 0xC0) { const run = (tag & 0x3F) + 1; out.fill(0xFF, o, o + run); o += run; }
+      else { const run = (tag & 0x3F) + 1; out.set(u8.subarray(off + pos, off + pos + run), o); pos += run; o += run; }
+      if (o > expected) throw new Error('RLE overflow');
+    }
+    if (o !== expected) throw new Error('RLE size mismatch ' + o + ' != ' + expected);
+    return out;
+  }
+  function b64ToU8(b64) {
+    const bin = atob(b64); const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+
+  // ---- package ----------------------------------------------------------
+  class NTMPackage {
+    constructor(buf) {
+      const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+      this.u8 = u8;
+      this._strDec = new TextDecoder('utf-8', { fatal: false });
+      this._strCache = new Map();
+      const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      this.magic = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
+      if (this.magic !== 'NTM1' || u8.length < 128) throw new Error('不是 NTM1 包（magic 不匹配）');
+      this.hdrSize = dv.getUint16(4, true);
+      this.abiVer = dv.getUint16(6, true);
+      this.totalBytes = dv.getUint32(8, true);
+      this.payloadCrc = dv.getUint32(12, true);
+      this.hdrCrc = dv.getUint32(16, true);
+      this.canvasW = dv.getUint16(20, true); this.canvasH = dv.getUint16(22, true);
+      this.flags = dv.getUint32(24, true);
+      this.slug = this._cstr(28, 20);
+      this.title = this._cstr(48, 32);
+      const fontDirOff = dv.getUint32(80, true), fontCount = dv.getUint16(84, true), spriteCount = dv.getUint16(86, true), spriteDirOff = dv.getUint32(88, true);
+      const apOff = dv.getUint32(92, true), apLen = dv.getUint32(96, true);
+      const spOff = dv.getUint32(100, true), spLen = dv.getUint32(104, true);
+      const palOff = dv.getUint32(108, true), palCount = dv.getUint16(112, true);
+      const progCount = dv.getUint16(114, true), progDirOff = dv.getUint32(116, true);
+      const codeOff = dv.getUint32(120, true), codeWords = dv.getUint32(124, true);
+
+      this.alphaPool = u8.subarray(apOff, apOff + apLen);
+      this.strPool = u8.subarray(spOff, spOff + spLen);
+      this.palette = [];
+      for (let i = 0; i < palCount; i++) { const v = dv.getUint32(palOff + i * 4, true); this.palette.push([v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255]); }
+
+      this.fonts = [];
+      for (let i = 0; i < fontCount; i++) {
+        const b = fontDirOff + i * 16;
+        const fid = dv.getUint16(b, true), lineH = dv.getUint16(b + 2, true), ascent = dv.getInt16(b + 4, true), gcnt = dv.getUint16(b + 6, true), gtbl = dv.getUint32(b + 8, true), fflags = dv.getUint32(b + 12, true);
+        const isRle = !!(fflags & 2);
+        const glyphs = new Map();
+        for (let j = 0; j < gcnt; j++) {
+          const p = gtbl + j * 20;
+          const cp = dv.getUint32(p, true), adv = dv.getInt16(p + 4, true), ox = dv.getInt16(p + 6, true), oy = dv.getInt16(p + 8, true);
+          const gw = dv.getUint16(p + 10, true), gh = dv.getUint16(p + 12, true), pad = dv.getUint16(p + 14, true), aoff = dv.getUint32(p + 16, true);
+          let raw = null;
+          if (gw > 0 && gh > 0) raw = isRle ? decodeA8Rle(this.alphaPool, aoff, pad, gw * gh) : this.alphaPool.slice(aoff, aoff + gw * gh);
+          glyphs.set(cp, { adv, ox, oy, w: gw, h: gh, raw, _mc: null });
+        }
+        this.fonts.push({ id: fid, lineH, ascent, scanline: !!(fflags & 1), rle: isRle, glyphs });
+      }
+
+      this.sprites = [];
+      for (let i = 0; i < spriteCount; i++) {
+        const b = spriteDirOff + i * 16;
+        const sw = dv.getUint16(b, true), sh = dv.getUint16(b + 2, true), fmt = dv.getUint8(b + 4), doff = dv.getUint32(b + 8, true), dlen = dv.getUint32(b + 12, true);
+        const raw = fmt === 2 ? decodeA8Rle(this.alphaPool, doff, dlen, sw * sh) : this.alphaPool.slice(doff, doff + sw * sh);
+        this.sprites.push({ w: sw, h: sh, fmt, raw, _mc: null });
+      }
+
+      this.progs = {};
+      for (let i = 0; i < progCount; i++) {
+        const b = progDirOff + i * 8;
+        this.progs[dv.getUint16(b, true)] = [dv.getUint16(b + 2, true), dv.getUint16(b + 4, true)];
+      }
+      this.code = new Array(codeWords);
+      for (let pc = 0; pc < codeWords; pc++) {
+        const b = codeOff + pc * 16;
+        this.code[pc] = [u8[b], u8[b + 1], u8[b + 2], u8[b + 3], dv.getFloat32(b + 4, true), dv.getFloat32(b + 8, true), dv.getUint32(b + 12, true)];
+      }
+      this.name = (this.title || this.slug || 'NTM').trim();
+    }
+    _cstr(off, maxLen) {
+      let end = off; const lim = off + maxLen;
+      while (end < lim && this.u8[end] !== 0) end++;
+      return new TextDecoder('utf-8', { fatal: false }).decode(this.u8.subarray(off, end));
+    }
+    getStr(off) {
+      let s = this._strCache.get(off); if (s !== undefined) return s;
+      let end = off; const sp = this.strPool;
+      while (end < sp.length && sp[end] !== 0) end++;
+      s = this._strDec.decode(sp.subarray(off, end));
+      this._strCache.set(off, s); return s;
+    }
+    pal(i) { return (i >= 0 && i < this.palette.length) ? this.palette[i] : [234, 126, 20, 255]; }
+  }
+
+  // 前景着色缓存：把 A8 蒙版（字形 / 精灵 / 十六进制单元 / 顶栏图标）按颜色 + 扫描线相位烘成彩色画布，
+  // 之后每次绘制只需一次 drawImage（旧实现每次都要 scratch 画布 fillRect + destination-in + save/restore，
+  // 或逐像素 JS 循环重建 ImageData）。
+  function tintMask(m, col, scanMod) {
+    const cr = Math.round(col[0]) & 255, cg = Math.round(col[1]) & 255, cb = Math.round(col[2]) & 255;
+    const key = (cr | (cg << 8) | (cb << 16) | ((scanMod + 1) << 24)) >>> 0;
+    let cache = m._tint; if (!cache) cache = m._tint = new Map();
+    let c = cache.get(key); if (c !== undefined) return c;
+    if (cache.size >= 64) cache.clear();
+    const w = m.w, h = m.h;
+    c = newCanvas(w, h); const cc = c.getContext('2d');
+    const img = cc.createImageData(w, h); const d = img.data, raw = m.raw;
+    if (scanMod < 0) {
+      for (let i = 0, j = 0, n = w * h; i < n; i++, j += 4) { d[j] = cr; d[j + 1] = cg; d[j + 2] = cb; d[j + 3] = raw[i]; }
+    } else {
+      const dr = (cr * 184) >> 8, dg = (cg * 184) >> 8, db = (cb * 184) >> 8;
+      for (let y = 0; y < h; y++) {
+        const dark = (scanMod + y) % 3 === 0;
+        const r = dark ? dr : cr, g = dark ? dg : cg, b = dark ? db : cb;
+        let j = y * w * 4; const row = y * w;
+        for (let x = 0; x < w; x++, j += 4) { d[j] = r; d[j + 1] = g; d[j + 2] = b; d[j + 3] = raw[row + x]; }
+      }
+    }
+    cc.putImageData(img, 0, 0);
+    cache.set(key, c); return c;
+  }
+
+  // ---- simulator --------------------------------------------------------
+  const MSG_META = [
+    [0, 0, 2, '胎压异常预警', '前轮 1.8 bar 偏低，请检查胎压'],
+    [1, 1, 2, '整车故障码', '检测到系统预警，请停车检查'],
+    [2, 2, 1, '蓝牙来电 / 通知', '138****8888 来电'],
+    [3, 3, 1, '边撑未收起', '请先收起边撑再启动骑行'],
+    [4, 4, 0, '龙头锁已上锁', '解锁龙头锁后即可切换 READY'],
+  ];
+  const NAVI_ACTIONS = ['左转', '右转', '左前方', '右前方', '左后方', '右后方', '掉头', '直行', '到达目的地', '进入环岛', '驶出环岛', '进入隧道', '进入服务区', '收费站', '靠左行驶', '靠右行驶', '环岛右转', '右侧掉头', '继续直行', '顺行', '向左并线', '向右并线'];
+  const SET_CAT_TITLES = ['车辆控制', '声光与屏幕', '设备信息', '仪表设置'];
+  const SET_CAT_FIRST = [0, 9, 0, 14];
+  const SET_CAT_COUNT = [9, 5, 0, 6];
+  const SET_DEFS = [
+    [0, '新国标 25 码', '最高显示速度锁定 25 km/h', ['关闭', '开启']],
+    [1, '能量回收', '滑行与刹车回收力度', ['关闭', '弱', '强']],
+    [0, '边撑感应', '放下边撑自动切入 P 档', ['关闭', '开启']],
+    [0, '坐垫感应', '离座防误拧油门保护', ['关闭', '开启']],
+    [0, 'TCS 牵引力控制', '仅查看，请在九号出行 App 中调整', ['关闭', '开启']],
+    [2, '自动关机', '静止超时自动下电时长', ['关闭', '1分钟', '3分钟', '5分钟', '10分钟', '15分钟']],
+    [1, '灯光模式', '自动感应或手动控制', ['自动', '常开', '常关']],
+    [0, 'ABS 防抱死', '仅查看，请在九号出行 App 中调整', ['关闭', '开启']],
+    [3, '自定义按键', '点击切换车把自定义功能', ['未设置', '定速巡航', '推车助力', '能量回收', '坐桶开启', '大灯切换', '双闪', '倒车', '切换模式', '音乐播放', '静音', '一键锁车']],
+    [1, '屏幕亮度', '背光等级与自动调光', ['自动', '20%', '50%', '80%', '100%']],
+    [3, '音量调节', '短按发送一次音量脉冲', ['音量 +']],
+    [1, '提示音风格', '车辆解锁与转向音效', ['默认', '科技', '运动', '静音']],
+    [0, '蓝牙媒体', '手机音频连接状态', ['未连接', '已连接']],
+    [1, '提示音量', '仪表系统音效音量', ['低', '中', '高']],
+    [1, '主题风格', '内置默认界面风格', ['运动', '极简']],
+    [0, '氮气加速动画', '急加速视觉增强开关', ['关闭', '开启']],
+    [1, '氮气触发延迟', '满足条件后等待时长', ['0.0秒', '0.5秒', '1.0秒', '1.5秒', '2.0秒']],
+    [1, '背景风格', '驾驶舱氛围灯带样式', ['呼吸光', '纯黑']],
+    [2, '外部主题管理', '切换内置或 /data 外部主题', null],
+    [3, '退出设置', '返回主驾驶舱界面', ['返回']],
+  ];
+  const SYSFONT = '"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif';
+  const IND_KEYS = ['ind_beam_mode', 'ind_pos_light', 'ind_cruise', 'ind_abs_mode', 'ind_side_stand', 'ind_head_lock', 'ind_tp_err', 'ind_obd_fault', 'ind_heated_grip', 'ind_abs_state', 'ind_auto_light', 'ind_ble_conn', 'ind_gps_bars', 'ind_weather_valid'];
+
+  class NTMSimulator {
+    constructor(pkg, canvas) {
+      this.pkg = pkg;
+      this.canvas = canvas || newCanvas(W, H);
+      this.canvas.width = W; this.canvas.height = H;
+      // 主画布每帧先铺黑、完全不透明：alpha:false 可省去与页面背景的合成开销
+      this.ctx = this.canvas.getContext('2d', { alpha: false }) || this.canvas.getContext('2d');
+
+      this.reg = new Float64Array(64);
+      this.state = new Float64Array(32);
+      this.charge_state = new Float64Array(32);
+      this.popup_state = new Float64Array(32);
+      this.arg = new Float64Array(8);
+      this.ofs_x = 0; this.ofs_y = 0; this.alpha_mul = 1;
+      this.path_pts = [];
+      this.boot_active = 0; this.boot_time = 0;
+      this.was_charging = 0; this.charge_time = 0;
+      this.was_popup = 0; this.popup_active = 0; this.popup_mix = 0;
+      this.popup_level = 1; this.popup_src = 4; this.popup_id = 103;
+      this.popup_title = '胎压异常预警'; this.popup_text = '检测到前轮胎压偏低，请减速并及时检查补气';
+      this.pwr_curve = new Float64Array(96); this.pwr_curve_head = 0;
+      this.music_title = '60%的日常 · 街区混音'; this.music_artist = 'Random Play · 磁带电台';
+      this.music_lyric_cur = '在光影交错的街头穿行'; this.music_lyric_prev = '午夜的风拂过仪表盘';
+      this.navi_road = '深南大道'; this.navi_active = 1; this.navi_video_bg = 0; this.navi_icon = 1;
+      this.navi_step_m = 350; this.navi_rem_m = 4200; this.navi_rem_s = 720; this.navi_lights = 2;
+      this.msg_visible = 0b01001; this.msg_sel = 0; this.smsg_raw = '138****8888 来电';
+      this.set_cat = 0; this.set_row = 0; this.set_focus = 1; this.set_edit = 0; this.set_scroll_y = 0;
+      this.set_vals = [0, 1, 1, 1, 1, 2, 0, 1, 1, 3, 0, 0, 1, 1, 0, 1, 2, 0, 1, 0];
+      this.sys_zero_ram = 0; this.sys_fps = 60; this.sys_render_ms = 5; this.sys_rotate_ms = 2;
+      this.cast_phase = 0; this.cast_err = 0; this.cast_hint = 0;
+      this.ind_beam_mode = 1; this.ind_pos_light = 1; this.ind_cruise = 0; this.ind_abs_mode = 1;
+      this.ind_side_stand = 0; this.ind_head_lock = 0; this.ind_tp_err = 0; this.ind_obd_fault = 0;
+      this.ind_heated_grip = 0; this.ind_abs_state = 1; this.ind_auto_light = 0; this.ind_ble_conn = 1;
+      this.ind_gps_bars = 3; this.ind_weather_valid = 1;
+      this.bat_volt_mv_ov = null; this.bat_volt_v_ov = null; this.aux_volt_mv_ov = null; this.aux_volt_v_ov = null;
+      this._measureCtx = newCanvas(8, 8).getContext('2d');
+      this._tbMask = {};
+      this._hexBake();
+    }
+
+    _hexBake() {
+      const sz = 47;
+      const fill = new Uint8Array(sz * sz), edge = new Uint8Array(sz * sz);
+      for (let dy = -23; dy <= 23; dy++) {
+        const ady = Math.abs(dy);
+        for (let dx = -21; dx <= 21; dx++) {
+          const adx = Math.abs(dx);
+          const d = Math.max(adx, adx * 0.5 + ady * 0.8660254);
+          const idx = (dy + 23) * sz + (dx + 23);
+          if (d <= 18.6) fill[idx] = 255;
+          if (d >= 18.25 && d <= 20.15) { const a = 1.0 - Math.abs(d - 19.20) / 0.95; if (a > 0.04) edge[idx] = Math.trunc(cl(a * 255.0 + 0.5, 0, 255)); }
+        }
+      }
+      this.hexFillMask = { w: sz, h: sz, raw: fill, _mc: null };
+      this.hexEdgeMask = { w: sz, h: sz, raw: edge, _mc: null };
+    }
+
+    reset() {
+      this.reg.fill(0); this.state.fill(0); this.charge_state.fill(0); this.arg.fill(0);
+      this.boot_active = 0; this.boot_time = 0; this.was_charging = 0; this.charge_time = 0;
+    }
+
+    // ---- frame buffer primitives -----------------------------------------
+    _pasteMask(m, dst_x, dst_y, col, scan, dw, dh) {
+      const eff = cl((col[3] / 255) * this.alpha_mul, 0, 1);
+      if (eff <= 0.008 || m.w <= 0 || m.h <= 0) return;
+      const w = m.w, h = m.h;
+      if (!dw) dw = w; if (!dh) dh = h;
+      const tint = tintMask(m, col, scan ? (((dst_y % 3) + 3) % 3) : -1);
+      const ctx = this.ctx;
+      ctx.globalAlpha = eff;
+      ctx.drawImage(tint, 0, 0, w, h, dst_x, dst_y, dw, dh);
+      ctx.globalAlpha = 1;
+    }
+    _fillRectAlpha(x0, y0, x1, y1, col) {
+      x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(W, x1 | 0); y1 = Math.min(H, y1 | 0);
+      if (x0 >= x1 || y0 >= y1 || col[3] <= 2) return;
+      const ctx = this.ctx;
+      if (col[3] >= 253) { ctx.fillStyle = rgbStr(col); }
+      else { ctx.fillStyle = css(col, col[3] / 255); }
+      ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    }
+    _poly(pts, fill, stroke, lw) {
+      if (pts.length < 2) return;
+      const ctx = this.ctx;
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      if (fill && fill[3] > 2) { ctx.fillStyle = css(fill, fill[3] / 255); ctx.fill(); }
+      if (stroke && stroke[3] > 2 && lw > 0.1) { ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = css(stroke, stroke[3] / 255); ctx.lineWidth = Math.max(1, Math.round(lw)); ctx.stroke(); }
+    }
+    _polyline(pts, col, lw, closed) {
+      if (pts.length < 2 || col[3] <= 2) return;
+      const ctx = this.ctx; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      if (closed) ctx.closePath();
+      ctx.strokeStyle = css(col, col[3] / 255); ctx.lineWidth = Math.max(1, Math.round(lw)); ctx.stroke();
+    }
+    _roundRectPath(x, y, w, h, r) {
+      const ctx = this.ctx; const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y); ctx.lineTo(x + w - rr, y); ctx.arcTo(x + w, y, x + w, y + rr, rr);
+      ctx.lineTo(x + w, y + h - rr); ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+      ctx.lineTo(x + rr, y + h); ctx.arcTo(x, y + h, x, y + h - rr, rr);
+      ctx.lineTo(x, y + rr); ctx.arcTo(x, y, x + rr, y, rr); ctx.closePath();
+    }
+    _rrect(x, y, w, h, rad, fill, stroke, lw) {
+      if (w <= 0 || h <= 0) return;
+      const ctx = this.ctx; ctx.save(); this._roundRectPath(x, y, w, h, rad);
+      if (fill) { ctx.fillStyle = css(fill, fill[3] / 255); ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = css(stroke, stroke[3] / 255); ctx.lineWidth = Math.max(1, Math.round(lw)); ctx.stroke(); }
+      ctx.restore();
+    }
+    _pasteMaskCrop(m, sx, sy, sw, sh, dx, dy, col, scan) {
+      const eff = cl((col[3] / 255) * this.alpha_mul, 0, 1);
+      if (eff <= 0.008 || sw <= 0 || sh <= 0) return;
+      const ctx = this.ctx;
+      if (scan) {
+        const ty = dy - sy;
+        const tint = tintMask(m, col, (((ty % 3) + 3) % 3));
+        ctx.save(); ctx.beginPath(); ctx.rect(dx, dy, sw, sh); ctx.clip();
+        ctx.globalAlpha = eff; ctx.drawImage(tint, 0, 0, m.w, m.h, dx - sx, ty, m.w, m.h); ctx.globalAlpha = 1;
+        ctx.restore(); return;
+      }
+      const tint = tintMask(m, col, -1);
+      ctx.globalAlpha = eff; ctx.drawImage(tint, sx, sy, sw, sh, dx, dy, sw, sh); ctx.globalAlpha = 1;
+    }
+
+    // ---- text ------------------------------------------------------------
+    _measureA8(fontIdx, s) {
+      if (fontIdx >= this.pkg.fonts.length) return 0;
+      const fd = this.pkg.fonts[fontIdx]; let m = fd._mw; if (!m) m = fd._mw = new Map();
+      let total = m.get(s); if (total !== undefined) return total;
+      total = 0; let n = 0;
+      for (const ch of s) { if (n++ >= 128) break; const g = fd.glyphs.get(ch.codePointAt(0)); total += g ? g.adv : Math.floor(fd.lineH / 3); }
+      if (m.size > 512) m.clear();
+      m.set(s, total); return total;
+    }
+    _drawA8Text(fontIdx, fx, fy, col, align, s) {
+      if (!s || fontIdx >= this.pkg.fonts.length) return;
+      const fd = this.pkg.fonts[fontIdx]; const w = this._measureA8(fontIdx, s);
+      let penX = Math.round(fx + this.ofs_x);
+      if (align === 1) penX -= Math.floor(w / 2); else if (align === 2) penX -= w;
+      const baseY = Math.round(fy + this.ofs_y) - Math.floor(fd.lineH / 2) + fd.ascent;
+      const scan = fd.scanline; let n = 0;
+      for (const ch of s) {
+        if (n++ >= 128) break;
+        const g = fd.glyphs.get(ch.codePointAt(0));
+        if (!g) { penX += Math.floor(fd.lineH / 3); continue; }
+        if (g.raw) this._pasteMask(g, penX + g.ox, baseY + g.oy, col, scan);
+        penX += g.adv;
+      }
+    }
+    _measureSys(s, px, bold) {
+      let cache = this._mwCache; if (!cache) cache = this._mwCache = new Map();
+      const key = px + '|' + (bold ? 1 : 0) + '|' + s;
+      let w = cache.get(key); if (w !== undefined) return w;
+      const c = this._measureCtx; c.font = (bold ? '800 ' : '700 ') + px + 'px ' + SYSFONT; w = c.measureText(s).width;
+      if (cache.size > 1024) cache.clear();
+      cache.set(key, w); return w;
+    }
+    _drawDynText(text, x, y, size, col, align, maxW) {
+      if (!text) return;
+      const eff = cl((col[3] / 255) * this.alpha_mul, 0, 1);
+      if (eff <= 0.01) return;
+      const px = Math.max(8, Math.min(72, size | 0));
+      let s = text;
+      if (maxW > 12 && this._measureSys(s, px, true) > maxW) {
+        let lo = 0, hi = s.length;
+        while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (this._measureSys(s.slice(0, mid) + '...', px, true) <= maxW) lo = mid; else hi = mid - 1; }
+        s = lo > 0 ? s.slice(0, lo) + '...' : '...';
+      }
+      const ctx = this.ctx;
+      ctx.font = '800 ' + px + 'px ' + SYSFONT; ctx.textBaseline = 'middle';
+      ctx.textAlign = align === 0 ? 'left' : (align === 1 ? 'center' : 'right');
+      ctx.globalAlpha = eff; ctx.fillStyle = rgbStr(col);
+      ctx.fillText(s, x + this.ofs_x, y + this.ofs_y);
+      ctx.globalAlpha = 1;
+    }
+    _formatVal(fmt, v) {
+      const iv = v >= 0 ? Math.trunc(v + 0.5) : Math.trunc(v - 0.5);
+      const p2 = (n) => (n < 10 ? '0' + n : '' + n);
+      switch (fmt) {
+        case FMT.INT: return '' + iv;
+        case FMT.D1: { const d10 = Math.abs(Math.trunc(v * 10 + (v >= 0 ? 0.5 : -0.5))); return Math.floor(d10 / 10) + '.' + (d10 % 10); }
+        case FMT.PCT: return iv + '%';
+        case FMT.PCT1: { const p = Math.trunc(v * 10 + 0.5); return Math.floor(p / 10) + '.' + (p % 10) + '%'; }
+        case FMT.HM: return p2(Math.trunc(this.reg[21]) % 24) + ':' + p2(Math.trunc(this.reg[22]) % 60);
+        case FMT.MS: { const m = Math.max(0, iv); return p2(Math.floor(m / 60)) + ':' + p2(m % 60); }
+        case FMT.S1: { let d = Math.trunc(v * 10 + (v >= 0 ? 0.5 : -0.5)); const neg = d < 0; d = Math.abs(d); return (neg ? '-' : '') + Math.floor(d / 10) + '.' + (d % 10); }
+        case FMT.KM: return iv + ' km';
+        case FMT.KW: { let d = Math.trunc(v * 0.01 + (v >= 0 ? 0.5 : -0.5)); const neg = d < 0; d = Math.abs(d); return (neg ? '-' : '') + Math.floor(d / 10) + '.' + (d % 10) + ' kW'; }
+        case FMT.BAR: { const d = Math.trunc(v * 10 + 0.5); return Math.floor(d / 10) + '.' + (d % 10) + ' bar'; }
+        case FMT.DEGC: return iv + '°C';
+        case FMT.KM1: { const d = Math.trunc(v * 10 + 0.5); return Math.floor(d / 10) + '.' + (d % 10) + ' km'; }
+        case FMT.KMH: return iv + ' km/h';
+        case FMT.PEAKKW: { const d = Math.trunc(v * 0.01 + 0.5); return '峰值 ' + Math.floor(d / 10) + '.' + (d % 10) + ' kW'; }
+        case FMT.KWNUM: { let d = Math.trunc(v * 0.01 + (v >= 0 ? 0.5 : -0.5)); const neg = d < 0; d = Math.abs(d); return (neg ? '-' : '') + Math.floor(d / 10) + '.' + (d % 10); }
+        case FMT.SYNC: { const p = Math.trunc(cl(v, 0, 100) * 10 + 0.5); return Math.floor(p / 10) + '.' + (p % 10); }
+        case FMT.D2: { let d = Math.trunc(v * 100 + (v >= 0 ? 0.5 : -0.5)); const neg = d < 0; d = Math.abs(d); return (neg ? '-' : '') + Math.floor(d / 100) + '.' + p2(d % 100); }
+        default: return p2(iv);
+      }
+    }
+
+    // ---- navi icon -------------------------------------------------------
+    _drawNaviIcon(cx, cy, size, col, icon) {
+      const eff = cl((col[3] / 255) * this.alpha_mul, 0, 1);
+      if (eff <= 0.01) return;
+      const sz = cl(size > 0 ? size : 52, 12, 200);
+      const gx = cx + this.ofs_x, gy = cy + this.ofs_y;
+      const r = sz * 0.44, lw = Math.max(1, Math.round(sz >= 40 ? 4.4 : 2.2)), hd = r * 0.62;
+      const ctx = this.ctx; ctx.save();
+      ctx.strokeStyle = css(col, eff); ctx.fillStyle = css(col, eff); ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      const chev = (tx, ty, dx, dy) => {
+        const bx = tx - dx * hd, by = ty - dy * hd, px = -dy * hd * 0.78, py = dx * hd * 0.78;
+        ctx.beginPath(); ctx.moveTo(bx + px, by + py); ctx.lineTo(tx, ty); ctx.lineTo(bx - px, by - py); ctx.stroke();
+      };
+      if ([8, 11, 12, 13, 14].includes(icon)) {
+        ctx.beginPath(); ctx.arc(gx, gy, r * 0.72, 0, Math.PI * 2); ctx.lineWidth = Math.max(1, Math.round(lw * 0.75)); ctx.stroke();
+        ctx.beginPath(); ctx.arc(gx, gy, r * 0.34, 0, Math.PI * 2); ctx.fill();
+      } else if ([9, 10, 15, 16].includes(icon)) {
+        ctx.beginPath(); ctx.arc(gx, gy + r * 0.14, r * 0.44, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(gx, gy - r * 0.30); ctx.lineTo(gx, gy - r * 0.84); ctx.stroke();
+        chev(gx, gy - r * 0.84, 0, -1);
+      } else if (icon === 6 || icon === 17) {
+        const sx = icon === 6 ? 1 : -1;
+        ctx.beginPath(); ctx.moveTo(gx + sx * r * 0.42, gy + r * 0.86); ctx.lineTo(gx + sx * r * 0.42, gy - r * 0.25);
+        for (let k = 1; k <= 8; k++) {
+          const ang = (sx > 0 ? 0 : Math.PI) + (sx > 0 ? -Math.PI : Math.PI) * (k / 8);
+          ctx.lineTo(gx + r * 0.42 * Math.cos(ang), gy - r * 0.25 + r * 0.42 * Math.sin(ang));
+        }
+        ctx.lineTo(gx - sx * r * 0.42, gy + r * 0.56); ctx.stroke();
+        chev(gx - sx * r * 0.42, gy + r * 0.64, 0, 1);
+      } else {
+        const segs = [[10, 29, 10, -3, -27, -3, -64, 0], [-10, 29, -10, -3, 27, -3, 64, 0], [10, 29, 10, 4, -22, -27, -45, -45], [-10, 29, -10, 4, 22, -27, 45, -45], [10, 29, 10, -14, -22, 17, -45, 45], [-10, 29, -10, -14, 22, 17, 45, 45], [0, 29, 0, 0, 0, -27, 0, -64]];
+        const row = icon === 20 ? 0 : (icon === 21 ? 1 : (icon >= 0 && icon <= 5 ? icon : 6));
+        const g = segs[row], sc = r / 32;
+        ctx.beginPath(); ctx.moveTo(gx + g[0] * sc, gy + g[1] * sc); ctx.lineTo(gx + g[2] * sc, gy + g[3] * sc); ctx.lineTo(gx + g[4] * sc, gy + g[5] * sc); ctx.stroke();
+        chev(gx + g[4] * sc, gy + g[5] * sc, g[6] / 64, g[7] / 64);
+      }
+      ctx.restore();
+    }
+
+    // ---- effect primitives -----------------------------------------------
+    _drawChamferPanel(x, y, w, h, ch, fill, border, lw, mode) {
+      x += this.ofs_x; y += this.ofs_y;
+      const fa = Math.trunc(cl(fill[3] * this.alpha_mul, 0, 255)), ba = Math.trunc(cl(border[3] * this.alpha_mul, 0, 255));
+      const fc = [fill[0], fill[1], fill[2], fa], bc = [border[0], border[1], border[2], ba];
+      let pts;
+      if (mode === 1) pts = [[x + ch, y], [x + w + ch, y], [x + w, y + h], [x, y + h]];
+      else if (mode === 2 || ch <= 0.1) pts = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+      else if (mode === 3) {
+        pts = [[x, y], [x + w - ch, y], [x + w, y + ch], [x + w, y + h], [x + ch, y + h], [x, y + h - ch]];
+        this._poly(pts, fa > 2 ? fc : null, null, 0);
+        if (lw < 0.5 && fa > 12) {
+          const sc = [12, 4, 8, Math.trunc(0.22 * fa)];
+          for (let py = Math.trunc(y + 1); py < Math.trunc(y + h); py++) {
+            if (py % 3 !== 1) continue;
+            const xl = py > y + h - ch ? (x + (py - (y + h - ch))) : x;
+            const xr = py < y + ch ? (x + w - (y + ch - py)) : (x + w);
+            if (xr > xl + 1.0) this._fillRectAlpha(Math.trunc(xl + 0.5), py, Math.trunc(xr + 0.5), py + 1, sc);
+          }
+        } else if (lw >= 2.5 && ba > 2) {
+          const barBot = lw < ch ? (y + h - ch + lw) : (y + h);
+          this._poly([[x, y], [x + lw, y], [x + lw, barBot], [x, y + h - ch]], bc, null, 0);
+        }
+        return;
+      } else pts = [[x + ch, y], [x + w, y], [x + w, y + h - ch], [x + w - ch, y + h], [x, y + h], [x, y + ch]];
+      this._poly(pts, fa > 2 ? fc : null, (ba > 2 && lw > 0.1) ? bc : null, lw);
+    }
+    _drawHexCell(cx, cy, r, fill, stroke, flatTop, lw) {
+      const cs = flatTop ? [1, 0.5, -0.5, -1, -0.5, 0.5] : [0.866025, 0, -0.866025, -0.866025, 0, 0.866025];
+      const sn = flatTop ? [0, -0.866025, -0.866025, 0, 0.866025, 0.866025] : [-0.5, -1, -0.5, 0.5, 1, 0.5];
+      const pts = []; for (let i = 0; i < 6; i++) pts.push([cx + r * cs[i], cy + r * sn[i]]);
+      this._poly(pts, fill[3] > 2 ? fill : null, stroke[3] > 2 ? stroke : null, lw);
+    }
+    _drawHexGrid(mode, col, altCol, phase, intensity, splitV) {
+      const cy0 = (mode === 1 || mode === 4) ? 0 : 31, cy1 = (mode === 1 || mode === 4) ? H : 418;
+      const altA0 = altCol[3] / 255;
+      for (let dr = -7; dr < 8; dr++) {
+        const cy = 240 + dr * 36;
+        if (cy + 24 < cy0 || cy - 24 > cy1) continue;
+        const rowX = (dr & 1) ? 20.7846 : 0;
+        for (let dc = -11; dc < 12; dc++) {
+          const cx = Math.trunc(427.0 + dc * 41.5692 + rowX + 0.5);
+          if (cx + 22 < 0 || cx - 22 > W) continue;
+          let bcol = null, fcol = null;
+          if (mode === 0) {
+            const ba = altA0 * 0.24 * intensity;
+            bcol = [altCol[0], altCol[1], altCol[2], Math.trunc(cl(ba) * 255)];
+            const h = (dr + 16) * 73 + (dc + 16) * 139;
+            const sn = Math.sin((h & 31) * 0.25 + phase * 1.9);
+            let boost = ((h >> 5) & 7) === 0 && sn > 0.35 ? (sn - 0.35) * 0.70 : 0;
+            if (splitV > 0.03) {
+              const dist = Math.hypot(cx - 427, cy - 240); const w = fmod1(phase * 1.15 - dist / 240);
+              if (w < 0.26) boost = Math.max(boost, (1 - w / 0.26) * splitV * 0.55);
+            }
+            if (boost > 0.02) { bcol = [col[0], col[1], col[2], Math.trunc(cl(0.28 + 0.65 * boost) * intensity * 255)]; fcol = [col[0], col[1], col[2], Math.trunc(cl(0.16 * boost * intensity) * 255)]; }
+          } else if (mode === 1) {
+            bcol = [altCol[0], altCol[1], altCol[2], Math.trunc(cl(0.10 * intensity) * 255)];
+            const dist = Math.hypot(cx - 427, cy - 240);
+            if (dist >= 68 && dist <= 184) {
+              let ang = Math.atan2(cx - 427, -(cy - 240)); if (ang < 0) ang += 2 * Math.PI;
+              const frac = ang / (2 * Math.PI);
+              if (frac <= phase) { const rk = 0.72 + 0.28 * ((dist - 68) / 116); bcol = [col[0], col[1], col[2], Math.trunc(cl(0.96 * rk * intensity) * 255)]; fcol = [col[0], col[1], col[2], Math.trunc(cl(0.44 * rk * intensity) * 255)]; }
+              else bcol = [col[0], col[1], col[2], Math.trunc(cl(0.24 * intensity) * 255)];
+            }
+          } else if (mode === 2) {
+            const frontX = splitV >= 0 ? (880 - phase * 1080) : (-200 + phase * 1080);
+            const d = splitV >= 0 ? (cx - frontX) : (frontX - cx);
+            if (d >= 0 && d < 220) { const k = (1 - d / 220) * intensity; bcol = [col[0], col[1], col[2], Math.trunc(cl(0.96 * k) * 255)]; fcol = [col[0], col[1], col[2], Math.trunc(cl(0.46 * k) * 255)]; }
+          } else if (mode === 3) {
+            const ed = Math.hypot((cx - 427) / 360, (cy - 230) / 188);
+            if (ed >= 0.62 && ed <= 1.24) {
+              const w = fmod1(phase * 2.1 + ed * 1.9);
+              if (w < 0.48) { const k = (1 - w / 0.48) * intensity; bcol = [col[0], col[1], col[2], Math.trunc(cl(0.95 * k) * 255)]; fcol = [col[0], col[1], col[2], Math.trunc(cl(0.42 * k) * 255)]; }
+              else bcol = [col[0], col[1], col[2], Math.trunc(cl(0.24 * intensity) * 255)];
+            }
+          } else if (mode === 4) {
+            const siren = 0.5 + 0.5 * Math.sin(phase * 9.6);
+            let h = (dr + 16) * 97 + (dc + 16) * 151; h ^= (h >> 3);
+            const cph = (h & 63) * 0.09817477; const cw = 0.5 + 0.5 * Math.sin(phase * 7.4 + cph);
+            const g = cw * cw * (0.48 + 0.52 * siren);
+            bcol = [altCol[0], altCol[1], altCol[2], Math.trunc(cl((0.26 + 0.26 * siren + 0.46 * g) * intensity) * 255)];
+            fcol = [col[0], col[1], col[2], Math.trunc(cl((0.05 + 0.13 * siren + 0.28 * g) * intensity) * 255)];
+          } else if (mode === 5) {
+            const dist = Math.hypot(cx - 427, cy - 240), d = phase * 680 - dist;
+            if (d >= 0 && d < 118) { const k = (1 - d / 118) * intensity; bcol = [col[0], col[1], col[2], Math.trunc(cl(0.82 * k) * 255)]; fcol = [col[0], col[1], col[2], Math.trunc(cl(0.24 * k) * 255)]; }
+          }
+          if (fcol && fcol[3] > 3) this._pasteMask(this.hexFillMask, cx - 23, cy - 23, fcol);
+          if (bcol && bcol[3] > 3) this._pasteMask(this.hexEdgeMask, cx - 23, cy - 23, bcol);
+        }
+      }
+    }
+    _drawDiagBar(x0, x1, yy, hh, step, scr, col) {
+      const a = Math.trunc(cl((col[3] / 255) * this.alpha_mul) * 255);
+      if (a <= 2 || x1 <= x0 || hh < 1.0) return;
+      const iy0 = Math.max(0, Math.trunc(yy)), iy1 = Math.min(H, Math.trunc(yy + hh + 0.5));
+      x0 = Math.max(0, x0); x1 = Math.min(W, x1);
+      if (iy0 >= iy1 || x0 >= x1) return;
+      const w = x1 - x0, h = iy1 - iy0, sw = step * 0.48;
+      const phase = ((scr - x0 - iy0) % step + step) % step;
+      const fillC = css([col[0], col[1], col[2], a], a / 255);
+      const ctx = this.ctx; ctx.save(); ctx.beginPath(); ctx.rect(x0, iy0, w, h); ctx.clip(); ctx.fillStyle = fillC;
+      let px = -h - step + phase;
+      while (px < w + h + step) {
+        ctx.beginPath(); ctx.moveTo(x0 + px, iy0); ctx.lineTo(x0 + px + sw, iy0); ctx.lineTo(x0 + px + sw - h, iy0 + h); ctx.lineTo(x0 + px - h, iy0 + h); ctx.closePath(); ctx.fill();
+        px += step;
+      }
+      ctx.restore();
+    }
+    _drawHazardTape(yL, yR, thick, scrollPx, bg, stripe, sprId, stampCol) {
+      const dep = this.arg[4]; this.arg[4] = 0;
+      yL += this.ofs_y; yR += this.ofs_y;
+      const alpha = cl((stripe[3] / 255) * this.alpha_mul, 0, 1);
+      if (alpha <= 0.01) return;
+      let cx0 = 0, cx1 = W;
+      if (dep > 0.001 && dep < 0.999) cx1 = Math.min(cx1, Math.trunc(854 * dep));
+      else if (dep > -0.999 && dep < -0.001) cx0 = Math.max(cx0, Math.trunc(854 * (1 - (-dep))));
+      if (cx0 >= cx1) return;
+      const hh = thick * 0.5;
+      const yTop = Math.min(yL, yR) - hh - 3, yBot = Math.max(yL, yR) + hh + 3;
+      if (yBot <= 0 || yTop >= H) return;
+      const slope = (yR - yL) / W;
+      const ctx = this.ctx; ctx.save();
+      const topL = yL - hh, botL = yL + hh;
+      ctx.beginPath();
+      const xlT = cx0, xrT = cx1;
+      ctx.moveTo(xlT, topL + slope * xlT); ctx.lineTo(xrT, topL + slope * xrT);
+      ctx.lineTo(xrT, botL + slope * xrT); ctx.lineTo(xlT, botL + slope * xlT); ctx.closePath(); ctx.clip();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = rgbStr(bg); ctx.fillRect(cx0, yTop, cx1 - cx0, yBot - yTop);
+      const bh = yBot - yTop;
+      let step = 24; const scr = Math.trunc(scrollPx);
+      let off = (((-scr - cx0 - yTop) % step) + step) % step;
+      let px = -bh - step + off;
+      ctx.fillStyle = rgbStr(stripe);
+      while (px < (cx1 - cx0) + bh + step) {
+        ctx.beginPath(); ctx.moveTo(cx0 + px, yTop); ctx.lineTo(cx0 + px + 12, yTop); ctx.lineTo(cx0 + px + 12 - bh, yTop + bh); ctx.lineTo(cx0 + px - bh, yTop + bh); ctx.closePath(); ctx.fill();
+        px += step;
+      }
+      const hasSpr = sprId < this.pkg.sprites.length;
+      if (hasSpr) {
+        const inner = Math.max(2, hh - 5);
+        ctx.fillStyle = rgbStr(stripe);
+        ctx.beginPath(); ctx.moveTo(cx0, yL - inner + slope * cx0); ctx.lineTo(cx1, yL - inner + slope * cx1); ctx.lineTo(cx1, yL + inner + slope * cx1); ctx.lineTo(cx0, yL + inner + slope * cx0); ctx.closePath(); ctx.fill();
+      } else {
+        ctx.strokeStyle = rgbStr(stripe); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx0, yL - hh + 1 + slope * cx0); ctx.lineTo(cx1, yL - hh + 1 + slope * cx1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx0, yL + hh - 1 + slope * cx0); ctx.lineTo(cx1, yL + hh - 1 + slope * cx1); ctx.stroke();
+      }
+      ctx.restore();
+      if (hasSpr) {
+        const sp = this.pkg.sprites[sprId]; const sStep = sp.w + 18;
+        const phase2 = ((scr % sStep) + sStep) % sStep;
+        const scol = [stampCol[0], stampCol[1], stampCol[2], Math.trunc(cl(alpha, 0, 1) * 255)];
+        for (let sx = -phase2; sx < cx1; sx += sStep) {
+          if (sx + sp.w <= cx0) continue;
+          const midX = sx + sp.w * 0.5, yc = yL + slope * midX, sy0 = Math.trunc(yc - sp.h * 0.5);
+          if (sx >= cx0 && sx + sp.w <= cx1) this._pasteMask(sp, sx, sy0, scol);
+          else { const lx0 = Math.max(0, cx0 - sx), lx1 = Math.min(sp.w, cx1 - sx); if (lx1 > lx0) this._pasteMaskCrop(sp, lx0, 0, lx1 - lx0, sp.h, sx + lx0, sy0, scol); }
+        }
+      }
+    }
+    _drawSegBar(x, y, w, h, nsegs, ratio, slant, onCol, offA, gradCol) {
+      const regenR = cl(this.arg[4], 0, 1); this.arg[4] = 0;
+      x += this.ofs_x; y += this.ofs_y;
+      ratio = cl(ratio, 0, 1);
+      const onC = [onCol[0], onCol[1], onCol[2], Math.trunc(cl((onCol[3] / 255) * this.alpha_mul) * 255)];
+      const grC = [gradCol[0], gradCol[1], gradCol[2], Math.trunc(cl((gradCol[3] / 255) * this.alpha_mul) * 255)];
+      if (w < h && nsegs === 0) {
+        const zeroY = y + h * 0.78;
+        this._fillRectAlpha(Math.trunc(x), Math.trunc(y), Math.trunc(x + w), Math.trunc(zeroY), [255, 240, 220, Math.trunc(25 * this.alpha_mul)]);
+        this._fillRectAlpha(Math.trunc(x), Math.trunc(zeroY), Math.trunc(x + w), Math.trunc(y + h), [255, 240, 220, Math.trunc(15 * this.alpha_mul)]);
+        if (ratio > 0.005) {
+          const topY = Math.trunc(zeroY - (zeroY - y) * ratio), botY = Math.trunc(zeroY);
+          const gx0 = Math.trunc(x) + 1, gw = Math.trunc(x + w) - 1 - gx0;
+          if (botY > topY && gw > 0) {
+            // 竖向能量条：整段一次线性渐变填充（旧实现逐像素行 fillRect，最多 300+ 次/帧）
+            const g = this.ctx.createLinearGradient(0, y, 0, zeroY);
+            for (let k = 0; k <= 12; k++) { const f = k / 12; const hc = mixRgba(onC, grC, cl((1 - f) * 1.15 - 0.15)); g.addColorStop(f, css(hc, hc[3] / 255)); }
+            const ctx = this.ctx; ctx.save(); ctx.fillStyle = g; ctx.fillRect(gx0, topY, gw, botY - topY); ctx.restore();
+          }
+        }
+        if (regenR > 0.005) {
+          const botY = Math.trunc(zeroY + (y + h - zeroY) * regenR);
+          this._fillRectAlpha(Math.trunc(x) + 1, Math.trunc(zeroY), Math.trunc(x + w) - 1, botY, [120, 235, 40, Math.trunc(255 * this.alpha_mul)]);
+        }
+        for (let yy = y + 12.5; yy < y + h; yy += 12.5) this._fillRectAlpha(Math.trunc(x), Math.trunc(yy), Math.trunc(x + w), Math.trunc(yy + 2.4), [13, 5, 20, Math.trunc(224 * this.alpha_mul)]);
+        this._fillRectAlpha(Math.trunc(x), Math.trunc(y), Math.trunc(x) + 1, Math.trunc(y + h), [255, 240, 220, Math.trunc(72 * this.alpha_mul)]);
+        this._fillRectAlpha(Math.trunc(x + w) - 1, Math.trunc(y), Math.trunc(x + w), Math.trunc(y + h), [255, 240, 220, Math.trunc(64 * this.alpha_mul)]);
+        this._fillRectAlpha(Math.trunc(x) - 2, Math.trunc(zeroY) - 1, Math.trunc(x + w) + 2, Math.trunc(zeroY) + 1, [242, 145, 51, Math.trunc(230 * this.alpha_mul)]);
+        return;
+      }
+      if (nsegs === 1 && w >= h) {
+        if (offA > 0.005) this._fillRectAlpha(Math.trunc(x), Math.trunc(y), Math.trunc(x + w + 0.5), Math.trunc(y + h + 0.5), [onC[0], onC[1], onC[2], Math.trunc(cl(offA * this.alpha_mul) * 255)]);
+        const fw = w * ratio;
+        if (fw >= 0.8) {
+          const col = mixRgba(onC, grC, ratio);
+          if (Math.abs(slant) > 0.1) this._poly([[x + slant, y], [x + fw + slant, y], [x + fw, y + h], [x, y + h]], col, null, 0);
+          else this._fillRectAlpha(Math.trunc(x), Math.trunc(y), Math.trunc(x + fw + 0.5), Math.trunc(y + h + 0.5), col);
+        }
+        return;
+      }
+      if (!(nsegs >= 1 && nsegs <= 64)) return;
+      const lit = Math.trunc(ratio * nsegs + 0.35);
+      if (w >= h) {
+        const gap = nsegs > 16 ? 2 : 4, sw = (w - gap * (nsegs - 1)) / nsegs;
+        const ctx = this.ctx, sl = Math.abs(slant) > 0.1;
+        for (let i = 0; i < nsegs; i++) {
+          const sx = x + i * (sw + gap), t = nsegs > 1 ? i / (nsegs - 1) : 0;
+          const dc = mixRgba(onC, grC, t);
+          const col = i < lit ? dc : [dc[0], dc[1], dc[2], Math.trunc(cl(offA * this.alpha_mul) * 255)];
+          if (sl) {
+            if (col[3] <= 2) continue;
+            ctx.beginPath(); ctx.moveTo(sx + slant, y); ctx.lineTo(sx + sw + slant, y); ctx.lineTo(sx + sw, y + h); ctx.lineTo(sx, y + h); ctx.closePath();
+            ctx.fillStyle = css(col, col[3] / 255); ctx.fill();
+          } else this._fillRectAlpha(Math.trunc(sx), Math.trunc(y), Math.trunc(sx + sw), Math.trunc(y + h), col);
+        }
+      } else {
+        const gap = 3, sh = (h - gap * (nsegs - 1)) / nsegs;
+        for (let i = 0; i < nsegs; i++) {
+          const sy = (y + h) - (i + 1) * sh - i * gap, t = nsegs > 1 ? i / (nsegs - 1) : 0;
+          const dc = mixRgba(onC, grC, t);
+          const col = i < lit ? dc : [dc[0], dc[1], dc[2], Math.trunc(cl(offA * this.alpha_mul) * 255)];
+          this._fillRectAlpha(Math.trunc(x), Math.trunc(sy), Math.trunc(x + w), Math.trunc(sy + sh), col);
+        }
+      }
+    }
+    _drawSlantSpeed(fontIdx, cx, cy, scale, spd, ghostC, actC) {
+      if (fontIdx >= this.pkg.fonts.length) return;
+      const fd = this.pkg.fonts[fontIdx]; const g0 = fd.glyphs.get(48); if (!g0) return;
+      spd = Math.max(0, Math.min(199, spd | 0));
+      const digs = [Math.floor(spd / 100), Math.floor(spd / 10) % 10, spd % 10];
+      const act = [spd >= 100, spd >= 10, true];
+      const adv = g0.adv * scale, lh = fd.lineH * scale;
+      const startX = cx + this.ofs_x - adv * 1.5;
+      const baseY = cy + this.ofs_y - lh * 0.5 + fd.ascent * scale;
+      const scan = fd.scanline && lh >= 32;
+      const isUnit = scale >= 0.99 && scale <= 1.01;
+      for (let i = 0; i < 3; i++) {
+        const d = act[i] ? digs[i] : 0; const g = d === 0 ? g0 : fd.glyphs.get(48 + d);
+        if (!g || !g.raw) continue;
+        const col = act[i] ? actC : ghostC;
+        const dx = Math.trunc(startX + i * adv + g.ox * scale + 0.5), dy = Math.trunc(baseY + g.oy * scale + 0.5);
+        if (isUnit) this._pasteMask(g, dx, dy, col, scan && act[i]);
+        else this._pasteMask(g, dx, dy, col, scan && act[i], Math.max(1, Math.trunc(g.w * scale + 0.5)), Math.max(1, Math.trunc(g.h * scale + 0.5)));
+      }
+    }
+    _drawSineScope(x, y, w, h, phase, amp, c1, c2) {
+      const mid = y + h * 0.5;
+      this._fillRectAlpha(Math.trunc(x), Math.trunc(mid), Math.trunc(x + w), Math.trunc(mid) + 1, [c1[0], c1[1], c1[2], 64]);
+      const pts1 = [], pts2 = [], steps = 42, dx = w / steps;
+      for (let i = 0; i <= steps; i++) {
+        const px = x + i * dx, t = i / steps, env = Math.sin(t * Math.PI);
+        pts1.push([px, mid + Math.sin(t * 14 + phase) * (h * 0.34 * amp * env)]);
+        pts2.push([px, mid + Math.sin(t * 14 + phase + 2.5) * (h * 0.28 * amp * env)]);
+      }
+      const col1 = [c1[0], c1[1], c1[2], Math.trunc(cl((c1[3] / 255) * this.alpha_mul) * 255)];
+      const col2 = [c2[0], c2[1], c2[2], Math.trunc(cl((c2[3] / 255) * this.alpha_mul) * 255)];
+      const ctx = this.ctx; ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = 2;
+      ctx.strokeStyle = css(col1, col1[3] / 255); ctx.beginPath(); pts1.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+      ctx.strokeStyle = css(col2, col2[3] / 255); ctx.beginPath(); pts2.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+      ctx.restore();
+    }
+    _drawPwrCurve(x, y, w, h, lineC, fillC, gridC) {
+      const zy = y + h * 0.72;
+      this._fillRectAlpha(Math.trunc(x), Math.trunc(zy), Math.trunc(x + w), Math.trunc(zy) + 1, gridC);
+      const n = 96; let maxP = 4000; for (let i = 0; i < n; i++) maxP = Math.max(maxP, this.pwr_curve[i]);
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const pw = this.pwr_curve[(this.pwr_curve_head + i) % n];
+        const px = x + i * (w / (n - 1));
+        const py = cl(zy - (pw / maxP) * (h * 0.66), y + 4, y + h - 4);
+        if (pw > 10) this._fillRectAlpha(Math.trunc(px), Math.trunc(py), Math.trunc(px + w / n + 1), Math.trunc(zy), fillC);
+        pts.push([px, py]);
+      }
+      const ctx = this.ctx; ctx.save(); ctx.strokeStyle = rgbStr(lineC); ctx.lineWidth = 2; ctx.lineJoin = 'round';
+      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore();
+    }
+    _radialGlow(cx, cy, rad, col) {
+      if (rad <= 1 || col[3] <= 2) return;
+      const a0 = col[3] / 255; const ctx = this.ctx; ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      for (let i = 0; i <= 8; i++) { const f = i / 8, u = 1 - f * f, k = u * u * a0; g.addColorStop(f, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + k + ')'); }
+      ctx.fillStyle = g; ctx.fillRect(cx - rad, cy - rad, rad * 2 + 1, rad * 2 + 1); ctx.restore();
+    }
+    _linearGrad(x, y, w, h, c0, c1, vertical) {
+      const ctx = this.ctx; ctx.save();
+      const g = vertical ? ctx.createLinearGradient(x, y, x, y + h) : ctx.createLinearGradient(x, y, x + w, y);
+      g.addColorStop(0, css(c0, c0[3] / 255)); g.addColorStop(1, css(c1, c1[3] / 255));
+      ctx.fillStyle = g; ctx.fillRect(x, y, w, h); ctx.restore();
+    }
+    _drawSpriteRot(a, b, c, f0, f1, u0) {
+      const cx = cl(this.arg[0], -512, 1400) + this.ofs_x, cy = cl(this.arg[1], -512, 1024) + this.ofs_y;
+      const ang = cl(this.arg[2], -1e4, 1e4);
+      let sx = (b & 1) ? (f0 > 0 ? f0 : this.arg[3]) : this.arg[3];
+      let sy = (b & 1) ? sx : this.arg[4];
+      sx = cl(sx, 0.02, 16); sy = cl(sy, 0.02, 16);
+      const pivX = cl(this.arg[5], -512, 512), pivY = cl(this.arg[6], -512, 512);
+      this.arg[5] = 0; this.arg[6] = 0;
+      const sprId = (b & 0x80) ? Math.trunc(cl(this.reg[a & 63], 0, 63)) : a;
+      if (!(sprId >= 0 && sprId < this.pkg.sprites.length)) return;
+      const sp = this.pkg.sprites[sprId]; if (sp.fmt !== 0) return;
+      const cc = this.pkg.pal(u0 & 127);
+      const al = c < 64 ? cl(this.reg[c & 63]) : (f1 >= 0 ? cl(f1) : cc[3] / 255);
+      const col = [cc[0], cc[1], cc[2], Math.trunc(al * 255 + 0.5)];
+      const ox = sp.w * 0.5 + pivX, oy = sp.h * 0.5 + pivY;
+      const ctx = this.ctx; ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang); ctx.scale(sx, sy);
+      this._pasteMask(sp, -ox, -oy, col);
+      ctx.restore();
+    }
+    _opColor(palIdx, alphaReg, fAlpha) {
+      const cc = this.pkg.pal(palIdx); let al;
+      if (alphaReg < 64) al = cl(this.reg[alphaReg], 0, 1); else if (fAlpha >= 0) al = cl(fAlpha, 0, 1); else al = cc[3] / 255;
+      return [cc[0], cc[1], cc[2], Math.trunc(cl(al * this.alpha_mul, 0, 1) * 255 + 0.5)];
+    }
+
+    // ---- host data: ext regs / dynamic text ------------------------------
+    _activeMsgs() {
+      if (this._msgVisCache === this.msg_visible) return this._msgsCache;
+      this._msgVisCache = this.msg_visible;
+      return (this._msgsCache = MSG_META.filter(m => (this.msg_visible & (1 << m[0]))));
+    }
+    _naviIconGroup(ic) {
+      if ([8, 11, 12, 13, 14].includes(ic)) return 2;
+      if ([9, 10, 15, 16].includes(ic)) return 3;
+      if (ic === 6 || ic === 17) return 4;
+      if ([0, 2, 4, 20].includes(ic)) return 5;
+      if ([1, 3, 5, 21].includes(ic)) return 6;
+      return 1;
+    }
+    _splitPopup2Lines() {
+      const mw = this.arg[0] > 40 ? cl(this.arg[0], 60, 800) : 462;
+      const px = this.arg[1] > 6 ? Math.round(cl(this.arg[1], 8, 48)) : 14;
+      const msg = this.popup_text || '请检查车辆状态';
+      const key = px + '|' + mw + '|' + msg;
+      let c = this._popCache; if (!c) c = this._popCache = new Map();
+      let r = c.get(key); if (r !== undefined) return r;
+      if (this._measureSys(msg, px, true) <= mw) r = [msg, '', 1];
+      else {
+        let split = 0;
+        for (let i = 1; i <= msg.length; i++) { if (this._measureSys(msg.slice(0, i), px, true) <= mw) split = i; else break; }
+        if (split === 0) split = 1;
+        const l1 = msg.slice(0, split), l2 = msg.slice(split).replace(/^ +/, '');
+        r = [l1, l2, l2 ? 2 : 1];
+      }
+      if (c.size > 64) c.clear();
+      c.set(key, r); return r;
+    }
+    _readExtReg(ext) {
+      const msgs = this._activeMsgs();
+      const selIdx = msgs.length ? Math.min(Math.max(0, this.msg_sel), msgs.length - 1) : 0;
+      switch (ext) {
+        case 100: return msgs.length; case 101: return msgs.length ? selIdx : 0; case 102: return this.msg_visible;
+        case 103: return msgs.length ? msgs[selIdx][1] : -1; case 104: return msgs.length ? msgs[selIdx][2] : 0;
+      }
+      if (ext >= 110 && ext < 115) { const i = ext - 110; return i < msgs.length ? msgs[i][1] : -1; }
+      if (ext >= 115 && ext < 120) { const i = ext - 115; return i < msgs.length ? msgs[i][2] : 0; }
+      switch (ext) {
+        case 120: return this.navi_active; case 121: return this.navi_video_bg;
+        case 122: return this.navi_active ? this.navi_icon : 7; case 123: return this.navi_active ? this._naviIconGroup(this.navi_icon) : 0;
+        case 124: return this.navi_active ? this.navi_step_m : 0; case 125: return this.navi_active ? this.navi_rem_m : 0;
+        case 126: return this.navi_active ? this.navi_rem_s : 0;
+        case 127: return (this.navi_active && this.navi_rem_s > 0) ? Math.max(1, Math.floor((this.navi_rem_s + 30) / 60)) : 0;
+        case 128: return this.navi_active ? this.navi_lights : 0; case 129: return this.music_lyric_cur ? 1 : 0;
+        case 130: return this.popup_active ? 1 : 0; case 131: return cl(this.popup_mix, 0, 1); case 132: return this.popup_level;
+        case 133: return this.popup_src; case 134: return this.popup_id; case 135: return this._splitPopup2Lines()[2];
+      }
+      const cat = Math.max(0, Math.min(3, this.set_cat));
+      const first = SET_CAT_FIRST[cat], cnt = SET_CAT_COUNT[cat];
+      const rowInCat = cnt > 0 ? Math.max(0, this.set_row - first) : 0;
+      switch (ext) {
+        case 140: return cat; case 141: return this.set_row; case 142: return rowInCat; case 143: return this.set_focus;
+        case 144: return this.set_edit; case 145: return first; case 146: return cnt; case 147: return this.set_scroll_y;
+        case 148: return cnt > 1 ? rowInCat / Math.max(1, cnt - 1) : 0;
+        case 149: return this.set_focus; case 150: return cat; case 151: return rowInCat;
+        case 152: return (this.set_row >= 0 && this.set_row < 20) ? this.set_vals[this.set_row] : 0;
+        case 153: return 1; case 154: return this.set_vals[18]; case 155: return 2;
+        case 160: return this.sys_zero_ram; case 161: return this.sys_fps; case 162: return this.sys_render_ms; case 163: return this.sys_rotate_ms;
+        case 164: return this.set_vals[4]; case 165: return this.set_vals[7];
+        case 166: return this.cast_phase; case 167: return this.cast_err; case 168: return this.cast_hint;
+      }
+      if (ext >= 169 && ext <= 175) return 0;
+      switch (ext) {
+        case 180: return this.ind_beam_mode; case 181: return this.ind_pos_light; case 182: return this.ind_cruise; case 183: return this.ind_abs_mode;
+        case 184: return this.ind_side_stand; case 185: return this.ind_head_lock; case 186: return this.ind_tp_err; case 187: return this.ind_obd_fault;
+        case 188: return this.ind_heated_grip; case 189: return this.ind_abs_state; case 194: return this.ind_auto_light; case 195: return this.ind_ble_conn;
+        case 196: return Math.max(0, this.ind_gps_bars); case 197: return this.ind_weather_valid ? 1 : 0;
+      }
+      if (ext >= 190 && ext <= 193) {
+        const batPct = this.reg[5], pwrW = this.reg[3]; let mv;
+        if (ext <= 191) {
+          if (this.bat_volt_mv_ov !== null) mv = Math.round(Number(this.bat_volt_mv_ov));
+          else if (this.bat_volt_v_ov !== null) mv = Math.round(Number(this.bat_volt_v_ov) * 1000);
+          else { const estV = cl(48.2 + 0.128 * batPct - 0.00055 * pwrW, 44, 74); mv = Math.trunc(estV * 1000 + 0.5); }
+          mv = Math.max(0, mv);
+        } else {
+          if (this.aux_volt_mv_ov !== null) mv = Math.round(Number(this.aux_volt_mv_ov));
+          else if (this.aux_volt_v_ov !== null) mv = Math.round(Number(this.aux_volt_v_ov) * 1000);
+          else {
+            if (this.reg[42] >= 0.5) mv = 13800;
+            else if (this.reg[9] >= 0.5) { const sag = pwrW > 0 ? Math.min(400, Math.trunc(pwrW) >> 5) : 0; mv = 13200 - sag; }
+            else mv = 12200 + Math.trunc(batPct) * 6;
+            mv = Math.max(11800, Math.min(14200, mv));
+          }
+        }
+        return (ext & 1) ? mv : Math.floor((mv + 5) / 10) * 0.01;
+      }
+      if (ext >= 200 && ext < 220) return SET_DEFS[ext - 200][0];
+      if (ext >= 220 && ext < 240) return this.set_vals[ext - 220];
+      if (ext >= 240 && ext < 260) { const r = ext - 240; if (r === 18) return 2; const opts = SET_DEFS[r][3]; return opts ? opts.length : 1; }
+      if (ext >= 260 && ext < 280) { const r = ext - 260; return SET_DEFS[r][0] === 0 ? this.set_vals[r] : 0; }
+      return 0;
+    }
+    _resolveDynText(src, idx, subIdx) {
+      switch (src) {
+        case 0: return this.music_title || '未播放媒体';
+        case 1: return this.music_artist || '蓝牙音频';
+        case 2: return this.navi_active ? this.navi_road : '';
+        case 3: return this.music_lyric_cur;
+        case 4: return this.music_lyric_prev;
+        case 5: return this.navi_active ? (NAVI_ACTIONS[this.navi_icon] || '直行') : '等待手机发起导航';
+        case 6: { if (!this.navi_active) return '--'; const m = this.navi_step_m; return m >= 1000 ? (m / 1000).toFixed(1) + ' km' : m + ' m'; }
+        case 7: { if (!this.navi_active) return '--'; const m = this.navi_rem_m; return m >= 1000 ? '剩余 ' + (m / 1000).toFixed(1) + ' km' : '剩余 ' + m + ' m'; }
+        case 8: { if (!this.navi_active) return '--'; const mins = Math.max(1, Math.floor((this.navi_rem_s + 30) / 60)); return mins >= 60 ? '约 ' + Math.floor(mins / 60) + '小时' + (mins % 60) + '分钟' : '约 ' + mins + ' 分钟'; }
+        case 10: case 11: { const msgs = this._activeMsgs(); if (!msgs.length) return ''; const mi = idx < 0 ? this.msg_sel : idx; if (!(mi >= 0 && mi < msgs.length)) return ''; return src === 10 ? msgs[mi][3] : msgs[mi][4]; }
+        case 12: return this.smsg_raw;
+        case 13: return this.popup_title || '系统预警提示';
+        case 14: return this.popup_text || '请检查车辆状态';
+        case 15: return this._splitPopup2Lines()[0];
+        case 16: return this._splitPopup2Lines()[1];
+        case 20: { const c = idx < 0 ? this.set_cat : idx; return (c >= 0 && c < 4) ? SET_CAT_TITLES[c] : ''; }
+        case 21: case 22: case 23: case 24: {
+          const r = idx < 0 ? this.set_row : idx; if (!(r >= 0 && r < 20)) return '';
+          const def = SET_DEFS[r]; let opts = def[3];
+          if (r === 18) opts = ['内置 MiOS', this.pkg.title || this.pkg.slug];
+          if (src === 21) return def[1]; if (src === 22) return def[2];
+          if (src === 24) return (opts && subIdx >= 0 && subIdx < opts.length) ? opts[subIdx] : '';
+          const v = this.set_vals[r]; return (opts && v >= 0 && v < opts.length) ? opts[v] : String(v);
+        }
+        case 25: return 'DEMO-NTM-160';
+        case 26: return 'MiOS 1.6.0';
+        case 27: return '待机 / 未投屏';
+        case 28: return '请在手机九号出行 App 启动导航投屏';
+        case 29: return subIdx === 1 ? ('TCS ' + (this.set_vals[4] ? '开启' : '关闭') + '  ABS ' + (this.set_vals[7] ? '开启' : '关闭'))
+          : (Math.trunc(this.sys_fps) + ' FPS (' + Math.trunc(this.sys_render_ms) + '+' + Math.trunc(this.sys_rotate_ms) + 'ms)');
+      }
+      return '';
+    }
+
+    // ---- telemetry -> registers ------------------------------------------
+    populateRegs(t, dt, dock, menuPopT, cardAnim) {
+      const r = this.reg; const g = (k, d) => (t[k] === undefined ? d : t[k]);
+      r[0] = dt; r[1] = g('time_s', 0); r[2] = g('speed', 0);
+      const hill = g('hill_hold', 0) >= 0.5;
+      r[3] = hill ? 0 : g('power_w', 0);
+      r[4] = t.peak_pwr_w !== undefined ? t.peak_pwr_w : Math.max(0, g('power_w', 0));
+      r[5] = g('bat_pct', 76); r[6] = g('range_km', 41); r[7] = g('nos_pct', 80);
+      r[8] = hill ? 0 : g('gear_id', 0); r[9] = hill ? 0 : g('ready', 0); r[10] = g('nitro_act', 0);
+      r[11] = g('f_tp_bar', 2.4); r[12] = g('r_tp_bar', 2.5); r[13] = g('f_tp_temp', 28); r[14] = g('r_tp_temp', 30); r[15] = g('amb_temp', 18);
+      r[16] = g('odo_km', 23720); r[17] = g('trip_km', 25.5); r[18] = g('trip_sec', 2546); r[19] = g('avg_kmh', 31); r[20] = g('max_kmh', 58);
+      r[21] = g('hour', 15); r[22] = g('minute', 7);
+      r[23] = g('bt_conn', 1); r[24] = g('music_conn', 1); r[25] = g('music_play', 1); r[26] = g('music_prog', 92); r[27] = g('music_dur', 238); r[28] = g('music_ratio', 92 / 238);
+      r[29] = dock; r[30] = menuPopT; r[31] = cardAnim;
+      r[32] = hill ? 1 : 232;
+      r[33] = g('beam_on', 0); r[34] = g('signal_lvl', 4);
+      const charging = g('charging', 0) >= 0.5;
+      if (!charging) { this.was_charging = 0; this.charge_time = 0; }
+      else if (!this.was_charging) { this.was_charging = 1; this.charge_time = 0; this.charge_state.fill(0); }
+      else { this.charge_time += dt; if (this.charge_time >= 1066) this.charge_time -= 1056; }
+      const hazard = g('hazard', 0) >= 0.5;
+      r[35] = hazard ? 0 : g('turn_l', 0); r[36] = hazard ? 0 : g('turn_r', 0);
+      r[37] = this.boot_active; r[38] = this.boot_time; r[39] = dock; r[40] = g('has_hw_nos', 1);
+      r[41] = hazard ? 1 : 0; r[42] = g('charging', 0);
+      const batPct = g('bat_pct', 76);
+      r[43] = (g('charge_full', 0) >= 0.5 || (r[42] >= 0.5 && batPct >= 100)) ? 1 : 0;
+      r[44] = this.charge_time; r[45] = g('charge_rem_min', -1); r[46] = t.bat1_pct !== undefined ? t.bat1_pct : batPct; r[47] = t.bat2_pct !== undefined ? t.bat2_pct : -1;
+      this.bat_volt_v_ov = t.bat_volt_v !== undefined ? t.bat_volt_v : null;
+      this.bat_volt_mv_ov = t.bat_volt_mv !== undefined ? t.bat_volt_mv : null;
+      this.aux_volt_v_ov = t.aux_volt_v !== undefined ? t.aux_volt_v : null;
+      this.aux_volt_mv_ov = t.aux_volt_mv !== undefined ? t.aux_volt_mv : null;
+      if ('popup_active' in t) this.popup_active = t.popup_active >= 0.5 ? 1 : 0;
+      if ('popup_mix' in t) this.popup_mix = cl(Number(t.popup_mix), 0, 1);
+      else if ('popup_active' in t) this.popup_mix = this.popup_active ? 1 : 0;
+      if ('popup_level' in t) this.popup_level = t.popup_level | 0;
+      if ('popup_src' in t) this.popup_src = t.popup_src | 0;
+      if ('popup_id' in t) this.popup_id = t.popup_id | 0;
+      if ('popup_title' in t) this.popup_title = String(t.popup_title);
+      if ('popup_text' in t) this.popup_text = String(t.popup_text);
+      if (this.popup_active) { if (!this.was_popup) this.popup_state.fill(0); this.was_popup = 1; } else this.was_popup = 0;
+      for (let i = 0; i < IND_KEYS.length; i++) { const k = IND_KEYS[i]; if (k in t) this[k] = t[k] | 0; }
+    }
+
+    // ---- VM --------------------------------------------------------------
+    execProg(progId) {
+      const pkg = this.pkg, ctx = this.ctx, reg = this.reg, arg = this.arg;
+      if (!(progId in pkg.progs)) return false;
+      const [startOp, opCount] = pkg.progs[progId]; const endOp = startOp + opCount;
+      this.ofs_x = 0; this.ofs_y = 0; this.alpha_mul = 1;
+      const clipSaves = []; const callStk = [];
+      const stBank = progId === PROG.CHARGE ? this.charge_state : (progId === PROG.POPUP ? this.popup_state : this.state);
+      const code = pkg.code;
+      let pc = startOp, fuel = FUEL;
+      while (pc < endOp && fuel > 0) {
+        fuel--;
+        const ins = code[pc]; const op = ins[0], a = ins[1], b = ins[2], c = ins[3], f0 = ins[4], f1 = ins[5], u0 = ins[6];
+        let next = pc + 1;
+        const ra = a & 63, rb = b & 63, rc = c & 63;
+        const canW = ra >= IN_BASE;
+        switch (op) {
+          case 0: if (callStk.length) next = callStk.pop(); else pc = endOp + 999; break;
+          case 1: if (canW) reg[ra] = f0; break;
+          case 2: if (canW) reg[ra] = reg[rb]; break;
+          case 3: if (canW) reg[ra] = reg[rb] + reg[rc] + f0; break;
+          case 4: if (canW) reg[ra] = reg[rb] - reg[rc]; break;
+          case 5: if (canW) reg[ra] = reg[rb] * reg[rc] * (f0 === 0 ? 1 : f0); break;
+          case 6: if (canW) { const d = reg[rc]; reg[ra] = Math.abs(d) < 1e-4 ? f0 : reg[rb] / d; } break;
+          case 7: if (canW) reg[ra] = cl(reg[rb], f0, f1); break;
+          case 8: if (canW) { const lt = f0 > 0 ? f0 : reg[u0 & 63]; reg[ra] = reg[rb] + (reg[rc] - reg[rb]) * cl(lt); } break;
+          case 9: if (canW) reg[ra] = Math.sin(cl(reg[rb] * f0 + f1, -1e6, 1e6)); break;
+          case 10: {
+            const si = a & 31, tgt = cl(reg[rb], -1e6, 1e6); let cur = stBank[si]; const dt = reg[0];
+            if (cur < tgt) cur = Math.min(tgt, cur + f0 * dt); else if (cur > tgt) cur = Math.max(tgt, cur - f1 * dt);
+            stBank[si] = cur; if (rc >= IN_BASE) reg[rc] = cur; break;
+          }
+          case 11: if (canW) reg[ra] = stBank[b & 31]; break;
+          case 12: stBank[a & 31] = reg[rb] + f0; break;
+          case 13: {
+            const lhs = reg[ra], rhs = b >= 64 ? f0 : reg[rb]; const cm = c & 7; let ok;
+            if (cm === 0) ok = lhs < rhs; else if (cm === 1) ok = lhs > rhs; else if (cm === 2) ok = Math.abs(lhs - rhs) < 0.01;
+            else if (cm === 3) ok = Math.abs(lhs - rhs) >= 0.01; else if (cm === 4) ok = lhs <= rhs; else ok = lhs >= rhs;
+            if (!ok) next = Math.min(endOp, pc + 1 + u0);
+            break;
+          }
+          case 14: if (u0 < opCount) next = startOp + u0; break;
+          case 15: if (a < 7) { arg[a] = f0; arg[a + 1] = f1; } break;
+          case 16: if (a < 7) { arg[a] = reg[rb]; arg[a + 1] = reg[rc]; } break;
+          case 17: { const cc = pkg.pal(a); ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = rgbStr(cc); ctx.fillRect(0, 0, W, H); ctx.restore(); break; }
+          case 18: {
+            if (a >= 64) { if (clipSaves.length) ctx.restore(); }
+            else {
+              const fv = cl(reg[ra], 0, 1), hh = Math.max(1.5, f1 * 0.5 * fv);
+              ctx.save(); ctx.beginPath(); ctx.rect(0, Math.max(0, Math.trunc(f0 - hh)), W, Math.max(0, Math.min(H, Math.trunc(f0 + hh)) - Math.max(0, Math.trunc(f0 - hh)))); ctx.clip();
+              clipSaves.push(1);
+              if (fv > 0.02 && fv < 0.96) {
+                const lc = pkg.pal(b);
+                this._fillRectAlpha(128, Math.trunc(f0 - hh), 726, Math.trunc(f0 - hh) + 2, lc);
+                this._fillRectAlpha(128, Math.trunc(f0 + hh) - 2, 726, Math.trunc(f0 + hh), lc);
+              }
+            }
+            break;
+          }
+          case 19: {
+            const cc = pkg.pal(a); let al = f0 >= 0 ? cl(f0) : (b < 64 ? cl(reg[b]) : 1); al *= this.alpha_mul;
+            const rx0 = Math.trunc(arg[0] + this.ofs_x), ry0 = Math.trunc(arg[1] + this.ofs_y);
+            this._fillRectAlpha(rx0, ry0, rx0 + Math.trunc(arg[2]), ry0 + Math.trunc(arg[3]), [cc[0], cc[1], cc[2], Math.trunc(al * 255)]);
+            break;
+          }
+          case 20: {
+            const cc = pkg.pal(a), al = Math.trunc(cl(f1 * this.alpha_mul) * 255);
+            const x0 = arg[0] + this.ofs_x, y0 = arg[1] + this.ofs_y, w = arg[2], h = arg[3];
+            const rad = u0 > 0 ? (u0 & 0xFF) : 0;
+            if (rad > 0.5) this._rrect(x0, y0, w, h, rad, null, [cc[0], cc[1], cc[2], al], cl(f0, 0.5, 16));
+            else this._poly([[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]], null, [cc[0], cc[1], cc[2], al], cl(f0, 0.5, 16));
+            break;
+          }
+          case 21: {
+            const fl = pkg.pal(a), br = pkg.pal(b);
+            this._drawChamferPanel(arg[0], arg[1], arg[2], arg[3], cl(f0, 0, 64), [fl[0], fl[1], fl[2], Math.trunc(cl(f1) * 255)], br, u0 & 15, (u0 >> 4) & 3);
+            break;
+          }
+          case 22: {
+            const cc = pkg.pal(a), stp = (u0 >= 4 && u0 <= 128) ? u0 : 12;
+            const x0 = b !== 0 ? Math.trunc(arg[0] + this.ofs_x) : Math.trunc(this.ofs_x);
+            const x1 = b !== 0 ? Math.trunc(arg[1] + this.ofs_x) : (W + Math.trunc(this.ofs_x));
+            const scr = (c > 0 && c < 64) ? reg[c] : 0;
+            this._drawDiagBar(x0, x1, f0 + this.ofs_y, cl(f1, 1, 64), stp, scr, cc); break;
+          }
+          case 23: { const fl = pkg.pal(a), br = pkg.pal(b); this._drawHexCell(arg[0], arg[1], cl(f0, 2, 240), [fl[0], fl[1], fl[2], Math.trunc(cl(f1) * 255)], br, c & 1, 2.0); break; }
+          case 24: this._drawHexGrid(a, pkg.pal(b), pkg.pal(c), reg[u0 & 63], cl(f0), cl(f1, -1, 1)); break;
+          case 25: this._drawHazardTape(arg[0], arg[1], cl(arg[2], 4, 96), arg[3], pkg.pal(a), pkg.pal(b), c, pkg.pal(u0 & 127)); break;
+          case 26: this._drawSegBar(arg[0], arg[1], arg[2], arg[3], c, cl(reg[ra]), cl(f0, -32, 32), pkg.pal(b), cl(f1), pkg.pal(u0 & 127)); break;
+          case 27: this._drawSlantSpeed((u0 >> 8) & 0xFF, f0, f1, cl(arg[0], 0.1, 3), Math.trunc(cl(reg[ra] + 0.5, 0, 199)), pkg.pal(b), pkg.pal(c)); break;
+          case 28: this._drawSineScope(arg[0], arg[1], arg[2], arg[3], reg[ra], cl(reg[rb], 0, 2), pkg.pal(c), pkg.pal(u0 & 127)); break;
+          case 29: this._drawPwrCurve(arg[0], arg[1], arg[2], arg[3], pkg.pal(a), pkg.pal(b), pkg.pal(c)); break;
+          case 30: {
+            const fx = arg[0], fy = arg[1], fw = arg[2], fh = arg[3];
+            if (a < pkg.sprites.length) { const sp = pkg.sprites[a]; this._pasteMask(sp, Math.trunc(fx + (fw - sp.w) * 0.5), Math.trunc(fy + (fh - sp.h) * 0.5), pkg.pal(c)); }
+            const br = pkg.pal(b); this._poly([[fx, fy], [fx + fw, fy], [fx + fw, fy + fh], [fx, fy + fh]], null, br, 1.8); break;
+          }
+          case 31: this._drawA8Text(a, f0, f1, pkg.pal(b), c, pkg.getStr(u0)); break;
+          case 32: {
+            const val = reg[u0 & 63];
+            if (c === FMT.ODO8 || c === FMT.ODO8NUM) {
+              const iv = Math.max(0, Math.trunc(val + 0.5)), sMain = c === FMT.ODO8 ? iv + ' km' : '' + iv, z = Math.max(0, 8 - String(iv).length);
+              const mc = pkg.pal(b); this._drawA8Text(a, f0, f1, mc, 2, sMain);
+              if (z > 0) {
+                const mw = this._measureA8(a, sMain); const dc = [mc[0], mc[1], mc[2], Math.trunc(mc[3] * (c === FMT.ODO8 ? 0.25 : 0.16))];
+                this._drawA8Text(a, f0 - mw, f1, dc, 2, '0'.repeat(z));
+              }
+            } else this._drawA8Text(a, f0, f1, pkg.pal(b), (u0 >> 8) & 3, this._formatVal(c, val));
+            break;
+          }
+          case 33: {
+            let idx = -1;
+            if (u0 & 0x40) idx = Math.round(reg[u0 & 63]); else if (u0 & 0x80) idx = u0 & 63;
+            const subIdx = (u0 & 0x4000) ? Math.round(reg[(u0 >> 8) & 63]) : ((u0 >> 8) & 63);
+            const src = this._resolveDynText(a, idx, subIdx);
+            const sz = arg[1] > 6 ? Math.trunc(arg[1]) : 16;
+            const mw = a === 15 ? 0 : arg[0];
+            this._drawDynText(src, f0, f1, sz, pkg.pal(b), c, mw); break;
+          }
+          case 34: {
+            if (a < pkg.sprites.length) {
+              const sp = pkg.sprites[a], cc = pkg.pal(b); const al = c < 64 ? cl(reg[rc]) : cc[3] / 255;
+              this._pasteMask(sp, Math.trunc(f0 + this.ofs_x), Math.trunc(f1 + this.ofs_y), [cc[0], cc[1], cc[2], Math.trunc(al * 255)]);
+            }
+            break;
+          }
+          case 35: this.ofs_x = a < 64 ? reg[a] : f0; this.ofs_y = b < 64 ? reg[b] : f1; this.alpha_mul = c < 64 ? cl(reg[c]) : 1; break;
+          case 36: {
+            if (a === 2) { const ic = c < 64 ? Math.round(reg[c]) : (this.navi_active ? this.navi_icon : 7); this._drawNaviIcon(arg[0], arg[1], arg[2], pkg.pal(b), ic); }
+            else if (a === 11) {
+              const ic = c < 64 ? Math.round(reg[c]) : (u0 & 0xFF);
+              const icons = global.NTM_TB_ICONS;
+              if (ic >= 0 && ic < 20 && icons && icons[ic]) {
+                if (!this._tbMask[ic]) { const [mw, mh, b64] = icons[ic]; this._tbMask[ic] = { w: mw, h: mh, raw: b64ToU8(b64), _mc: null }; }
+                const cc = pkg.pal(b), ar = (u0 >> 8) & 0x7F; const al = ar < 64 ? cl(reg[ar]) : cc[3] / 255;
+                const fx = (u0 & 0x8000) ? arg[0] : f0, fy = (u0 & 0x8000) ? arg[1] : f1;
+                this._pasteMask(this._tbMask[ic], Math.trunc(cl(fx + this.ofs_x, -512, 1400)), Math.trunc(cl(fy + this.ofs_y, -512, 1024)), [cc[0], cc[1], cc[2], Math.trunc(al * 255 + 0.5)]);
+              }
+            } else if (a === 0 || a === 1) {
+              ctx.save(); ctx.font = '700 18px ' + SYSFONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgb(238,229,214)';
+              ctx.fillText(a === 0 ? '系统状态正常（宿主实时消息流）' : '右转 350m · 深南大道（宿主蓝牙导航）', 427, 226); ctx.restore();
+            }
+            break;
+          }
+          case 37: {
+            if (a >= 64) { if (clipSaves.length) ctx.restore(); }
+            else if (clipSaves.length < 7) {
+              const rx0 = Math.max(0, Math.trunc(arg[0] + this.ofs_x)), ry0 = Math.max(0, Math.trunc(arg[1] + this.ofs_y));
+              const rx1 = Math.min(W, Math.trunc(arg[0] + this.ofs_x + Math.max(0, arg[2]))), ry1 = Math.min(H, Math.trunc(arg[1] + this.ofs_y + Math.max(0, arg[3])));
+              ctx.save(); ctx.beginPath(); ctx.rect(Math.min(rx0, rx1), Math.min(ry0, ry1), Math.max(0, rx1 - rx0), Math.max(0, ry1 - ry0)); ctx.clip(); clipSaves.push(1);
+            }
+            break;
+          }
+          case 38: {
+            const col = this._opColor(a, c, f1), lw = cl(f0 > 0 ? f0 : arg[4], 0.5, 48);
+            this._polyline([[arg[0] + this.ofs_x, arg[1] + this.ofs_y], [arg[2] + this.ofs_x, arg[3] + this.ofs_y]], col, lw, false); break;
+          }
+          case 39: {
+            const col = this._opColor(a, c, f1);
+            const cx = arg[0] + this.ofs_x, cy = arg[1] + this.ofs_y, rad = cl(arg[2], 0.5, 800);
+            const lw = cl(f0 > 0 ? f0 : arg[5], 0.5, 48), mode = b & 3;
+            if (col[3] <= 2 || rad <= 0.5) break;
+            if (mode === 3) { ctx.save(); ctx.fillStyle = css(col, col[3] / 255); ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+            else {
+              const sweep = arg[4] - arg[3]; if (Math.abs(sweep) < 0.05) break;
+              const nseg = Math.max(8, Math.trunc(Math.abs(sweep) / 4) + 1); const pts = [];
+              for (let i = 0; i <= nseg; i++) { const ang = (arg[3] + sweep * (i / nseg)) * Math.PI / 180; pts.push([cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)]); }
+              this._polyline(pts, col, lw, false);
+              if (mode === 1 && lw >= 2) { ctx.save(); ctx.fillStyle = css(col, col[3] / 255); for (const p of [pts[0], pts[pts.length - 1]]) { ctx.beginPath(); ctx.arc(p[0], p[1], lw * 0.5, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
+            }
+            break;
+          }
+          case 40: {
+            const ang = cl(arg[4], -1e4, 1e4); arg[4] = 0;
+            const voff = u0 & 0xFFFFFF, vcnt = (u0 >>> 24) & 0xFF;
+            const col = this._opColor(a, c, f1);
+            if (vcnt >= 2 && vcnt <= 48 && col[3] > 2) {
+              const cx = arg[0] + this.ofs_x, cy = arg[1] + this.ofs_y, sx = cl(arg[2], -64, 64), sy = cl(arg[3], -64, 64);
+              const ca = Math.cos(ang), sa = Math.sin(ang), pts = []; const dv = new DataView(pkg.u8.buffer, pkg.u8.byteOffset, pkg.u8.byteLength); const base = pkg.alphaPool.byteOffset + voff;
+              for (let i = 0; i < vcnt; i++) { const xq = dv.getInt16(base + i * 4, true), yq = dv.getInt16(base + i * 4 + 2, true); const lx = xq * 0.0625 * sx, ly = yq * 0.0625 * sy; pts.push([cx + lx * ca - ly * sa, cy + lx * sa + ly * ca]); }
+              const mode = b & 3;
+              if (mode === 0) this._poly(pts, col, null, 0); else this._polyline(pts, col, cl(f0, 0.5, 48), mode === 1);
+            }
+            break;
+          }
+          case 41: {
+            const px0 = arg[0] + this.ofs_x, py0 = arg[1] + this.ofs_y;
+            if (b === 0) this.path_pts = [[px0, py0]];
+            else if (b === 1) this.path_pts.push([px0, py0]);
+            else if (b === 2 && this.path_pts.length) {
+              const [sx, sy] = this.path_pts[this.path_pts.length - 1], ex = arg[2] + this.ofs_x, ey = arg[3] + this.ofs_y;
+              for (let k = 1; k <= 8; k++) { const tk = k / 8, it = 1 - tk; this.path_pts.push([it * it * sx + 2 * it * tk * px0 + tk * tk * ex, it * it * sy + 2 * it * tk * py0 + tk * tk * ey]); }
+            } else if (b === 3 && this.path_pts.length >= 3) this._poly(this.path_pts, this._opColor(a, c, f1), null, 0);
+            else if (b === 4 && this.path_pts.length >= 2) this._polyline(this.path_pts, this._opColor(a, c, f1), cl(f0, 0.5, 48), !!(u0 & 1));
+            break;
+          }
+          case 42: this._drawSpriteRot(a, b, c, f0, f1, u0); break;
+          case 43: {
+            const mode = c & 3;
+            const aEff = (u0 < 64 ? cl(reg[u0]) : (f1 >= 0 ? cl(f1) : 1)) * this.alpha_mul;
+            const p0 = pkg.pal(a), p1 = pkg.pal(b);
+            const c0 = [p0[0], p0[1], p0[2], Math.trunc(cl((p0[3] / 255) * aEff) * 255 + 0.5)], c1 = [p1[0], p1[1], p1[2], Math.trunc(cl((p1[3] / 255) * aEff) * 255 + 0.5)];
+            const x = arg[0] + this.ofs_x, y = arg[1] + this.ofs_y;
+            if (mode === 0) { const rad = cl(f0 > 0 ? f0 : arg[2], 1, 600); this._radialGlow(x, y, rad, c0); }
+            else if (mode === 3) this._rrect(x, y, Math.max(0, arg[2]), Math.max(0, arg[3]), cl(f0, 0, 240), c0, null, 0);
+            else this._linearGrad(x, y, Math.max(0, arg[2]), Math.max(0, arg[3]), c0, c1, mode === 1);
+            break;
+          }
+          case 44: {
+            if (canW) {
+              const vb = reg[rb]; const vc = c < 64 ? reg[rc] : f0; const sub = u0 & 15; let res = 0;
+              if (sub === 0) res = Math.cos(cl(vb * f0 + f1, -1e6, 1e6));
+              else if (sub === 1) res = vb > 0 ? Math.sqrt(vb) : 0;
+              else if (sub === 2) res = Math.atan2(vb, vc);
+              else if (sub === 3) res = Math.abs(vb);
+              else if (sub === 4) res = Math.min(vb, vc);
+              else if (sub === 5) res = Math.max(vb, vc);
+              else if (sub === 6) { const d = Math.abs(vc); res = d > 1e-4 ? vb - Math.floor(vb / d) * d : 0; }
+              else if (sub === 7) res = Math.floor(vb);
+              else if (sub === 8) { const hv = Math.sin((cl(vb, -1e6, 1e6) + f0) * 12.9898 + 78.233) * 43758.5453; res = hv - Math.floor(hv); }
+              else if (sub === 9) { const u = 1 - cl(vb, 0, 1); const q = u * u; res = 1 - q * q; }
+              else if (sub === 10) { const u = cl(vb, 0, 1); res = u * u * (3 - 2 * u); }
+              else if (sub === 11) { const baseId = (u0 >> 8) & 0xFFFF, idxOff = b < 64 ? Math.round(reg[b]) : 0; res = this._readExtReg(baseId + idxOff); }
+              reg[ra] = isFinite(res) ? res : 0;
+            }
+            break;
+          }
+          case 45: {
+            if (callStk.length >= 8 || u0 >= opCount) { pc = endOp + 999; break; }
+            callStk.push(next); next = startOp + u0; break;
+          }
+        }
+        pc = next;
+      }
+      while (clipSaves.length) { ctx.restore(); clipSaves.pop(); }
+      return fuel > 0;
+    }
+
+    // ---- frame orchestration ---------------------------------------------
+    renderFrame(t, dt, dock, menuPopT, modalProg, cardAnim, standby) {
+      if (dt === undefined) dt = 0.033; if (dock === undefined) dock = 2; if (menuPopT === undefined) menuPopT = 0; if (cardAnim === undefined) cardAnim = 1.0;
+      const ctx = this.ctx; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+      const pkg = this.pkg, flags = pkg.flags;
+      const charging = (t.charging || 0) >= 0.5;
+      if (standby === undefined || standby === null) {
+        if ('standby_charging' in t) standby = t.standby_charging >= 0.5;
+        else standby = charging && !(t.power_on === true);
+      }
+      const overlayPopup = () => {
+        if (this.popup_mix > 0.005 && (flags & FLAG.HAS_POPUP) && (PROG.POPUP in pkg.progs)) this.execProg(PROG.POPUP);
+      };
+      if (charging && standby) {
+        this.populateRegs(t, dt, 0, 0, 0);
+        if (flags & FLAG.HAS_CHARGE) this.execProg(PROG.CHARGE);
+        else { ctx.fillStyle = '#fff'; ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('STANDBY / HOST UI PLACEHOLDER', W / 2, 220); ctx.font = '32px sans-serif'; ctx.fillText(Math.round(this.reg[5]) + '%', W / 2, 265); }
+        overlayPopup(); ctx.restore(); return this.canvas;
+      }
+      if (modalProg !== undefined && modalProg !== null) {
+        this.boot_active = 0;
+        this.populateRegs(t, dt, dock, 0, cardAnim);
+        this.execProg(PROG.COCKPIT);
+        if (cardAnim > 0) { ctx.fillStyle = 'rgba(12,5,12,' + (0.65 * cardAnim) + ')'; ctx.fillRect(0, 0, W, H); }
+        this.execProg(modalProg);
+        overlayPopup(); ctx.restore(); return this.canvas;
+      }
+      if (this.boot_active && (flags & FLAG.HAS_BOOT)) {
+        this.boot_time += dt;
+        if (this.boot_time >= BOOT_MAX_SEC) this.boot_active = 0;
+      }
+      this.populateRegs(t, dt, dock, menuPopT, 0);
+      if (this.boot_active && (flags & FLAG.HAS_BOOT)) this.execProg(PROG.BOOT);
+      else {
+        this.execProg(PROG.COCKPIT);
+        if (flags & FLAG.LEFT_MENU) this.execProg(PROG.LEFT_MENU);
+        overlayPopup();
+      }
+      ctx.restore();
+      return this.canvas;
+    }
+  }
+
+  global.NTMVM = { NTMPackage, NTMSimulator, W, H, PROG, FLAG, FMT };
+})(window);
+</script>
+  <script>
+/* NTM 主题模拟器 — 应用外壳（演示时间线 / 手动遥测 / 触屏 DOCK / 主题导入 / PWA） */
+(function () {
+  'use strict';
+  const VM = window.NTMVM;
+  if (!VM) { document.body.innerHTML = '<p style="color:#fff;padding:24px">ntm-vm.js 加载失败</p>'; return; }
+  const { NTMPackage, NTMSimulator, PROG } = VM;
+  const W = 854, H = 480;
+  const $ = (s) => document.querySelector(s);
+  const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+  const canvas = $('#screen');
+
+  const BASE = {
+    time_s: 0, speed: 0, power_w: 0, peak_pwr_w: 3800, bat_pct: 76, range_km: 41, nos_pct: 80,
+    gear_id: 0, ready: 0, nitro_act: 0, f_tp_bar: 2.4, r_tp_bar: 2.5, f_tp_temp: 28, r_tp_temp: 30,
+    amb_temp: 18, odo_km: 23720, trip_km: 25.5, trip_sec: 2546, avg_kmh: 31, max_kmh: 58,
+    hour: 15, minute: 7, has_hw_nos: 1, charging: 0, standby_charging: 0, charge_full: 0, charge_rem_min: -1,
+  };
+  const DOCK_MODALS = [PROG.MODAL_MSG, PROG.MODAL_NAVI, PROG.MODAL_PWR, PROG.MODAL_MUSIC, PROG.MODAL_TRIP, PROG.MODAL_SET];
+  const DOCK_NAMES = ['消息', '导航', '功率', '音乐', '行程', '设置'];
+  const DOCK_RECT = { x0: 38, x1: 740, y0: 414, y1: 480, n: 6 };
+  const POPUPS = [
+    { label: '蓝牙来电', src: 6, title: '蓝牙来电', text: '张三 · 138****8888' },
+    { label: '胎压异常', src: 4, title: '胎压异常预警', text: '检测到前轮胎压偏低，请减速并及时检查补气' },
+    { label: '整车故障', src: 4, title: '整车故障码', text: '检测到系统预警，请停车检查' },
+    { label: '边撑未收起', src: 2, title: '边撑未收起', text: '请先收起边撑再启动骑行' },
+  ];
+
+  // ---- runtime state -----------------------------------------------------
+  let sim = null, pkg = null, currentTheme = -1, bootTimer = 0;
+  const state = {
+    mode: 'demo', paused: false, telem: Object.assign({}, BASE), clock: 0, lastTs: 0,
+    dock: 2, modal: null, modalAnim: 0, menuPop: 0,
+  };
+  const demo = { tl: [], idx: 0, t: 0, started: false };
+  const manual = { speed: 0, power_w: 0, gear_id: 0, ready: 0, nitro_act: 0, hazard: 0, turn_l: 0, turn_r: 0,
+    hill_hold: 0, charging: 0, standby: 0, bat_pct: 76, nos_pct: 80, popup: 0, tripSec: 2546, musicProg: 92 };
+  // 不内置任何主题：首次打开为空状态，由用户导入 .ntm（可导入多个，会话内保留在列表里）
+  const themes = [];
+
+  // ---- toast ---------------------------------------------------------------
+  let toastTimer = 0;
+  function toast(msg, ms) {
+    const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2200);
+  }
+
+  // ---- demo timeline (ported from review/tron_prism_v69/run_vm_playback.py) --
+  function buildTimeline(p) {
+    const tl = [];
+    const seg = (label, dur, start, tick) => tl.push({ label, dur, start: start || null, tick: tick || null });
+    const tele = (c, kw) => Object.assign(c.telem, kw);
+
+    seg('① 开机演出 · Boot', 3.1, (c) => {
+      for (const k in c.telem) delete c.telem[k];
+      Object.assign(c.telem, BASE);
+      state.clock = 0;
+      c.sim.reset(); c.sim.boot_active = 1; c.sim.boot_time = 0;
+      c.dock = 2; c.modal = null; c.cardAnim = 0;
+    });
+    seg('② P 档驻车 · 水晶待机', 1.6, (c) => tele(c, { speed: 0, power_w: 0, gear_id: 0, ready: 0 }));
+    seg('③ 解锁进入 D 档 · Unlock Sync', 1.8,
+      (c) => tele(c, { ready: 1, gear_id: 3, speed: 0, power_w: 0 }),
+      (c, t) => tele(c, { speed: 6 * t, power_w: 180 * t }));
+    seg('④ D 档巡航 · Cruise 28 km/h', 2.2, null, (c, t) => { const u = clamp01(t / 0.35); tele(c, { speed: 6 + 22 * u, power_w: 180 + 1070 * u }); });
+    seg('⑤ 加速 · Accelerate 42 km/h', 1.8, null, (c, t) => { const u = clamp01(t / 0.7); tele(c, { speed: 28 + 14 * u, power_w: 1250 + 1950 * u }); });
+    seg('⑥ D→S 换挡 · Gear Shift Wave', 2.0,
+      (c) => tele(c, { gear_id: 4, power_w: 1900 }),
+      (c, t) => tele(c, { speed: 42 - 12 * clamp01(t / 0.35) }));
+    seg('⑦ 动能回收 · Regen −900W', 2.0, null,
+      (c, t) => tele(c, { speed: 30 - 8 * clamp01(t / 0.30), power_w: 1900 + (-900 - 1900) * clamp01(t / 0.25) }));
+    seg('⑧ X1 高功率增压 · L1 Berserk', 2.0,
+      (c) => tele(c, { gear_id: 5 }),
+      (c, t) => tele(c, { speed: 22 + 20 * clamp01(t / 0.35), power_w: -900 + 5100 * clamp01(t / 0.30) }));
+    seg('⑨ L2 氮气过载 · Nitro Overload', 2.2,
+      (c) => tele(c, { nitro_act: 1 }),
+      (c, t) => { const u = clamp01(t / 0.25); tele(c, { speed: 42 + 6 * u, power_w: 4200 + 600 * u }); });
+    seg('⑩ 氮气退出途中再触发 · Retrigger', 2.0, null, (c, t) => {
+      if (t < 0.30) tele(c, { nitro_act: 0, power_w: 3000, speed: 48 - 6 * clamp01(t / 0.28) });
+      else { const u = clamp01((t - 0.32) / 0.28); tele(c, { nitro_act: 1, speed: 42 + 4 * u, power_w: 3000 + 1800 * u }); }
+    });
+    seg('⑪ 回到 D 档巡航 · Settle', 1.8,
+      (c) => tele(c, { nitro_act: 0, gear_id: 3 }),
+      (c, t) => { const u = clamp01(t / 0.35); tele(c, { speed: 46 - 20 * u, power_w: 4800 + (1250 - 4800) * u }); });
+    seg('⑫ 左转向灯 · Left Turn', 1.8,
+      (c) => tele(c, { turn_l: 1, turn_r: 0, hazard: 0, speed: 26, power_w: 950 }),
+      (c) => tele(c, { speed: 26, power_w: 950 }));
+    seg('⑬ 右转向灯 · Right Turn', 1.8, (c) => tele(c, { turn_l: 0, turn_r: 1 }));
+    seg('⑭ 双闪警示 · Hazard', 2.0,
+      (c) => tele(c, { turn_l: 0, turn_r: 0, hazard: 1 }),
+      (c, t) => tele(c, { speed: 26 - 8 * clamp01(t / 0.4), power_w: 600 }));
+    seg('⑮ 坡道驻车 H 档 · Hill Hold', 1.6, (c) => tele(c, { hazard: 0, hill_hold: 1, ready: 0, gear_id: 0, nitro_act: 0, speed: 0, power_w: 0 }));
+    seg('⑯ 顶部弹窗 · 蓝牙来电（1.6.0 popup）', 2.0, (c) => {
+      delete c.telem.hill_hold;
+      tele(c, { ready: 1, gear_id: 3, speed: 28, power_w: 1250, popup_active: 1, popup_src: 6, popup_title: '蓝牙来电', popup_text: '张三 · 138****8888' });
+    });
+
+    const modals = [
+      ['⑰-1 弹窗 · 系统消息', PROG.MODAL_MSG, 0, null],
+      ['⑰-2 弹窗 · 路线导航', PROG.MODAL_NAVI, 1, null],
+      ['⑰-3 弹窗 · 实时功率', PROG.MODAL_PWR, 2, null],
+      ['⑰-4 弹窗 · 蓝牙音乐', PROG.MODAL_MUSIC, 3, null],
+      ['⑰-5 弹窗 · 骑行行程', PROG.MODAL_TRIP, 4, null],
+      ['⑰-6 弹窗 · 车辆设置', PROG.MODAL_SET, 5, 'set'],
+    ];
+    modals.forEach(([label, prog, dock, special]) => {
+      if (!(prog in p.progs)) return;
+      seg(label, 1.6,
+        (c) => {
+          tele(c, { popup_active: 0, speed: 22, power_w: 850, gear_id: 3, ready: 1, nitro_act: 0, turn_l: 0, turn_r: 0, hazard: 0 });
+          c.dock = dock; c.modal = prog; c.cardAnim = 0;
+          if (special === 'set') { c.sim.set_cat = 0; c.sim.set_row = 1; c.sim.set_focus = 1; c.sim.set_edit = 0; }
+        },
+        (c, t, sec) => {
+          c.cardAnim = clamp01(sec / 0.28);
+          if (special === 'set') { if (sec > 0.85) c.sim.set_row = 2; if (sec > 1.15) c.sim.set_row = 3; }
+        });
+      seg('　弹窗切换 · Close', 0.24, (c) => { c.modal = null; c.cardAnim = 0; });
+    });
+
+    seg('⑱ 开机充电 76% · Power-on Charging', 2.2, (c) => {
+      c.modal = null; c.cardAnim = 0; c.dock = 4;
+      delete c.telem.hill_hold;
+      tele(c, { charging: 1, standby_charging: 0, bat_pct: 76, bat1_pct: 76, charge_rem_min: 75, charge_full: 0, range_km: 41, speed: 0, power_w: 0, gear_id: 0, ready: 0, nitro_act: 0, turn_l: 0, turn_r: 0, hazard: 0, popup_active: 0 });
+    });
+    seg('⑲ 开机充电满电 100% · Full', 1.6, (c) => tele(c, { bat_pct: 100, bat1_pct: 100, charge_rem_min: 0, charge_full: 1 }));
+    seg('⑳ 待机充电 76% · Standby Charging', 2.2, (c) => tele(c, { standby_charging: 1, bat_pct: 76, bat1_pct: 76, charge_rem_min: 75, charge_full: 0 }));
+    seg('㉑ 待机充电满电 100% · Full', 1.6, (c) => tele(c, { bat_pct: 100, bat1_pct: 100, charge_rem_min: 0, charge_full: 1 }));
+    seg('㉒ 拔枪恢复驻车 · End', 1.5, (c) => { c.dock = 2; tele(c, { charging: 0, standby_charging: 0, charge_full: 0, bat_pct: 100, charge_rem_min: -1, speed: 0, power_w: 0, gear_id: 0, ready: 0 }); });
+    return tl;
+  }
+  function demoCtx() {
+    return {
+      telem: state.telem, sim,
+      get dock() { return state.dock; }, set dock(v) { state.dock = v; },
+      get modal() { return state.modal; }, set modal(v) { state.modal = v; },
+      get cardAnim() { return state.modalAnim; }, set cardAnim(v) { state.modalAnim = v; },
+    };
+  }
+  function demoTick(dt) {
+    if (!demo.tl.length) return;
+    let guard = 0;
+    while (guard++ < 64) {
+      const s = demo.tl[demo.idx];
+      if (!demo.started) { if (s.start) s.start(demoCtx()); demo.started = true; }
+      if (demo.t < s.dur) break;
+      demo.t -= s.dur; demo.idx = (demo.idx + 1) % demo.tl.length; demo.started = false;
+    }
+    const s = demo.tl[demo.idx];
+    if (s.tick) s.tick(demoCtx(), s.dur > 0 ? demo.t / s.dur : 0, demo.t, s.dur);
+    demo.t += dt;
+  }
+
+  // ---- manual telemetry ----------------------------------------------------
+  function resetManual() { Object.assign(manual, { speed: 0, power_w: 0, gear_id: 0, ready: 0, nitro_act: 0, hazard: 0, turn_l: 0, turn_r: 0, hill_hold: 0, charging: 0, standby: 0, bat_pct: 76, nos_pct: 80, popup: 0, tripSec: 2546, musicProg: 92 }); }
+  function manualTick(dt) {
+    const m = manual, t = state.telem;
+    Object.assign(t, BASE);
+    if (m.speed > 0) m.tripSec += dt;
+    m.musicProg = (m.musicProg + dt) % 238;
+    t.speed = m.speed; t.power_w = m.power_w; t.peak_pwr_w = Math.max(3800, m.power_w);
+    t.gear_id = m.gear_id; t.ready = m.ready; t.nitro_act = m.nitro_act;
+    t.hazard = m.hazard; t.turn_l = m.turn_l; t.turn_r = m.turn_r;
+    if (m.hill_hold) t.hill_hold = 1;
+    t.bat_pct = m.bat_pct; t.bat1_pct = m.bat_pct;
+    t.charging = m.charging ? 1 : 0; t.standby_charging = (m.charging && m.standby) ? 1 : 0;
+    t.charge_full = (m.charging && m.bat_pct >= 100) ? 1 : 0;
+    t.charge_rem_min = m.charging ? (m.bat_pct >= 100 ? 0 : 75) : -1;
+    t.range_km = Math.max(0, Math.round((41 + 0.55 * (m.bat_pct - 76)) * 10) / 10);
+    t.nos_pct = m.nos_pct;
+    t.trip_sec = m.tripSec; t.music_dur = 238; t.music_prog = m.musicProg; t.music_ratio = m.musicProg / 238;
+    t.music_play = 1; t.music_conn = 1; t.bt_conn = 1;
+    if (m.popup > 0 && POPUPS[m.popup - 1]) {
+      const p = POPUPS[m.popup - 1];
+      t.popup_active = 1; t.popup_src = p.src; t.popup_title = p.title; t.popup_text = p.text;
+    } else t.popup_active = 0;
+  }
+
+  // ---- mode switching ------------------------------------------------------
+  function enterManual() {
+    if (!sim || state.mode === 'manual') return;
+    const t = state.telem, m = manual;
+    m.speed = +t.speed || 0; m.power_w = +t.power_w || 0; m.gear_id = +t.gear_id || 0; m.ready = +t.ready || 0;
+    m.nitro_act = +t.nitro_act || 0; m.hazard = +t.hazard || 0; m.turn_l = +t.turn_l || 0; m.turn_r = +t.turn_r || 0;
+    m.hill_hold = t.hill_hold ? 1 : 0; m.charging = +t.charging || 0; m.standby = +t.standby_charging || 0;
+    m.bat_pct = t.bat_pct === undefined ? 76 : +t.bat_pct; m.nos_pct = t.nos_pct === undefined ? 80 : +t.nos_pct;
+    m.popup = 0; m.tripSec = 2546; m.musicProg = 92;
+    state.mode = 'manual';
+    state.modalAnim = state.modal !== null ? 1 : 0;
+    state.menuPop = 0;
+    refreshConsole();
+  }
+  function restartDemo() {
+    demo.idx = 0; demo.t = 0; demo.started = false; state.paused = false;
+    state.modal = null; state.modalAnim = 0; state.dock = 2; state.menuPop = 0;
+  }
+  function enterDemo() {
+    if (!sim) return;
+    state.mode = 'demo';
+    restartDemo();
+    refreshConsole();
+  }
+  function replayBoot() {
+    if (!sim) return;
+    if (state.mode === 'demo') { restartDemo(); refreshConsole(); toast('重播自动演示'); return; }
+    sim.reset(); sim.boot_active = 1; sim.boot_time = 0;
+    state.modal = null; state.modalAnim = 0;
+    refreshConsole(); toast('重播开机动画');
+  }
+
+  // ---- modal / dock --------------------------------------------------------
+  function hasProg(prog) { return !!(pkg && (prog in pkg.progs)); }
+  function ensureManual() { if (state.mode !== 'manual') enterManual(); }
+  function selectModalIndex(idx) {
+    if (!sim) return;
+    ensureManual();
+    if (idx === null || idx === undefined) { state.modal = null; state.modalAnim = 0; refreshConsole(); return; }
+    const prog = DOCK_MODALS[idx];
+    if (!hasProg(prog)) { toast('此主题没有包含「' + DOCK_NAMES[idx] + '」弹窗程序'); return; }
+    state.modal = prog; state.modalAnim = 0; state.dock = idx; state.menuPop = 0.8;
+    if (prog === PROG.MODAL_SET) { sim.set_focus = 1; }
+    refreshConsole();
+  }
+  function handleDockTap(idx) {
+    if (!sim) return;
+    ensureManual();
+    const prog = DOCK_MODALS[idx];
+    state.dock = idx; state.menuPop = 1.0;
+    if (state.modal === prog) { state.modal = null; state.modalAnim = 0; }
+    else if (hasProg(prog)) {
+      state.modal = prog; state.modalAnim = 0;
+      if (prog === PROG.MODAL_SET) { sim.set_focus = 1; sim.set_edit = 0; }
+    } else toast('此主题没有包含「' + DOCK_NAMES[idx] + '」弹窗程序');
+    refreshConsole();
+  }
+
+  // ---- theme management ----------------------------------------------------
+  function selectTheme(i) {
+    const th = themes[i]; if (!th) return;
+    let p;
+    try { p = new NTMPackage(th.bytes); } catch (e) { toast('主题无法解析：' + e.message); return; }
+    pkg = p; sim = new NTMSimulator(pkg, canvas);
+    demo.tl = buildTimeline(pkg);
+    state.mode = 'demo'; state.paused = false; state.dock = 2; state.modal = null; state.modalAnim = 0; state.menuPop = 0;
+    state.clock = 0; state.lastTs = 0; state.telem = Object.assign({}, BASE);
+    demo.idx = 0; demo.t = 0; demo.started = false;
+    resetManual(); currentTheme = i;
+    $('#bootCover').classList.remove('hide');
+    clearTimeout(bootTimer); bootTimer = setTimeout(() => $('#bootCover').classList.add('hide'), 420);
+    updateEmptyState();
+    renderThemeList(); updateThemeMeta(); refreshConsole();
+  }
+  function updateEmptyState() {
+    const es = $('#emptyState'); if (!es) return;
+    es.classList.toggle('hide', !!sim);
+  }
+  function updateThemeMeta() {
+    if (!pkg) { $('#themeMeta').textContent = '未加载主题包'; return; }
+    const nprog = Object.keys(pkg.progs).length;
+    $('#themeMeta').textContent = pkg.title + ' · ' + pkg.slug + ' · ABI ' + pkg.abiVer + ' · flags 0x' + pkg.flags.toString(16)
+      + ' · 字库 ' + pkg.fonts.length + ' · 精灵 ' + pkg.sprites.length + ' · 程序 ' + nprog + ' · 调色板 ' + pkg.palette.length;
+  }
+  function renderThemeList() {
+    const box = $('#themeList'); box.textContent = '';
+    if (!themes.length) {
+      const s = document.createElement('span'); s.className = 'chips-empty'; s.textContent = '还没有加载主题 — 点上方按钮导入 .ntm';
+      box.appendChild(s); return;
+    }
+    themes.forEach((th, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (i === currentTheme ? ' on' : '');
+      b.textContent = th.name;
+      if (th.builtin) { const s = document.createElement('small'); s.textContent = '内置'; b.appendChild(s); }
+      b.addEventListener('click', () => { selectTheme(i); closeSheet(); toast('已加载：' + th.name); });
+      box.appendChild(b);
+    });
+  }
+  function addThemeFromFile(file) {
+    if (!file) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const bytes = new Uint8Array(fr.result);
+        new NTMPackage(bytes); // validate first
+        const name = file.name.replace(/\.ntm$/i, '');
+        themes.push({ name, file: file.name, size: bytes.length, bytes, builtin: false });
+        selectTheme(themes.length - 1);
+        toast('已导入 ' + file.name + '（' + (bytes.length / 1024).toFixed(0) + ' KB）', 2800);
+      } catch (e) { toast('导入失败：' + (e && e.message ? e.message : '不是有效的 NTM1 包'), 3200); }
+    };
+    fr.onerror = () => toast('读取文件失败');
+    fr.readAsArrayBuffer(file);
+  }
+
+  // ---- console UI ----------------------------------------------------------
+  const ui = {
+    speed: $('#rgSpeed'), pwr: $('#rgPwr'), bat: $('#rgBat'),
+    valSpeed: $('#valSpeed'), valPwr: $('#valPwr'), valBat: $('#valBat'),
+  };
+  const STATE_CHIPS = [
+    { label: 'P 驻车', isOn: (m) => !m.hill_hold && !m.charging && !m.ready && m.gear_id === 0,
+      run: (m) => { m.ready = 0; m.gear_id = 0; m.speed = 0; m.power_w = 0; m.nitro_act = 0; m.hazard = 0; m.turn_l = 0; m.turn_r = 0; m.hill_hold = 0; m.charging = 0; m.standby = 0; } },
+    { label: 'READY · D', isOn: (m) => m.ready === 1 && m.gear_id === 3 && !m.nitro_act && !m.charging && !m.hill_hold,
+      run: (m) => { m.ready = 1; m.gear_id = 3; m.nitro_act = 0; m.hill_hold = 0; m.charging = 0; m.standby = 0; } },
+    { label: 'S 档', isOn: (m) => m.ready === 1 && m.gear_id === 4 && !m.hill_hold && !m.charging,
+      run: (m) => { m.ready = 1; m.gear_id = 4; m.hill_hold = 0; m.charging = 0; m.standby = 0; if (m.power_w < 1900) m.power_w = 1900; if (m.speed < 30) m.speed = 30; } },
+    { label: 'X1 增压', isOn: (m) => m.ready === 1 && m.gear_id === 5 && !m.nitro_act && !m.hill_hold && !m.charging,
+      run: (m) => { m.ready = 1; m.gear_id = 5; m.nitro_act = 0; m.hill_hold = 0; m.charging = 0; m.standby = 0; m.speed = 42; m.power_w = 4200; } },
+    { label: '氮气 L2', isOn: (m) => m.nitro_act === 1,
+      run: (m) => { m.ready = 1; m.gear_id = 5; m.nitro_act = 1; m.hill_hold = 0; m.charging = 0; m.standby = 0; m.speed = 46; m.power_w = 4800; if (m.nos_pct > 8) m.nos_pct -= 4; } },
+    { label: 'H 坡道', isOn: (m) => m.hill_hold === 1,
+      run: (m) => { m.hill_hold = 1; m.gear_id = 0; m.ready = 0; m.speed = 0; m.power_w = 0; m.nitro_act = 0; m.hazard = 0; m.turn_l = 0; m.turn_r = 0; m.charging = 0; m.standby = 0; } },
+    { label: '双闪', isOn: (m) => m.hazard === 1,
+      run: (m) => { m.hazard = m.hazard ? 0 : 1; if (m.hazard) { m.turn_l = 0; m.turn_r = 0; } } },
+    { label: '左转', isOn: (m) => m.turn_l === 1,
+      run: (m) => { m.turn_l = m.turn_l ? 0 : 1; if (m.turn_l) { m.turn_r = 0; m.hazard = 0; } } },
+    { label: '右转', isOn: (m) => m.turn_r === 1,
+      run: (m) => { m.turn_r = m.turn_r ? 0 : 1; if (m.turn_r) { m.turn_l = 0; m.hazard = 0; } } },
+    { label: '开机充电', isOn: (m) => m.charging === 1 && m.standby === 0,
+      run: (m) => { if (m.charging && !m.standby) { m.charging = 0; } else { m.charging = 1; m.standby = 0; m.ready = 0; m.gear_id = 0; m.speed = 0; m.power_w = 0; m.nitro_act = 0; m.hazard = 0; m.turn_l = 0; m.turn_r = 0; m.hill_hold = 0; } } },
+    { label: '待机充电', isOn: (m) => m.charging === 1 && m.standby === 1,
+      run: (m) => { if (m.charging && m.standby) { m.charging = 0; m.standby = 0; } else { m.charging = 1; m.standby = 1; m.ready = 0; m.gear_id = 0; m.speed = 0; m.power_w = 0; m.nitro_act = 0; m.hazard = 0; m.turn_l = 0; m.turn_r = 0; m.hill_hold = 0; } } },
+    { label: '满电 100%', isOn: (m) => m.bat_pct >= 100,
+      run: (m) => { m.bat_pct = m.bat_pct >= 100 ? 76 : 100; } },
+  ];
+  const stateChipEls = [];
+  const popupChipEls = [];
+  const modalChipEls = [];
+
+  function buildConsole() {
+    const sc = $('#stateChips');
+    STATE_CHIPS.forEach((d) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = d.label;
+      b.addEventListener('click', () => { ensureManual(); d.run(manual); refreshConsole(); });
+      sc.appendChild(b); stateChipEls.push(b);
+    });
+    const pc = $('#popupChips');
+    const popLabels = ['关闭'].concat(POPUPS.map((p) => p.label));
+    popLabels.forEach((label, idx) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (idx === 0 ? ' ghost' : ''); b.textContent = label;
+      b.addEventListener('click', () => { ensureManual(); manual.popup = (manual.popup === idx) ? 0 : idx; refreshConsole(); });
+      pc.appendChild(b); popupChipEls.push(b);
+    });
+    const mc = $('#modalChips');
+    ['关闭'].concat(DOCK_NAMES).forEach((label, idx) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (idx === 0 ? ' ghost' : ''); b.textContent = label;
+      b.addEventListener('click', () => selectModalIndex(idx === 0 ? null : idx - 1));
+      mc.appendChild(b); modalChipEls.push(b);
+    });
+
+    ui.speed.addEventListener('input', () => {
+      ensureManual(); manual.speed = +ui.speed.value;
+      if (manual.speed > 0 && (manual.gear_id === 0 || !manual.ready)) { manual.gear_id = manual.gear_id === 0 ? 3 : manual.gear_id; manual.ready = 1; manual.hill_hold = 0; manual.charging = 0; manual.standby = 0; }
+      refreshConsole();
+    });
+    ui.pwr.addEventListener('input', () => { ensureManual(); manual.power_w = +ui.pwr.value; refreshConsole(); });
+    ui.bat.addEventListener('input', () => { ensureManual(); manual.bat_pct = +ui.bat.value; refreshConsole(); });
+
+    $('#btnDemo').addEventListener('click', () => { enterDemo(); toast('自动演示：循环播放 22 段遥测脚本'); });
+    $('#btnManual').addEventListener('click', () => { if (state.mode !== 'manual') { enterManual(); toast('已接管遥测 · 手动模式'); } });
+    $('#btnBoot').addEventListener('click', replayBoot);
+    $('#btnFull').addEventListener('click', toggleFullscreen);
+    $('#btnImport').addEventListener('click', () => $('#filePick').click());
+    const esBtn = $('#btnEmptyImport'); if (esBtn) esBtn.addEventListener('click', () => $('#filePick').click());
+    $('#filePick').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) addThemeFromFile(f); e.target.value = ''; });
+    $('#btnClose').addEventListener('click', closeSheet);
+    $('#handle').addEventListener('click', openSheet);
+    $('#scrim').addEventListener('click', closeSheet);
+
+    $('#btnSetPrev').addEventListener('click', () => stepSet(-1));
+    $('#btnSetNext').addEventListener('click', () => stepSet(1));
+    $('#btnSetEdit').addEventListener('click', () => { ensureManual(); ensureSetModal(); sim.set_edit = sim.set_edit ? 0 : 1; refreshConsole(); });
+    $('#btnSetVal').addEventListener('click', () => {
+      ensureManual(); ensureSetModal();
+      const r = sim.set_row; const nopt = sim._readExtReg(240 + r) | 0;
+      if (nopt > 1) { sim.set_vals[r] = (sim.set_vals[r] + 1) % nopt; }
+      refreshConsole();
+    });
+  }
+  function ensureSetModal() {
+    if (state.modal !== PROG.MODAL_SET && hasProg(PROG.MODAL_SET)) { state.modal = PROG.MODAL_SET; state.modalAnim = 1; state.dock = 5; sim.set_focus = 1; }
+  }
+  function stepSet(dir) {
+    ensureManual(); ensureSetModal();
+    const first = sim._readExtReg(145) | 0, cnt = sim._readExtReg(146) | 0;
+    if (cnt <= 0) { toast('当前分类无可设置项'); refreshConsole(); return; }
+    sim.set_row = first + ((sim.set_row - first + dir + cnt) % cnt);
+    sim.set_focus = 1;
+    refreshConsole();
+  }
+
+  function refreshConsole() {
+    if (!sim) return;
+    const isDemo = state.mode === 'demo', m = manual;
+    document.body.classList.toggle('mode-demo', isDemo);
+    $('#btnDemo').classList.toggle('on', isDemo && !state.paused);
+    $('#btnManual').classList.toggle('on', !isDemo);
+    const seg = isDemo ? (demo.tl[demo.idx] ? demo.tl[demo.idx].label : '') : '手动';
+    $('#segLabel').textContent = isDemo && state.paused ? '已暂停' : seg;
+    $('#modeTip').innerHTML = isDemo
+      ? '正在按 22 段遥测脚本循环播放：开机 → 驻车 → 巡航 → 换挡 → 回收 → X1 → 氮气 → 转向 → 双闪 → 坡道 → 顶部弹窗 → 六个弹窗 → 充电四态。点 <b>手动接管</b> 或直接点仪表底部 <b>DOCK</b> 即可接管。'
+      : '已接管遥测：拖动滑块 / 点击状态按钮实时驱动虚拟机；点仪表底部 <b>DOCK</b> 与「弹窗页面」都会切换弹窗。';
+    STATE_CHIPS.forEach((d, i) => stateChipEls[i].classList.toggle('on', d.isOn(m)));
+    if (document.activeElement !== ui.speed) ui.speed.value = m.speed;
+    if (document.activeElement !== ui.pwr) ui.pwr.value = m.power_w;
+    if (document.activeElement !== ui.bat) ui.bat.value = m.bat_pct;
+    ui.valSpeed.textContent = Math.round(m.speed);
+    ui.valPwr.textContent = Math.round(m.power_w);
+    ui.valBat.textContent = Math.round(m.bat_pct);
+    const popSup = pkg && (pkg.flags & VM.FLAG.HAS_POPUP) && (PROG.POPUP in pkg.progs);
+    popupChipEls.forEach((el, idx) => {
+      el.classList.toggle('on', m.popup === idx);
+      if (idx > 0) el.disabled = !popSup;
+    });
+    modalChipEls.forEach((el, idx) => {
+      const active = idx === 0 ? (state.modal === null) : (state.modal === DOCK_MODALS[idx - 1]);
+      el.classList.toggle('on', active);
+      if (idx > 0) el.disabled = !hasProg(DOCK_MODALS[idx - 1]);
+    });
+    const setOpen = state.modal === PROG.MODAL_SET && hasProg(PROG.MODAL_SET);
+    ['#btnSetPrev', '#btnSetNext', '#btnSetEdit', '#btnSetVal'].forEach((s) => { $(s).disabled = !setOpen; });
+  }
+
+  function openSheet() { document.body.classList.add('sheet-open'); $('#sheet').setAttribute('aria-hidden', 'false'); refreshConsole(); }
+  function closeSheet() { document.body.classList.remove('sheet-open'); $('#sheet').setAttribute('aria-hidden', 'true'); }
+
+  function toggleFullscreen() {
+    const el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) {
+        el.requestFullscreen().then(() => {
+          try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) { /* ignore */ }
+        }).catch(() => toast('此浏览器不支持全屏，iOS 可「添加到主屏幕」获得全屏体验', 3200));
+      } else toast('iOS Safari 请点「分享 → 添加到主屏幕」，从主屏图标启动即为全屏', 3600);
+    } else if (document.exitFullscreen) document.exitFullscreen();
+  }
+
+  // ---- canvas input --------------------------------------------------------
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!sim) return;
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    const cx = (e.clientX - r.left) * W / r.width, cy = (e.clientY - r.top) * H / r.height;
+    if (cy >= DOCK_RECT.y0 && cx >= DOCK_RECT.x0 - 8 && cx <= DOCK_RECT.x1 + 8) {
+      const idx = clamp(Math.floor((cx - DOCK_RECT.x0) / ((DOCK_RECT.x1 - DOCK_RECT.x0) / DOCK_RECT.n)), 0, DOCK_RECT.n - 1);
+      handleDockTap(idx);
+    }
+  }, { passive: false });
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  document.addEventListener('keydown', (e) => {
+    const tg = e.target;
+    if (tg && (tg.tagName === 'TEXTAREA' || (tg.tagName === 'INPUT' && tg.type !== 'range'))) return;
+    if (e.key === 'Escape') {
+      if (document.body.classList.contains('sheet-open')) closeSheet();
+      else if (state.modal !== null) {
+        if (state.mode === 'demo') { state.modal = null; state.modalAnim = 0; refreshConsole(); }
+        else selectModalIndex(null);
+      }
+      return;
+    }
+    if (e.key >= '1' && e.key <= '6') { handleDockTap(+e.key - 1); return; }
+    const k = e.key.toLowerCase();
+    if (k === 'd') enterDemo();
+    else if (k === 'm') enterManual();
+    else if (k === 'b') replayBoot();
+    else if (k === 'f') toggleFullscreen();
+    else if (k === 's') { if (document.body.classList.contains('sheet-open')) closeSheet(); else openSheet(); }
+    else if (k === '0') selectModalIndex(null);
+  });
+
+  ['dragover', 'drop'].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault()));
+  document.addEventListener('drop', (e) => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) addThemeFromFile(f);
+  });
+
+  // ---- main loop -----------------------------------------------------------
+  function stepSim(dt) {
+    if (!sim) return;
+    const isDemo = state.mode === 'demo';
+    let effDt = dt;
+    if (isDemo) {
+      if (state.paused) effDt = 0;
+      else demoTick(dt);
+    } else manualTick(dt);
+    state.clock += effDt;
+    const t = state.telem; t.time_s = state.clock;
+    let card = 0;
+    if (state.modal !== null) {
+      if (!isDemo) { state.modalAnim = Math.min(1, state.modalAnim + effDt / 0.28); }
+      card = state.modalAnim;
+    }
+    sim.renderFrame(t, effDt, state.dock, isDemo ? 0 : state.menuPop, state.modal, card);
+  }
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (!sim) return;
+    if (!state.lastTs) state.lastTs = ts;
+    let dt = (ts - state.lastTs) / 1000; state.lastTs = ts;
+    if (!(dt > 0)) dt = 1 / 60;
+    if (dt > 0.05) dt = 0.05;
+    stepSim(dt);
+  }
+
+  // ---- debug / screenshot params (optional, harmless) ----------------------
+  let debugNoRaf = false;
+  function applyDebugParams() {
+    const qp = new URLSearchParams(location.search);
+    if (qp.has('noraf')) debugNoRaf = true; // 不启动 rAF 循环，仅用于无头截图 / 自动化测试（手动调用 stepSim 驱动）
+    if (qp.has('demo') && qp.get('demo') === 'pause') state.paused = true;
+    if (qp.has('sheet')) openSheet();
+    if (qp.has('manual') || qp.has('modal') || qp.has('speed') || qp.has('popup')) enterManual();
+    const map = { msg: 0, navi: 1, pwr: 2, music: 3, trip: 4, set: 5 };
+    if (qp.has('modal')) { const k = qp.get('modal'); if (k in map) selectModalIndex(map[k]); }
+    if (qp.has('popup')) { const v = parseInt(qp.get('popup'), 10) || 0; manual.popup = v; }
+    if (qp.has('speed')) { manual.speed = +qp.get('speed'); if (manual.speed > 0) { manual.ready = 1; manual.gear_id = manual.gear_id || 3; } }
+    if (qp.has('pwr')) manual.power_w = +qp.get('pwr');
+    if (qp.has('gear')) { manual.gear_id = +qp.get('gear'); manual.ready = 1; }
+    if (qp.has('nitro')) manual.nitro_act = 1;
+    if (qp.has('hazard')) manual.hazard = 1;
+    if (qp.has('bat')) manual.bat_pct = +qp.get('bat');
+    if (qp.has('charging')) { manual.charging = 1; manual.standby = qp.get('charging') === 'sb' ? 1 : 0; manual.ready = 0; manual.gear_id = 0; manual.speed = 0; manual.power_w = 0; }
+    if (qp.has('setrow') && sim) sim.set_row = +qp.get('setrow');
+    if (qp.has('setedit') && sim) sim.set_edit = 1;
+    refreshConsole();
+    // 测试用：同步快进 N 帧（固定 1/60s），用于无头截图与对拍
+    if (qp.has('ff')) {
+      const n = Math.max(0, parseInt(qp.get('ff'), 10) || 0);
+      for (let i = 0; i < n; i++) stepSim(1 / 60);
+      clearTimeout(bootTimer); $('#bootCover').classList.add('hide');
+      state.lastTs = 0;
+    }
+  }
+
+  // ---- boot ----------------------------------------------------------------
+  buildConsole();
+  renderThemeList();
+  updateThemeMeta();
+  updateEmptyState();
+  applyDebugParams();
+  if (!debugNoRaf) requestAnimationFrame(frame);
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  }
+
+  // debug hook
+  window.__ntm = {
+    get sim() { return sim; }, get pkg() { return pkg; }, state, manual, demo, themes,
+    enterManual, enterDemo, selectModalIndex, handleDockTap, selectTheme, applyDebugParams, addThemeFromFile, stepSim,
+  };
+})();
+</script>
+</body>
+</html>
