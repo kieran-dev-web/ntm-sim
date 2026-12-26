@@ -7,12 +7,12 @@
 <style>
   :root {
     --bg-base: #0d1015;
-    --frost: rgba(24, 29, 38, 0.62);
-    --frost-strong: rgba(32, 38, 49, 0.76);
-    --frost-soft: rgba(255, 255, 255, 0.045);
-    --frost-hover: rgba(255, 255, 255, 0.085);
-    --line: rgba(255, 255, 255, 0.09);
-    --line-strong: rgba(255, 255, 255, 0.16);
+    --frost: rgba(22, 29, 41, 0.44);
+    --frost-strong: rgba(30, 38, 52, 0.58);
+    --frost-soft: rgba(255, 255, 255, 0.065);
+    --frost-hover: rgba(255, 255, 255, 0.115);
+    --line: rgba(255, 255, 255, 0.14);
+    --line-strong: rgba(255, 255, 255, 0.24);
     --text: #eef2f7;
     --text-dim: #93a0b2;
     --text-mute: #647184;
@@ -27,11 +27,11 @@
     --err-bg: rgba(244, 63, 94, 0.16);
     --purple: #c4b5fd;
     --purple-bg: rgba(167, 139, 250, 0.16);
-    --blur: blur(26px) saturate(125%);
+    --blur: blur(36px) saturate(165%) brightness(1.04);
     --r-xl: 22px;
     --r-lg: 16px;
     --r-md: 12px;
-    --shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+    --shadow: 0 18px 46px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
   }
 
   * {
@@ -866,6 +866,340 @@
   }
 
   #ntmCanvas { touch-action: pan-y; cursor: pointer; }
+
+  /* Day / Light Matte Frosted Theme */
+  :root[data-theme="light"] {
+    --bg-base: #eef2f7;
+    --frost: rgba(255, 255, 255, 0.50);
+    --frost-strong: rgba(255, 255, 255, 0.70);
+    --frost-soft: rgba(15, 23, 42, 0.055);
+    --frost-hover: rgba(15, 23, 42, 0.095);
+    --line: rgba(255, 255, 255, 0.65);
+    --line-strong: rgba(15, 23, 42, 0.18);
+    --text: #0f172a;
+    --text-dim: #475569;
+    --text-mute: #64748b;
+    --accent: #0284c7;
+    --accent-bg: rgba(2, 132, 199, 0.12);
+    --accent-line: rgba(2, 132, 199, 0.36);
+    --ok: #059669;
+    --ok-bg: rgba(16, 185, 129, 0.13);
+    --warn: #b45309;
+    --warn-bg: rgba(245, 158, 11, 0.15);
+    --err: #e11d48;
+    --err-bg: rgba(244, 63, 94, 0.12);
+    --purple: #6d28d9;
+    --purple-bg: rgba(139, 92, 246, 0.12);
+    --shadow: 0 14px 36px rgba(15, 23, 42, 0.10);
+  }
+  :root[data-theme="light"] .studio-bg {
+    background:
+      radial-gradient(58vmax 48vmax at 12% 8%, rgba(125, 211, 252, 0.52) 0%, transparent 64%),
+      radial-gradient(50vmax 44vmax at 88% 14%, rgba(196, 181, 253, 0.46) 0%, transparent 66%),
+      radial-gradient(55vmax 50vmax at 68% 92%, rgba(110, 231, 183, 0.36) 0%, transparent 65%),
+      linear-gradient(160deg, #eef3fa 0%, #dfe8f5 55%, #e8eff8 100%);
+  }
+  :root[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.56); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px rgba(15, 23, 42, 0.08); }
+  :root[data-theme="light"] .btn-primary { background: #0f172a; color: #f8fafc; }
+  :root[data-theme="light"] .btn-primary:hover { background: #1e293b; }
+  :root[data-theme="light"] .tab-lens { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.10); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+  :root[data-theme="light"] .card { box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(15, 23, 42, 0.04); }
+  :root[data-theme="light"] .inspector-col::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.16); }
+  :root[data-theme="light"] input[type="range"] { background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 40%), rgba(15, 23, 42, 0.12) var(--pct, 40%)); }
+  :root[data-theme="light"] input[type="range"]#rngBat { background: linear-gradient(90deg, var(--ok) 0%, var(--ok) var(--pct, 76%), rgba(15, 23, 42, 0.12) var(--pct, 76%)); }
+  :root[data-theme="light"] input[type="range"]#rngNos { background: linear-gradient(90deg, #0284c7 0%, #0284c7 var(--pct, 88%), rgba(15, 23, 42, 0.12) var(--pct, 88%)); }
+  :root[data-theme="light"] input[type="range"]::-webkit-slider-thumb { background: #ffffff; border-color: rgba(15, 23, 42, 0.14); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22); }
+  :root[data-theme="light"] input[type="range"]::-moz-range-thumb { background: #ffffff; border-color: rgba(15, 23, 42, 0.14); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22); }
+  :root[data-theme="light"] select.input-select { background: rgba(255, 255, 255, 0.85); color: var(--text); }
+  :root[data-theme="light"] select.input-select option { background: #ffffff; color: #0f172a; }
+  :root[data-theme="light"] .drop-overlay { background: rgba(241, 245, 249, 0.72); }
+  :root[data-theme="light"] kbd { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.14); }
+  :root[data-theme="light"] .empty-import-btn { color: #f1f5f9; background: rgba(24, 29, 38, 0.70); border-color: rgba(255, 255, 255, 0.26); }
+  :root[data-theme="light"] .empty-import-btn .empty-sub { color: #cbd5e1; }
+  :root[data-theme="light"] .empty-import-btn .empty-ico { color: #7dd3fc; }
+  :root[data-theme="light"] .canvas-hud { background: rgba(15, 20, 28, 0.78); color: #f8fafc; border-color: rgba(255, 255, 255, 0.18); }
+  :root[data-theme="light"] .toast { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14); }
+
+  /* Floating Draggable Collapsible D-Pad (↑ ↓ ← → / 确认 / 返回) */
+  .dpad-float {
+    position: fixed;
+    z-index: 60;
+    left: 16px;
+    bottom: 18px;
+    width: 212px;
+    border-radius: 22px;
+    background: var(--frost-strong);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    user-select: none;
+    touch-action: none;
+    transition: width 0.2s ease, padding 0.2s ease, border-radius 0.2s ease, opacity 0.2s ease;
+  }
+  .dpad-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: grab; padding: 2px 2px 4px; }
+  .dpad-head:active { cursor: grabbing; }
+  .dpad-title { font-size: 11px; font-weight: 600; color: var(--text-dim); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .dpad-min-btn { appearance: none; border: 1px solid var(--line); background: var(--frost-soft); color: var(--text-dim); font-size: 11px; font-weight: 600; line-height: 1; padding: 4px 8px; border-radius: 999px; cursor: pointer; touch-action: manipulation; }
+  .dpad-min-btn:hover { background: var(--frost-hover); color: var(--text); }
+  .dpad-body { display: flex; flex-direction: column; gap: 8px; }
+  .dpad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .dpad-btn { appearance: none; border: 1px solid var(--line-strong); background: var(--frost-soft); color: var(--text); height: 44px; border-radius: 13px; font-size: 16px; font-weight: 700; cursor: pointer; display: grid; place-items: center; transition: background 0.12s ease, transform 0.08s ease, border-color 0.12s ease; touch-action: manipulation; }
+  .dpad-btn:hover { background: var(--frost-hover); border-color: var(--accent-line); }
+  .dpad-btn:active { transform: scale(0.92); background: var(--accent-bg); color: var(--accent); }
+  .dpad-btn-ok { font-size: 12px; background: var(--accent-bg); border-color: var(--accent-line); color: var(--accent); }
+  .dpad-btn-back { appearance: none; border: 1px solid var(--line-strong); background: var(--frost-soft); color: var(--text-dim); height: 36px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 100%; transition: background 0.12s ease, color 0.12s ease, transform 0.08s ease; touch-action: manipulation; }
+  .dpad-btn-back:hover { background: var(--frost-hover); color: var(--text); }
+  .dpad-btn-back:active { transform: scale(0.96); }
+  .dpad-float.collapsed {
+    width: auto;
+    padding: 0;
+    border-radius: 999px;
+    gap: 0;
+    cursor: grab;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.94), rgba(2, 132, 199, 0.94));
+    border: 1.5px solid rgba(186, 230, 253, 0.72);
+    box-shadow: 0 10px 28px rgba(2, 132, 199, 0.42), 0 2px 8px rgba(0, 0, 0, 0.45);
+    transition: width 0.2s ease, padding 0.2s ease, border-radius 0.2s ease, filter 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  }
+  .dpad-float.collapsed:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.55), 0 4px 12px rgba(0, 0, 0, 0.48);
+  }
+  .dpad-float.collapsed:active { cursor: grabbing; transform: scale(0.96); }
+  .dpad-float.collapsed .dpad-head {
+    padding: 10px 18px;
+    gap: 6px;
+  }
+  .dpad-float.collapsed .dpad-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+  }
+  :root[data-theme="light"] .dpad-float.collapsed {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.34), 0 2px 8px rgba(15, 23, 42, 0.16);
+  }
+
+  /* Floating Draggable Collapsible Quick Bar Capsule */
+  .quick-float {
+    position: fixed;
+    z-index: 59;
+    right: 16px;
+    bottom: 18px;
+    width: 278px;
+    border-radius: 22px;
+    background: var(--frost-strong);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    user-select: none;
+    touch-action: none;
+    transition: width 0.2s ease, padding 0.2s ease, border-radius 0.2s ease, filter 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  }
+  .quick-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: grab;
+    padding: 2px 4px;
+  }
+  .quick-head:active { cursor: grabbing; }
+  .quick-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .quick-float .quick-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .quick-float.collapsed {
+    width: auto;
+    padding: 0;
+    border-radius: 999px;
+    gap: 0;
+    cursor: grab;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.94), rgba(5, 150, 105, 0.94));
+    border: 1.5px solid rgba(167, 243, 208, 0.72);
+    box-shadow: 0 10px 28px rgba(5, 150, 105, 0.42), 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+  .quick-float.collapsed:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 12px 32px rgba(5, 150, 105, 0.55), 0 4px 12px rgba(0, 0, 0, 0.48);
+  }
+  .quick-float.collapsed:active { cursor: grabbing; transform: scale(0.96); }
+  .quick-float.collapsed .quick-head {
+    padding: 10px 18px;
+    gap: 6px;
+  }
+  .quick-float.collapsed .quick-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+  }
+  .quick-float.collapsed .quick-strip { display: none; }
+  :root[data-theme="light"] .quick-float.collapsed {
+    background: linear-gradient(135deg, #059669, #047857);
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 10px 24px rgba(5, 150, 105, 0.34), 0 2px 8px rgba(15, 23, 42, 0.16);
+  }
+  .dpad-float.collapsed .dpad-min-btn { display: none; }
+  .dpad-float.collapsed .dpad-body { display: none; }
+  .dpad-float:not(.collapsed) .dpad-head { padding: 2px 4px 2px; justify-content: center; }
+  .dpad-float:not(.collapsed) .dpad-min-btn { display: none; }
+
+  /* Enhanced Frosted Glass Rim & Ambient Depth */
+  .topbar, .stage-card, .card, .tab-bar {
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 42%, rgba(255, 255, 255, 0.04) 100%);
+  }
+  :root[data-theme="light"] .topbar,
+  :root[data-theme="light"] .stage-card,
+  :root[data-theme="light"] .card,
+  :root[data-theme="light"] .tab-bar {
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0.42) 100%);
+  }
+  .topbar, .stage-card, .card {
+    box-shadow: var(--shadow);
+  }
+  .studio-bg {
+    background:
+      radial-gradient(58vmax 46vmax at 10% 10%, rgba(56, 189, 248, 0.22) 0%, transparent 62%),
+      radial-gradient(52vmax 44vmax at 90% 12%, rgba(167, 139, 250, 0.18) 0%, transparent 64%),
+      radial-gradient(56vmax 48vmax at 64% 92%, rgba(16, 185, 129, 0.14) 0%, transparent 64%),
+      linear-gradient(160deg, #0b1019 0%, #101724 55%, #0c121d 100%);
+  }
+
+
+  /* Precision Hardware & Frosted Glass Micro-Polish */
+  .studio-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="light"] .studio-bg::before { opacity: 0.022; }
+
+  .brand-mark {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 0, 0, 0.28);
+  }
+  :root[data-theme="light"] .brand-mark {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgba(15, 23, 42, 0.12);
+  }
+
+  .screen-wrap {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 20px 44px rgba(0, 0, 0, 0.50),
+      0 0 0 1px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  :root[data-theme="light"] .screen-wrap {
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    box-shadow:
+      0 18px 38px rgba(15, 23, 42, 0.18),
+      0 0 0 3px rgba(255, 255, 255, 0.55);
+  }
+
+  .pill, .card-val, .info-val {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pill {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  :root[data-theme="light"] .pill {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+
+  .btn {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 8px rgba(0, 0, 0, 0.18);
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.24);
+  }
+  .btn-primary {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 14px rgba(125, 211, 252, 0.22);
+  }
+  :root[data-theme="light"] .btn {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(15, 23, 42, 0.07);
+  }
+  :root[data-theme="light"] .btn-primary {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(15, 23, 42, 0.22);
+  }
+
+  .tab-bar {
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+  :root[data-theme="light"] .tab-bar {
+    box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+  }
+  .tab-lens {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  .chip {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.0) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 1px 2px rgba(0, 0, 0, 0.18);
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+  }
+  :root[data-theme="light"] .chip {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  .chip.active {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 12px rgba(125, 211, 252, 0.20);
+  }
+  .chip.active-green {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 0 12px rgba(110, 231, 183, 0.20);
+  }
+  .chip.active-amber {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 0 12px rgba(252, 211, 77, 0.20);
+  }
+  .chip.active-red {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 0 12px rgba(253, 164, 175, 0.22);
+  }
+  .chip.active-purple {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 0 12px rgba(196, 181, 253, 0.20);
+  }
+  .chip:active {
+    transform: scale(0.96);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.24);
+  }
+
+  .card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    border-color: var(--line-strong);
+  }
+
+  select.input-select {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+
+
 </style>
 </head>
 <body>
@@ -882,6 +1216,7 @@
   </div>
   <div class="topbar-actions">
     <input type="file" id="ntmFileInput" accept=".ntm,application/octet-stream" hidden>
+    <button class="btn" id="btnThemeMode" title="切换日间/夜间模式" aria-label="切换日间或夜间模式">☀ 日间</button>
     <button class="btn" id="btnSnap" title="保存当前画面截图">截图</button>
     <button class="btn btn-primary" id="btnImport">导入 .ntm</button>
   </div>
@@ -915,16 +1250,7 @@
       </div>
     </div>
 
-    <div class="quick-strip">
-      <button class="qbtn" id="qAutoDemo"><span class="qbtn-ico">▶</span><span>演示</span></button>
-      <button class="qbtn" id="qNitro"><span class="qbtn-ico">⚡</span><span>氮气</span></button>
-      <button class="qbtn" id="qHazard"><span class="qbtn-ico">⚠</span><span>双闪</span></button>
-      <button class="qbtn" id="qStandbyCharge"><span class="qbtn-ico">🔌</span><span>待机充</span></button>
-      <button class="qbtn" id="qOnCharge"><span class="qbtn-ico">🔋</span><span>开机充</span></button>
-      <button class="qbtn" id="qPopup"><span class="qbtn-ico">🔔</span><span>弹窗</span></button>
-      <button class="qbtn" id="qBoot"><span class="qbtn-ico">✨</span><span>开机</span></button>
-      <button class="qbtn" id="qUnload"><span class="qbtn-ico">✕</span><span>卸载</span></button>
-    </div>
+
   </section>
 
   <!-- Right / Bottom: Frosted Glass Inspector Panel -->
@@ -1129,8 +1455,11 @@
           <button class="chip" id="btnNight" style="flex:1;">夜间模式</button>
           <button class="chip active" id="btnNaviActive" style="flex:1;">导航进行中</button>
         </div>
+        <div style="display:flex;gap:7px;">
+          <button class="chip" id="btnToggleEmptyMsg" style="flex:1;">切换空消息 (当前 2 条)</button>
+        </div>
         <div class="hint-note">
-          点击右上角「导入 .ntm」即可在本地浏览器直接解析并运行任意 NTM1 ABI v1 主题文件，不上传任何数据。
+          快捷键：<code>D</code> 调试层 · <code>H</code> 双闪 · <code>C</code> 待机充 · <code>Shift+C</code> 开机充 · <code>Shift+R</code> 坡道 H 档 · <code>Space</code> 76s 演示
         </div>
       </div>
     </div>
@@ -1222,6 +1551,44 @@
     </div>
   </section>
 </main>
+</div>
+
+<!-- Floating Draggable Collapsible Quick Bar Capsule -->
+<div class="quick-float collapsed" id="floatQuick" role="group" aria-label="悬浮快捷操作栏">
+  <div class="quick-head" id="quickHandle" title="拖动移动 · 点击展开/收起">
+    <span class="quick-title">⚡ 快捷</span>
+  </div>
+  <div class="quick-strip">
+    <button class="qbtn" id="qAutoDemo"><span class="qbtn-ico">▶</span><span>演示</span></button>
+    <button class="qbtn" id="qNitro"><span class="qbtn-ico">⚡</span><span>氮气</span></button>
+    <button class="qbtn" id="qHazard"><span class="qbtn-ico">⚠</span><span>双闪</span></button>
+    <button class="qbtn" id="qStandbyCharge"><span class="qbtn-ico">🔌</span><span>待机充</span></button>
+    <button class="qbtn" id="qOnCharge"><span class="qbtn-ico">🔋</span><span>开机充</span></button>
+    <button class="qbtn" id="qPopup"><span class="qbtn-ico">🔔</span><span>弹窗</span></button>
+    <button class="qbtn" id="qBoot"><span class="qbtn-ico">✨</span><span>开机</span></button>
+    <button class="qbtn" id="qUnload"><span class="qbtn-ico">✕</span><span>卸载</span></button>
+  </div>
+</div>
+
+<!-- Floating Draggable Collapsible Handlebar D-Pad -->
+<div class="dpad-float collapsed" id="floatDpad" role="group" aria-label="悬浮方向与返回按键">
+  <div class="dpad-head" id="dpadHandle" title="拖动移动 · 点击展开/收起">
+    <span class="dpad-title">按键</span>
+  </div>
+  <div class="dpad-body">
+    <div class="dpad-grid">
+      <div></div>
+      <button type="button" class="dpad-btn" id="dpadUp" title="上 (滚轮上：消息/设置/菜单)">▲</button>
+      <div></div>
+      <button type="button" class="dpad-btn" id="dpadLeft" title="左 (上一个菜单 / 设置返回分类)">◀</button>
+      <button type="button" class="dpad-btn dpad-btn-ok" id="dpadOk" title="确认 (打开/切换卡片)">确认</button>
+      <button type="button" class="dpad-btn" id="dpadRight" title="右 (下一个菜单 / 设置进入列表)">▶</button>
+      <div></div>
+      <button type="button" class="dpad-btn" id="dpadDown" title="下 (滚轮下：消息/设置/菜单)">▼</button>
+      <div></div>
+    </div>
+    <button type="button" class="dpad-btn-back" id="dpadBack" title="返回 (关闭卡片 / Esc)">↩ 返回</button>
+  </div>
 </div>
 
 <!-- Drag & Drop Overlay -->
@@ -1502,6 +1869,9 @@ function parseNtmPackage(blob) {
   }
 
   const fonts = [];
+  const fontById = new Map();
+  let droppedGlyphs = 0;
+  let droppedSprites = 0;
   for (let i = 0; i < fontCount; i++) {
     const o = fontDirOff + i * 16;
     const id = dv.getUint16(o, true);
@@ -1511,6 +1881,7 @@ function parseNtmPackage(blob) {
     const gtblOff = dv.getUint32(o + 8, true);
     const fflags = dv.getUint32(o + 12, true);
     const isRle = Boolean(fflags & 2);
+    if (gtblOff + gcnt * 20 > blob.length) throw new Error("字库字形表越界，文件可能已损坏");
     const glyphs = new Map();
     for (let j = 0; j < gcnt; j++) {
       const go = gtblOff + j * 20;
@@ -1524,14 +1895,27 @@ function parseNtmPackage(blob) {
       const aoff = dv.getUint32(go + 16, true);
       let canvas = null;
       if (gw > 0 && gh > 0) {
-        const raw = isRle
-          ? decodeA8RLE(alphaPool.subarray(aoff, aoff + pad), gw * gh)
-          : alphaPool.subarray(aoff, aoff + gw * gh);
-        canvas = makeMaskCanvas(gw, gh, raw);
+        if (isRle) {
+          if (aoff < alphaPool.length && pad > 0) {
+            const end = Math.min(alphaPool.length, aoff + pad);
+            const raw = decodeA8RLE(alphaPool.subarray(aoff, end), gw * gh);
+            canvas = makeMaskCanvas(gw, gh, raw);
+          } else {
+            droppedGlyphs++;
+          }
+        } else {
+          if (aoff + gw * gh <= alphaPool.length) {
+            canvas = makeMaskCanvas(gw, gh, alphaPool.subarray(aoff, aoff + gw * gh));
+          } else {
+            droppedGlyphs++;
+          }
+        }
       }
       glyphs.set(cp, { advX, offX, offY, w: gw, h: gh, canvas });
     }
-    fonts.push({ id, lineH, ascent, scanline: Boolean(fflags & 1), rle: isRle, glyphs });
+    const fontObj = { id, lineH, ascent, scanline: Boolean(fflags & 1), rle: isRle, glyphs };
+    fonts.push(fontObj);
+    if (!fontById.has(id)) fontById.set(id, fontObj);
   }
 
   const sprites = [];
@@ -1542,10 +1926,17 @@ function parseNtmPackage(blob) {
     const fmt = dv.getUint8(o + 4);
     const doff = dv.getUint32(o + 8, true);
     const dlen = dv.getUint32(o + 12, true);
-    const raw = fmt === 2
-      ? decodeA8RLE(alphaPool.subarray(doff, doff + dlen), sw * sh)
-      : alphaPool.subarray(doff, doff + sw * sh);
-    sprites.push({ w: sw, h: sh, fmt, canvas: makeMaskCanvas(sw, sh, raw) });
+    if (sw > 0 && sh > 0 && fmt === 2 && doff < alphaPool.length && dlen > 0) {
+      const end = Math.min(alphaPool.length, doff + dlen);
+      const raw = decodeA8RLE(alphaPool.subarray(doff, end), sw * sh);
+      sprites.push({ w: sw, h: sh, fmt, canvas: makeMaskCanvas(sw, sh, raw) });
+    } else if (sw > 0 && sh > 0 && fmt !== 2 && doff + sw * sh <= alphaPool.length) {
+      const raw = alphaPool.subarray(doff, doff + sw * sh);
+      sprites.push({ w: sw, h: sh, fmt, canvas: makeMaskCanvas(sw, sh, raw) });
+    } else {
+      if (sw > 0 && sh > 0) droppedSprites++;
+      sprites.push({ w: sw, h: sh, fmt, canvas: null });
+    }
   }
 
   const progs = new Map();
@@ -1585,7 +1976,7 @@ function parseNtmPackage(blob) {
     payloadCrc, hdrCrc, calcHdrCrc, calcPayCrc, hdrOk, payOk, sizeOk,
     canvasW, canvasH, flags, slug, title,
     alphaPool, alphaPoolDV, alphaPoolLen, strPool, strPoolLen,
-    palette, palRgbCss, fonts, sprites, progs, progList,
+    palette, palRgbCss, fonts, fontById, droppedGlyphs, droppedSprites, sprites, progs, progList,
     opArr, aArr, bArr, cArr, f0Arr, f1Arr, u0Arr, codeWords,
     getStr(off) {
       let cached = strCache.get(off);
@@ -1605,7 +1996,7 @@ function parseNtmPackage(blob) {
 class NtmSimulator {
   constructor(canvas) {
     this.canvas = canvas;
-    this.ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
+    this.ctx = canvas.getContext("2d", { alpha: false });
     this.pkg = null;
 
     // Per-mask RGB tint cache (eliminates repeated source-in offscreen fills per frame)
@@ -1659,6 +2050,7 @@ class NtmSimulator {
       { active: 1, level: 0, src: 1, id: 401, title: "系统提示", text: "主题同步完成 · MiOS 1.6.1 运行正常" },
     ];
     this.popupPresetIdx = 0;
+    this.lastActivePopup = this.popupPresets[1];
 
     this.musicVol = 64;
     this.musicVolSeq = 0;
@@ -1670,6 +2062,14 @@ class NtmSimulator {
 
   loadPackage(pkg) {
     this.pkg = pkg;
+    this.w = (pkg.canvasW >= 64 && pkg.canvasW <= 2048) ? pkg.canvasW : CANVAS_W;
+    this.h = (pkg.canvasH >= 64 && pkg.canvasH <= 2048) ? pkg.canvasH : CANVAS_H;
+    if (this.canvas.width !== this.w) this.canvas.width = this.w;
+    if (this.canvas.height !== this.h) this.canvas.height = this.h;
+    const wrap = typeof document !== "undefined" ? document.getElementById("screenWrap") : null;
+    if (wrap && wrap.style) wrap.style.aspectRatio = `${this.w} / ${this.h}`;
+    this.ctx.globalAlpha = 1;
+    if (typeof this.ctx.setTransform === "function") this.ctx.setTransform(1, 0, 0, 1, 0, 0);
     this.tintCache = new WeakMap();
     this.reset();
   }
@@ -1737,6 +2137,7 @@ class NtmSimulator {
     this.wasCharging = charging ? 1 : 0;
 
     const pop = this.popupPresets[this.popupPresetIdx];
+    if (pop.active) this.lastActivePopup = pop;
     const popTarget = pop.active ? 1 : 0;
     const popRate = popTarget > this.popupMix ? 5.2 : 4.2;
     this.popupMix += (popTarget - this.popupMix) * Math.min(1, popRate * dt);
@@ -1803,8 +2204,9 @@ class NtmSimulator {
   }
 
   readExtReg(id, t) {
-    const pop = this.popupPresets[this.popupPresetIdx];
-    if (id === 100) return 2; // MSG_COUNT
+    const rawPop = this.popupPresets[this.popupPresetIdx];
+    const pop = rawPop.active ? rawPop : (this.popupMix > 0.005 ? this.lastActivePopup : rawPop);
+    if (id === 100) { let n = 0, m = this.msgVisible & 0x1F; while (m) { n += m & 1; m >>= 1; } return n; } // MSG_COUNT
     if (id === 101) return this.msgSel;
     if (id === 102) return this.msgVisible;
     if (id === 103) return 0;
@@ -1821,7 +2223,7 @@ class NtmSimulator {
     if (id === 127) return Math.round(this.naviRemS / 60);
     if (id === 128) return 2;
     if (id === 129) return 1;
-    if (id === 130) return pop.active;
+    if (id === 130) return rawPop.active;
     if (id === 131) return this.popupMix;
     if (id === 132) return pop.level;
     if (id === 133) return pop.src;
@@ -1894,7 +2296,8 @@ class NtmSimulator {
   }
 
   resolveDynText(srcId, idx, subIdx, t) {
-    const pop = this.popupPresets[this.popupPresetIdx];
+    const rawPop = this.popupPresets[this.popupPresetIdx];
+    const pop = rawPop.active ? rawPop : (this.popupMix > 0.005 ? this.lastActivePopup : rawPop);
     const cats = ["车辆控制", "显示与声音", "主题与动效", "设备信息"];
     const rows = [
       "新国标 25 码", "能量回收", "边撑感应", "坐垫感应", "TCS 防滑",
@@ -2008,7 +2411,7 @@ class NtmSimulator {
   }
 
   measureA8(fontIdx, s) {
-    const f = this.pkg.fonts[fontIdx];
+    const f = this.pkg.fonts[fontIdx] || this.pkg.fontById?.get(fontIdx);
     if (!f) return 0;
     let w = 0;
     for (const ch of s) {
@@ -2019,7 +2422,7 @@ class NtmSimulator {
   }
 
   drawA8Text(ctx, fontIdx, fx, fy, col, align, s) {
-    const f = this.pkg.fonts[fontIdx];
+    const f = this.pkg.fonts[fontIdx] || this.pkg.fontById?.get(fontIdx);
     if (!f || !s) return;
     let x = Math.round(fx + this.ofsX);
     const baseY = Math.round(fy + this.ofsY) - Math.floor(f.lineH / 2) + f.ascent;
@@ -2037,7 +2440,7 @@ class NtmSimulator {
   }
 
   drawSlantSpeed(ctx, fontIdx, cx, cy, scale, spd, ghostC, actC) {
-    const f = this.pkg.fonts[fontIdx] || this.pkg.fonts[0];
+    const f = this.pkg.fonts[fontIdx] || this.pkg.fontById?.get(fontIdx) || this.pkg.fonts[0];
     if (!f) return;
     const g0 = f.glyphs.get(48);
     if (!g0) return;
@@ -2193,6 +2596,7 @@ class NtmSimulator {
     const u0Arr = this.pkg.u0Arr;
     const palRgbCss = this.pkg.palRgbCss;
 
+    try {
     while (pc < endOp && fuel > 0) {
       fuel--;
       const op = opArr[pc];
@@ -2209,7 +2613,7 @@ class NtmSimulator {
       switch (op) {
         case NOP.RET:
           if (callStk.length) nextPc = callStk.pop();
-          else { while (clipDepth > 0) { ctx.restore(); clipDepth--; } return true; }
+          else return true;
           break;
         case NOP.SET_IMM: if (canW) r[ra] = f0; break;
         case NOP.MOV: if (canW) r[ra] = r[rb]; break;
@@ -2233,7 +2637,10 @@ class NtmSimulator {
           if (cur < tgt) cur = Math.min(tgt, cur + f0 * dt);
           else if (cur > tgt) cur = Math.max(tgt, cur - f1 * dt);
           stBank[si] = cur;
-          if (rc >= NR.IN_BASE) r[rc] = cur;
+          if (c < 64 && c >= NR.IN_BASE) {
+            r[c] = cur;
+
+          }
           break;
         }
         case NOP.STATE_LOAD: if (canW) r[ra] = stBank[b & 31]; break;
@@ -2263,7 +2670,7 @@ class NtmSimulator {
           break;
         case NOP.CLEAR: {
           ctx.fillStyle = palRgbCss[a] || "#000";
-          ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+          ctx.fillRect(0, 0, this.w || CANVAS_W, this.h || CANVAS_H);
           break;
         }
         case NOP.SHUTTER_CLIP:
@@ -2274,7 +2681,7 @@ class NtmSimulator {
             const hh = Math.max(1.5, f1 * 0.5 * fv);
             ctx.save();
             ctx.beginPath();
-            ctx.rect(0, Math.max(0, f0 - hh), CANVAS_W, Math.min(CANVAS_H, hh * 2));
+            ctx.rect(0, Math.max(0, f0 - hh), this.w || CANVAS_W, Math.min(this.h || CANVAS_H, hh * 2));
             ctx.clip();
             clipDepth++;
           }
@@ -2301,14 +2708,15 @@ class NtmSimulator {
           const fl = this.pkg.pal(a);
           const br = this.pkg.pal(b);
           const fc = [fl[0], fl[1], fl[2], Math.round(clamp(f1 * this.alphaMul) * 255)];
-          this.drawChamfer(ctx, this.arg[0] + this.ofsX, this.arg[1] + this.ofsY, this.arg[2], this.arg[3], clamp(f0, 0, 64), fc, br, u0 & 15, (u0 >> 4) & 3);
+          const bc = [br[0], br[1], br[2], Math.round(clamp((br[3] / 255) * this.alphaMul) * 255)];
+          this.drawChamfer(ctx, this.arg[0] + this.ofsX, this.arg[1] + this.ofsY, this.arg[2], this.arg[3], clamp(f0, 0, 64), fc, bc, u0 & 15, (u0 >> 4) & 3);
           break;
         }
         case NOP.DIAG_BAR: {
           const cc = this.pkg.pal(a);
           const stp = (u0 >= 4 && u0 <= 128) ? u0 : 12;
           const x0 = (b !== 0 ? this.arg[0] : 0) + this.ofsX;
-          const x1 = (b !== 0 ? this.arg[1] : CANVAS_W) + this.ofsX;
+          const x1 = (b !== 0 ? this.arg[1] : (this.w || CANVAS_W)) + this.ofsX;
           const yy = f0 + this.ofsY;
           const hh = clamp(f1, 1, 64);
           const scr = (c > 0 && c < 64) ? r[c] : 0;
@@ -2332,7 +2740,8 @@ class NtmSimulator {
         }
         case NOP.HEX_CELL: {
           const fl = this.pkg.pal(a), br = this.pkg.pal(b);
-          this.drawHexCell(ctx, this.arg[0] + this.ofsX, this.arg[1] + this.ofsY, clamp(f0, 2, 240), [fl[0], fl[1], fl[2], Math.round(clamp(f1) * 255)], br, c & 1);
+          const bc = [br[0], br[1], br[2], Math.round(clamp((br[3] / 255) * this.alphaMul) * 255)];
+          this.drawHexCell(ctx, this.arg[0] + this.ofsX, this.arg[1] + this.ofsY, clamp(f0, 2, 240), [fl[0], fl[1], fl[2], Math.round(clamp(f1 * this.alphaMul) * 255)], bc, c & 1);
           break;
         }
         case NOP.HEX_GRID: {
@@ -2343,15 +2752,15 @@ class NtmSimulator {
             ctx.save();
             ctx.strokeStyle = palRgbCss[b] || rgbaStr(col);
             ctx.lineWidth = 1;
-            ctx.globalAlpha = intensity * 0.16;
+            ctx.globalAlpha = intensity * 0.16 * this.alphaMul;
             ctx.beginPath();
             const rHex = 24;
             let row = 0;
-            for (let gy = 20; gy < CANVAS_H + 30; gy += 48, row++) {
+            for (let gy = 20; gy < (this.h || CANVAS_H) + 30; gy += 48, row++) {
               const pulseRow = 0.55 + 0.45 * Math.sin(phase + gy * 0.015);
               if (pulseRow < 0.1) continue;
               const startX = (row & 1) * 28 - 20;
-              for (let gx = startX; gx < CANVAS_W + 40; gx += 56) {
+              for (let gx = startX; gx < (this.w || CANVAS_W) + 40; gx += 56) {
                 for (let k = 0; k < 6; k++) {
                   const ang = (Math.PI / 3) * k + Math.PI / 6;
                   const px = gx + rHex * Math.cos(ang);
@@ -2374,7 +2783,7 @@ class NtmSimulator {
           this.drawSegBar(ctx, this.arg[0] + this.ofsX, this.arg[1] + this.ofsY, this.arg[2], this.arg[3], c, clamp(r[ra]), clamp(f0, -32, 32), this.pkg.pal(b), clamp(f1), this.pkg.pal(u0 & 127));
           break;
         case NOP.SLANT_SPEED:
-          this.drawSlantSpeed(ctx, (u0 >> 8) & 0xFF, f0, f1, clamp(this.arg[0], 0.1, 3), Math.round(r[ra]), this.pkg.pal(b), this.pkg.pal(c));
+          this.drawSlantSpeed(ctx, (u0 >> 8) & 0xFF, f0, f1, clamp(this.arg[0] > 0 ? this.arg[0] : 1, 0.1, 3), Math.round(r[ra]), this.pkg.pal(b), this.pkg.pal(c));
           break;
         case NOP.SINE_SCOPE: {
           const x = this.arg[0] + this.ofsX, y = this.arg[1] + this.ofsY, w = this.arg[2], h = this.arg[3];
@@ -2480,11 +2889,14 @@ class NtmSimulator {
             this.blitTinted(ctx, sp.canvas, f0 + this.ofsX, f1 + this.ofsY, [cc[0], cc[1], cc[2], Math.round(al * 255)]);
           }
           break;
-        case NOP.TRANSFORM:
-          this.ofsX = a < 64 ? r[a] : f0;
-          this.ofsY = b < 64 ? r[b] : f1;
+        case NOP.TRANSFORM: {
+          const ox = a < 64 ? r[a] : f0;
+          const oy = b < 64 ? r[b] : f1;
+          this.ofsX = Number.isFinite(ox) ? ox : 0;
+          this.ofsY = Number.isFinite(oy) ? oy : 0;
           this.alphaMul = c < 64 ? clamp(r[c]) : 1;
           break;
+        }
         case NOP.HOST_MODAL_BODY:
           if (a === 2) {
             // Navi turn chevron icon
@@ -2549,15 +2961,28 @@ class NtmSimulator {
         }
         case NOP.ARC: {
           const col = this.opColor(a, c, f1);
+          if (col[3] <= 0) break;
           const cx = this.arg[0] + this.ofsX, cy = this.arg[1] + this.ofsY;
           const rad = clamp(this.arg[2], 0.5, 800);
           const lw = clamp(f0 > 0 ? f0 : this.arg[5], 0.5, 48);
           const mode = b & 3;
           ctx.beginPath();
-          if (mode === 1) ctx.moveTo(cx, cy);
-          ctx.arc(cx, cy, rad, this.arg[3] * Math.PI / 180, this.arg[4] * Math.PI / 180);
-          if (mode === 1 || mode === 2) { ctx.closePath(); ctx.fillStyle = rgbaStr(col); ctx.fill(); }
-          else { ctx.strokeStyle = rgbaStr(col); ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.stroke(); }
+          if (mode === 3) {
+            ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            ctx.fillStyle = rgbaStr(col);
+            ctx.fill();
+          } else if (mode === 2) {
+            ctx.arc(cx, cy, rad, this.arg[3] * Math.PI / 180, this.arg[4] * Math.PI / 180);
+            ctx.closePath();
+            ctx.fillStyle = rgbaStr(col);
+            ctx.fill();
+          } else {
+            ctx.arc(cx, cy, rad, this.arg[3] * Math.PI / 180, this.arg[4] * Math.PI / 180);
+            ctx.strokeStyle = rgbaStr(col);
+            ctx.lineWidth = lw;
+            ctx.lineCap = mode === 1 ? "butt" : "round";
+            ctx.stroke();
+          }
           break;
         }
         case NOP.POLY: {
@@ -2566,7 +2991,7 @@ class NtmSimulator {
           const voff = u0 & 0x00FFFFFF;
           const vcnt = (u0 >>> 24) & 0xFF;
           const col = this.opColor(a, c, f1);
-          if (vcnt >= 2 && vcnt <= 48 && col[3] > 2) {
+          if (vcnt >= 2 && vcnt <= 48 && col[3] > 2 && voff + vcnt * 4 <= this.pkg.alphaPoolDV.byteLength) {
             const cx = this.arg[0] + this.ofsX, cy = this.arg[1] + this.ofsY;
             const sx = clamp(this.arg[2], -64, 64), sy = clamp(this.arg[3], -64, 64);
             const ca = Math.cos(ang), sa = Math.sin(ang);
@@ -2624,15 +3049,17 @@ class NtmSimulator {
         case NOP.SPRITE_ROT: {
           if (a < this.pkg.sprites.length) {
             const sp = this.pkg.sprites[a];
-            const cc = this.pkg.pal(b);
+            const palIdx = (b === 0 && u0 > 0 && u0 < this.pkg.palette.length) ? u0 : b;
+            const cc = this.pkg.pal(palIdx);
             const al = c < 64 ? clamp(r[rc]) : (cc[3] / 255);
             const cx = this.arg[0] + this.ofsX, cy = this.arg[1] + this.ofsY;
-            const sc = clamp(f0 > 0 ? f0 : this.arg[2], 0.05, 8);
-            const ang = f1 || this.arg[3] || 0;
+            const ang = Number.isFinite(this.arg[2]) ? this.arg[2] : (f1 !== -1 && Number.isFinite(f1) ? f1 : 0);
+            const sx = clamp(this.arg[3] > 0 ? this.arg[3] : (f0 > 0 ? f0 : 1), 0.01, 8);
+            const sy = clamp(this.arg[4] > 0 ? this.arg[4] : sx, 0.01, 8);
             ctx.save();
             ctx.translate(cx, cy);
             ctx.rotate(ang);
-            this.blitTinted(ctx, sp.canvas, -sp.w * sc * 0.5, -sp.h * sc * 0.5, [cc[0], cc[1], cc[2], Math.round(al * 255)], sp.w * sc, sp.h * sc);
+            this.blitTinted(ctx, sp.canvas, -sp.w * sx * 0.5, -sp.h * sy * 0.5, [cc[0], cc[1], cc[2], Math.round(al * 255)], sp.w * sx, sp.h * sy);
             ctx.restore();
           }
           break;
@@ -2641,7 +3068,8 @@ class NtmSimulator {
           const mode = c & 3;
           const aEff = (u0 < 64 ? clamp(r[u0]) : (f1 >= 0 ? clamp(f1) : 1)) * this.alphaMul;
           const p0 = this.pkg.pal(a), p1 = this.pkg.pal(b);
-          const x = this.arg[0] + this.ofsX, y = this.arg[1] + this.ofsY;
+          const x = Number.isFinite(this.arg[0] + this.ofsX) ? (this.arg[0] + this.ofsX) : 0;
+          const y = Number.isFinite(this.arg[1] + this.ofsY) ? (this.arg[1] + this.ofsY) : 0;
           if (mode === 0) {
             const rad = clamp(f0 > 0 ? f0 : this.arg[2], 1, 600);
             const gr = ctx.createRadialGradient(x, y, 0, x, y, rad);
@@ -2690,11 +3118,19 @@ class NtmSimulator {
           if (callStk.length >= 8 || u0 >= opCount) fuel = -1;
           else { callStk.push(nextPc); nextPc = startOp + u0; }
           break;
+
       }
       pc = nextPc;
     }
 
-    while (clipDepth > 0) { ctx.restore(); clipDepth--; }
+    } finally {
+      while (clipDepth > 0) { ctx.restore(); clipDepth--; }
+      ctx.globalAlpha = 1;
+      if (typeof ctx.setTransform === "function") ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    const stepsUsed = NTM_VM_FUEL - Math.max(0, fuel);
+    if (progId === 1) this.lastMainSteps = stepsUsed;
+    else if (progId === 8 || progId === 0) this.lastSubSteps = stepsUsed;
     return fuel >= 0;
   }
 
@@ -2717,8 +3153,9 @@ class NtmSimulator {
 
   drawHostPopupFallback(t) {
     if (this.popupMix <= 0.01) return;
-    const pop = this.popupPresets[this.popupPresetIdx];
-    if (!pop.active && this.popupMix <= 0.01) return;
+    const rawPop = this.popupPresets[this.popupPresetIdx];
+    const pop = rawPop.active ? rawPop : this.lastActivePopup;
+    if (!pop || (!pop.title && !pop.text)) return;
     const ctx = this.ctx;
     const col = pop.level >= 2 ? "#ef4444" : (pop.level === 1 ? "#f59e0b" : "#38bdf8");
     const y = -80 + 96 * this.popupMix;
@@ -2746,6 +3183,7 @@ class NtmSimulator {
     const standby = t.chargeMode === "standby";
 
     if (charging && standby) {
+      t.cardAnim = 0;
       this.populateRegs(t, dt);
       if (this.pkg.flags & FLAG.HAS_CHARGE) {
         this.execProg(8, t);
@@ -2759,10 +3197,6 @@ class NtmSimulator {
         ctx.fillStyle = "#94a3b8";
         ctx.font = "600 16px -apple-system, sans-serif";
         ctx.fillText("该主题未自定义待机充电页（宿主占位）", 427, 275);
-      }
-      if (this.popupMix > 0.005) {
-        if ((this.pkg.flags & FLAG.HAS_POPUP) && this.pkg.progs.has(10)) this.execProg(10, t);
-        else this.drawHostPopupFallback(t);
       }
       return "待机充电 (PROG_CHARGE)";
     }
@@ -2793,28 +3227,86 @@ class NtmSimulator {
       this.bootActive = 0;
     }
 
+    t.cardAnim = 0;
     this.populateRegs(t, dt);
     if (this.bootActive && canBoot) {
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      if (this.pkg.progs.has(0)) {
-        this.execProg(0, t);
-      } else {
-        this.execProg(1, t);
-        if (this.pkg.flags & FLAG.LEFT_MENU) this.execProg(2, t);
-      }
       this.bootTime += dt;
+      try {
+        if (this.pkg.progs.has(0)) {
+          this.execProg(0, t);
+        } else {
+          this.execProg(1, t);
+          if (this.pkg.flags & FLAG.LEFT_MENU) this.execProg(2, t);
+        }
+      } catch (err) {
+        console.error("NTM boot error, skipping to cockpit:", err);
+        this.bootActive = 0;
+        this.bootTime = 0;
+      }
       return `开机动画 (${Math.min(this.bootTime, NTM_BOOT_MAX_SEC).toFixed(1)}s)`;
     }
 
-    this.execProg(1, t);
+    if (!this.pkg.progs.has(1)) {
+      ctx.fillStyle = "#090d14";
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      ctx.fillStyle = "#f59e0b";
+      ctx.font = "700 22px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("未找到主驾驶舱程序 (PROG 1)", 427, 224);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 14px -apple-system, sans-serif";
+      ctx.fillText("已解析 PROG: " + ([...this.pkg.progs.keys()].join(", ") || "无"), 427, 258);
+      return "缺少 PROG 1";
+    }
+    const okMain = this.execProg(1, t);
+    if (!okMain) {
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      ctx.fillRect(22, 22, 420, 40);
+      ctx.fillStyle = "#f87171";
+      ctx.font = "600 13px -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("⚠ PROG 1 指令耗尽或 CALL 越界，画面已提前中断", 36, 47);
+      ctx.restore();
+    }
     if (this.pkg.flags & FLAG.LEFT_MENU) this.execProg(2, t);
     if (this.popupMix > 0.005) {
       if ((this.pkg.flags & FLAG.HAS_POPUP) && this.pkg.progs.has(10)) this.execProg(10, t);
       else this.drawHostPopupFallback(t);
     }
     this.drawHostVolOverlay();
-    return charging ? "开机充电 (COCKPIT)" : "驾驶舱 (PROG_COCKPIT)";
+    return okMain ? (charging ? "开机充电 (COCKPIT)" : "驾驶舱 (PROG_COCKPIT)") : "渲染中断 (VM 超限)";
+  }
+
+  drawDebugOverlay(t, fpsVal, progLabel) {
+    if (!t.debugHud || !this.pkg) return;
+    const ctx = this.ctx;
+    let msgCnt = 0, mm = this.msgVisible & 0x1F;
+    while (mm) { msgCnt += mm & 1; mm >>= 1; }
+    const steps = t.chargeMode === "standby" ? (this.lastSubSteps || 0) : (this.lastMainSteps || 0);
+    const pct = (steps / NTM_VM_FUEL * 100).toFixed(1);
+    const r31 = this.reg[31] ? this.reg[31].toFixed(2) : "0.00";
+    const r41 = this.reg[41] ? this.reg[41].toFixed(2) : "0.00";
+    const w = this.pkg.canvasW || CANVAS_W;
+    const h = this.pkg.canvasH || CANVAS_H;
+    const line1 = `DBG | ${fpsVal} FPS | ${progLabel} | VM ${steps}/${NTM_VM_FUEL} (${pct}%)`;
+    const line2 = `GEAR ${gearLabel()}${t.reverse ? "+R" : ""} | ${Math.round(t.speed)}km/h ${Math.round(t.powerW)}W | SOC ${Math.round(t.batPct)}% | r31=${r31} r41=${r41} | MSG ${msgCnt} | WX ${t.weatherSign}`;
+    ctx.save();
+    if (typeof ctx.setTransform === "function") ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(8, 12, 20, 0.78)";
+    ctx.fillRect(0, h - 42, w, 42);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(line1, 12, h - 29);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "500 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText(line2, 12, h - 13);
+    ctx.restore();
   }
 }
 
@@ -2839,7 +3331,7 @@ const state = {
   turnL: false,
   turnR: false,
   hazard: false,
-  chargeMode: "on", // off | on | standby
+  chargeMode: "off", // off | on | standby
   chargeFull: false,
   chargeRemMin: 75,
   beamOn: true,
@@ -2857,10 +3349,11 @@ const state = {
   dockCursor: 2,
   menuPopT: 0,
   modalProg: null,
-  cardAnim: 1,
+  cardAnim: 0,
   weatherSign: 1,
   weatherNight: false,
   naviActive: true,
+  debugHud: false,
 };
 
 let toastTimer = null;
@@ -2957,6 +3450,13 @@ function syncUI() {
   });
   document.getElementById("btnNight").classList.toggle("active-purple", state.weatherNight);
   document.getElementById("btnNaviActive").classList.toggle("active", state.naviActive);
+  const btnMsg = document.getElementById("btnToggleEmptyMsg");
+  if (btnMsg) {
+    let mc = 0, mm = sim.msgVisible & 0x1F;
+    while (mm) { mc += mm & 1; mm >>= 1; }
+    btnMsg.textContent = mc === 0 ? "恢复演示消息 (当前空消息)" : `切换空消息 (当前 ${mc} 条)`;
+    btnMsg.classList.toggle("active-amber", mc === 0);
+  }
   updateSliderFills();
 }
 
@@ -2978,7 +3478,7 @@ function updateInspector(pkg) {
   document.getElementById("infoSize").textContent = `${fmtBytes(pkg.actualBytes)} / 1.00 MiB (${pct.toFixed(1)}%)`;
   const bar = document.getElementById("infoSizeBar");
   bar.style.width = `${Math.min(100, pct).toFixed(1)}%`;
-  bar.style.background = pct > 90 ? "var(--red)" : (pct > 70 ? "var(--amber)" : "var(--accent)");
+  bar.style.background = pct > 90 ? "var(--err)" : (pct > 70 ? "var(--warn)" : "var(--accent)");
 
   document.getElementById("infoAssets").textContent = `${pkg.fonts.length}/8 字库 · ${pkg.sprites.length}/64 精灵 · ${pkg.palette.length}/128 色`;
   document.getElementById("infoPools").textContent = `${fmtBytes(pkg.alphaPoolLen)} / ${fmtBytes(pkg.strPoolLen)}`;
@@ -3019,6 +3519,7 @@ function loadNtmBytes(bytes, label) {
   try {
     const pkg = parseNtmPackage(bytes);
     state.modalProg = null;
+    state.cardAnim = 0;
     state.chargeMode = "off";
     state.autoDemo = false;
     state.menuPopT = 0;
@@ -3036,9 +3537,14 @@ function loadNtmBytes(bytes, label) {
     if (sc) { sc.classList.remove("flash"); void sc.offsetWidth; sc.classList.add("flash"); }
     haptic(14);
     const hasBoot = sim.hasBoot();
+    const missParts = [];
+    if (pkg.droppedGlyphs > 0) missParts.push(`缺失字形 ${pkg.droppedGlyphs}`);
+    if (pkg.droppedSprites > 0) missParts.push(`缺失精灵 ${pkg.droppedSprites}`);
     showToast(
-      `已导入：${pkg.title || label}` + (hasBoot ? "（正在播放开机动画）" : "（该主题无开机动画）"),
-      "ok"
+      `已导入：${pkg.title || label}` +
+      (hasBoot ? "（正在播放开机动画）" : "（该主题无开机动画）") +
+      (missParts.length ? ` · 注意：${missParts.join("、")}` : ""),
+      missParts.length ? "warn" : "ok"
     );
   } catch (err) {
     showToast(`导入失败：${err.message}`, "err");
@@ -3098,8 +3604,12 @@ document.getElementById("btnImport").addEventListener("click", () => {
 document.getElementById("ntmFileInput").addEventListener("change", async (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
-  const buf = await file.arrayBuffer();
-  loadNtmBytes(new Uint8Array(buf), file.name);
+  try {
+    const buf = await file.arrayBuffer();
+    loadNtmBytes(new Uint8Array(buf), file.name);
+  } catch (err) {
+    showToast(`读取文件失败：${err.message || err}`, "err");
+  }
   e.target.value = "";
 });
 
@@ -3124,8 +3634,12 @@ window.addEventListener("drop", async (e) => {
   dropOverlay.classList.remove("show");
   const file = e.dataTransfer?.files?.[0];
   if (!file) return;
-  const buf = await file.arrayBuffer();
-  loadNtmBytes(new Uint8Array(buf), file.name);
+  try {
+    const buf = await file.arrayBuffer();
+    loadNtmBytes(new Uint8Array(buf), file.name);
+  } catch (err) {
+    showToast(`读取拖拽文件失败：${err.message || err}`, "err");
+  }
 });
 
 document.getElementById("btnSnap").addEventListener("click", () => {
@@ -3138,6 +3652,19 @@ document.getElementById("btnSnap").addEventListener("click", () => {
   showToast("已导出当前画面 PNG");
 });
 
+document.getElementById("btnToggleEmptyMsg")?.addEventListener("click", () => {
+  if (sim.msgVisible) {
+    sim.msgVisible = 0;
+    showCanvasHud("已切换为空消息 (0 条)");
+    showToast("已清空模拟消息，用于测试空状态");
+  } else {
+    sim.msgVisible = 0b01001;
+    showCanvasHud("已恢复演示消息 (2 条)");
+    showToast("已恢复默认演示消息");
+  }
+  syncUI();
+});
+
 document.getElementById("btnFullscreen").addEventListener("click", () => {
   const wrap = document.getElementById("screenWrap");
   if (!document.fullscreenElement) {
@@ -3147,7 +3674,7 @@ document.getElementById("btnFullscreen").addEventListener("click", () => {
   }
 });
 
-// Tabs with iOS 26 sliding Liquid Glass lens
+// Tabs with smooth sliding glass lens
 const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
 const tabLens = document.getElementById("tabLens");
 tabBtns.forEach((btn, idx) => {
@@ -3296,6 +3823,7 @@ document.getElementById("btnPopMenu").addEventListener("click", () => {
 });
 document.getElementById("btnToggleOpenModal").addEventListener("click", () => {
   if (!sim.pkg) { showToast("请先导入 .ntm 主题文件", "warn"); return; }
+  if (state.chargeMode === "standby") { showToast("待机充电期间不可打开菜单卡片，请先退出待机", "warn"); return; }
   if (state.modalProg !== null) state.modalProg = null;
   else {
     const mp = DOCK_TO_MODAL[state.dockCursor];
@@ -3320,65 +3848,7 @@ document.getElementById("btnNight").addEventListener("click", () => { state.weat
 document.getElementById("btnNaviActive").addEventListener("click", () => { state.naviActive = !state.naviActive; syncUI(); });
 
 
-/* ==================== Direct Canvas Gestures ==================== */
 const DOCK_LABELS = ["消息 MSG", "导航 NAVI", "功率 PWR", "音乐 MUSIC", "行程 TRIP", "设置 SET"];
-let ptrStartX = 0, ptrStartY = 0, ptrActive = false, lastTapTs = 0;
-
-canvas.addEventListener("pointerdown", (e) => {
-  if (!sim.pkg) return;
-  ptrStartX = e.clientX;
-  ptrStartY = e.clientY;
-  ptrActive = true;
-});
-canvas.addEventListener("pointercancel", () => { ptrActive = false; });
-canvas.addEventListener("pointerleave", () => { ptrActive = false; });
-
-canvas.addEventListener("pointerup", (e) => {
-  if (!ptrActive || !sim.pkg) return;
-  ptrActive = false;
-  const dx = e.clientX - ptrStartX;
-  const dy = e.clientY - ptrStartY;
-  const now = performance.now();
-
-  if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-    const dir = dx < 0 ? 1 : -1;
-    state.dockCursor = (state.dockCursor + dir + 6) % 6;
-    state.menuPopT = 1.45;
-    if (state.modalProg !== null) {
-      const mp = DOCK_TO_MODAL[state.dockCursor];
-      if (sim.pkg.progs.has(mp)) { state.modalProg = mp; state.cardAnim = 0.05; }
-    }
-    haptic(8);
-    showCanvasHud(`Dock · ${DOCK_LABELS[state.dockCursor]}`);
-    syncUI();
-    return;
-  }
-
-  if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
-    if (now - lastTapTs < 280) {
-      // Double tap opens / closes modal card
-      if (state.modalProg !== null) {
-        state.modalProg = null;
-        showCanvasHud("返回驾驶舱");
-      } else {
-        const mp = DOCK_TO_MODAL[state.dockCursor];
-        if (sim.pkg.progs.has(mp)) {
-          state.modalProg = mp;
-          state.cardAnim = 0.05;
-          showCanvasHud(`打开 · ${DOCK_LABELS[state.dockCursor]}`);
-        } else {
-          showCanvasHud("该主题无此弹窗");
-        }
-      }
-      haptic(10);
-      syncUI();
-      lastTapTs = 0;
-    } else {
-      state.menuPopT = 1.45;
-      lastTapTs = now;
-    }
-  }
-});
 
 /* ==================== Keyboard Shortcuts ==================== */
 window.addEventListener("keydown", (e) => {
@@ -3408,6 +3878,17 @@ window.addEventListener("keydown", (e) => {
     state.turnR = !state.turnR; if (state.turnR) state.turnL = false;
     showCanvasHud(state.turnR ? "右转灯开" : "右转灯关");
     syncUI();
+  } else if (k === "d") {
+    state.debugHud = !state.debugHud;
+    showCanvasHud(state.debugHud ? "调试层开启 (D)" : "调试层关闭");
+    syncUI();
+  } else if (k === "r" && e.shiftKey) {
+    state.gearId = 0;
+    state.hillHold = !state.hillHold;
+    state.reverse = false;
+    if (state.hillHold) state.speed = 0;
+    showCanvasHud(state.hillHold ? "坡道驻车 H 档" : "P 驻车档");
+    syncUI();
   } else if (k === "h") {
     state.hazard = !state.hazard;
     showCanvasHud(state.hazard ? "双闪开启" : "双闪关闭");
@@ -3435,6 +3916,7 @@ window.addEventListener("keydown", (e) => {
     showCanvasHud(state.autoDemo ? "自动演示开" : "自动演示停");
     syncUI();
   } else if (k === "enter") {
+    if (state.chargeMode === "standby") { showCanvasHud("待机充电中，按 C 退出"); return; }
     const mp = DOCK_TO_MODAL[state.dockCursor];
     if (state.modalProg !== null) state.modalProg = null;
     else if (sim.pkg.progs.has(mp)) { state.modalProg = mp; state.cardAnim = 0.05; }
@@ -3469,24 +3951,94 @@ function tick(ts) {
 
   if (state.autoDemo) {
     state.demoT += dt;
-    const p = state.demoT % 24;
-    if (p < 3) { state.gearId = 2; state.speed = Math.round(p * 10); state.nitroAct = false; state.hazard = false; }
-    else if (p < 8) { state.gearId = 3; state.speed = Math.round(30 + (p - 3) * 7.5); }
-    else if (p < 14) { state.gearId = 4; state.speed = Math.round(68 + (p - 8) * 6.5); state.nitroAct = p > 10; }
-    else if (p < 18) { state.gearId = 3; state.nitroAct = false; state.speed = Math.round(107 - (p - 14) * 18); state.hazard = p > 16; }
-    else { state.gearId = 0; state.speed = 0; state.hazard = false; }
+    const p = state.demoT % 76;
+    // 36 keyframes spanning 76s (aligned with official MiOS demo length)
+    const kf = [
+      [0,  0, true,  false, 0,   false, false, false, "off",     null, 0, 1, false, true],
+      [2,  0, false, false, 0,   false, false, false, "off",     null, 0, 1, false, true],
+      [4,  1, false, false, 12,  false, false, false, "off",     null, 0, 1, false, true],
+      [6,  2, false, false, 24,  true,  false, false, "off",     null, 0, 1, false, true],
+      [8,  2, false, false, 32,  false, false, false, "off",     null, 0, 1, false, true],
+      [10, 3, false, false, 42,  false, false, false, "off",     null, 0, 1, false, true],
+      [12, 3, false, false, 50,  false, true,  false, "off",     null, 0, 2, false, true],
+      [14, 3, false, false, 58,  false, false, false, "off",     null, 0, 2, false, true],
+      [16, 4, false, false, 68,  false, false, false, "off",     null, 0, 2, false, true],
+      [18, 4, false, false, 78,  false, false, false, "off",     null, 0, 3, false, true],
+      [20, 4, false, false, 88,  false, false, false, "off",     null, 0, 7, false, true],
+      [22, 5, false, false, 98,  false, false, false, "off",     null, 0, 7, false, true],
+      [24, 5, false, false, 108, false, false, false, "off",     null, 0, 5, true,  true],
+      [26, 6, false, false, 118, false, false, false, "off",     null, 0, 5, true,  true],
+      [28, 6, false, false, 112, false, false, false, "off",     null, 0, 13, true, true],
+      [30, 4, false, false, 90,  false, false, true,  "off",     null, 0, 13, true, true],
+      [32, 3, false, false, 65,  false, false, true,  "off",     null, 0, 1, false, true],
+      [34, 3, false, false, 48,  false, false, false, "off",     null, 1, 1, false, true],
+      [36, 3, false, false, 45,  false, false, false, "off",     null, 2, 1, false, true],
+      [38, 3, false, false, 42,  false, false, false, "off",     null, 3, 1, false, true],
+      [40, 3, false, false, 40,  false, false, false, "off",     null, 4, 1, false, true],
+      [42, 3, false, false, 38,  false, false, false, "off",     null, 0, 1, false, false],
+      [44, 3, false, false, 32,  false, false, false, "off",     6,    0, 1, false, true],
+      [46, 3, false, false, 32,  false, false, false, "off",     7,    0, 1, false, true],
+      [48, 3, false, false, 32,  false, false, false, "off",     3,    0, 1, false, true],
+      [50, 3, false, false, 32,  false, false, false, "off",     4,    0, 1, false, true],
+      [52, 3, false, false, 32,  false, false, false, "off",     5,    0, 1, false, true],
+      [54, 3, false, false, 32,  false, false, false, "off",     9,    0, 1, false, true],
+      [56, 3, false, false, 20,  false, false, false, "off",     null, 0, 1, false, true],
+      [58, 0, false, true,  5,   false, false, false, "off",     null, 0, 1, false, true],
+      [60, 0, false, false, 0,   false, false, true,  "off",     null, 0, 1, false, true],
+      [62, 0, false, false, 0,   false, false, false, "on",      null, 0, 1, false, true],
+      [65, 0, false, false, 0,   false, false, false, "on",      null, 0, 1, false, true],
+      [67, 0, false, false, 0,   false, false, false, "standby", null, 0, 1, false, true],
+      [72, 0, false, false, 0,   false, false, false, "standby", null, 0, 1, false, true],
+      [74, 0, true,  false, 0,   false, false, false, "off",     null, 0, 1, false, true],
+      [76, 0, true,  false, 0,   false, false, false, "off",     null, 0, 1, false, true],
+    ];
+    let i = 0;
+    while (i < kf.length - 2 && p >= kf[i + 1][0]) i++;
+    const a = kf[i], b = kf[i + 1];
+    const u = clamp((p - a[0]) / Math.max(0.001, b[0] - a[0]), 0, 1);
+    state.gearId = a[1];
+    state.hillHold = a[2];
+    state.reverse = a[3];
+    state.speed = Math.round(a[4] + (b[4] - a[4]) * u);
+    state.turnL = a[5];
+    state.turnR = a[6];
+    state.hazard = a[7];
+    state.chargeMode = a[8];
+    state.modalProg = (a[9] !== null && sim.pkg?.progs.has(a[9])) ? a[9] : null;
+    if (sim.popupPresetIdx !== a[10]) sim.popupPresetIdx = a[10];
+    state.weatherSign = a[11];
+    state.weatherNight = a[12];
+    state.naviActive = a[13];
+    state.nitroAct = state.gearId >= 5 && state.speed >= 95;
     state.powerW = state.speed === 0 ? 0 : Math.round(state.speed * 50 + (state.nitroAct ? 1400 : 0));
     if (ts - lastDemoUiTs > 120) {
-      elValSpeed.textContent = `${state.speed} km/h`;
-      elRngSpeed.value = state.speed;
-      elRngSpeed.style.setProperty("--pct", `${(state.speed / 120 * 100).toFixed(1)}%`);
-      elGearReadout.textContent = gearLabel();
+      syncUI();
       lastDemoUiTs = ts;
     }
   }
 
   const wasBoot = sim.bootActive;
-  const activeProgLabel = sim.renderFrame(state, dt);
+  let activeProgLabel = "渲染异常";
+  try {
+    activeProgLabel = sim.renderFrame(state, dt);
+  } catch (err) {
+    console.error("NTM render error:", err);
+    state.autoDemo = false;
+    const cctx = canvas.getContext("2d");
+    if (cctx) {
+      if (typeof cctx.setTransform === "function") cctx.setTransform(1, 0, 0, 1, 0, 0);
+      cctx.globalAlpha = 1;
+      cctx.fillStyle = "#090d14";
+      cctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      cctx.fillStyle = "#f87171";
+      cctx.font = "700 20px -apple-system, sans-serif";
+      cctx.textAlign = "center";
+      cctx.fillText("渲染异常", 427, 222);
+      cctx.fillStyle = "#cbd5e1";
+      cctx.font = "500 13px monospace";
+      cctx.fillText(String(err && err.message ? err.message : err).slice(0, 72), 427, 256);
+    }
+  }
   if (wasBoot && !sim.bootActive) {
     document.getElementById("qBoot").classList.remove("active");
   }
@@ -3498,17 +4050,339 @@ function tick(ts) {
   fpsFrames++;
   fpsAcc += dt;
   if (fpsAcc >= 0.5) {
-    elPillFps.textContent = `${Math.round(fpsFrames / fpsAcc)} FPS`;
+    sim.lastFps = Math.round(fpsFrames / fpsAcc);
+    elPillFps.textContent = `${sim.lastFps} FPS`;
     fpsFrames = 0;
     fpsAcc = 0;
+  }
+  if (state.debugHud) {
+    sim.drawDebugOverlay(state, sim.lastFps || 60, activeProgLabel);
   }
 
   requestAnimationFrame(tick);
 }
 
+
+// Day / Night UI theme toggle (persisted safely)
+const btnThemeMode = document.getElementById("btnThemeMode");
+function applyThemeMode(mode) {
+  const isLight = mode === "light";
+  if (isLight) document.documentElement.setAttribute("data-theme", "light");
+  else document.documentElement.removeAttribute("data-theme");
+  if (btnThemeMode) {
+    btnThemeMode.textContent = isLight ? "☾ 夜间" : "☀ 日间";
+    btnThemeMode.title = isLight ? "切换为夜间模式" : "切换为日间模式";
+  }
+  try { localStorage.setItem("ntm_sim_theme", isLight ? "light" : "dark"); } catch (_) {}
+}
+btnThemeMode?.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  const next = cur === "light" ? "dark" : "light";
+  applyThemeMode(next);
+  haptic(6);
+  showToast(next === "light" ? "已切换为日间模式" : "已切换为夜间模式");
+});
+try {
+  const savedTheme = localStorage.getItem("ntm_sim_theme");
+  applyThemeMode(savedTheme === "light" ? "light" : "dark");
+} catch (_) {
+  applyThemeMode("dark");
+}
+
+// Floating Draggable Collapsible D-Pad (↑ ↓ ← → / 确认 / 返回)
+const floatDpad = document.getElementById("floatDpad");
+const dpadHandle = document.getElementById("dpadHandle");
+
+function setDpadCollapsed(collapsed) {
+  floatDpad.classList.toggle("collapsed", collapsed);
+  if (floatDpad.style.top) {
+    const [nl, nt] = clampDpadPos(parseFloat(floatDpad.style.left) || 16, parseFloat(floatDpad.style.top) || 120);
+    floatDpad.style.left = `${nl}px`;
+    floatDpad.style.top = `${nt}px`;
+  }
+}
+
+function clampDpadPos(left, top) {
+  const r = floatDpad.getBoundingClientRect();
+  const maxL = Math.max(8, window.innerWidth - r.width - 8);
+  const maxT = Math.max(8, window.innerHeight - r.height - 8);
+  return [Math.min(Math.max(8, left), maxL), Math.min(Math.max(8, top), maxT)];
+}
+
+let dpadDragging = false, dpadStartX = 0, dpadStartY = 0, dpadOrigL = 0, dpadOrigT = 0, dpadMoved = false;
+dpadHandle?.addEventListener("pointerdown", (e) => {
+  const r = floatDpad.getBoundingClientRect();
+  dpadDragging = true; dpadMoved = false;
+  dpadStartX = e.clientX; dpadStartY = e.clientY;
+  dpadOrigL = r.left; dpadOrigT = r.top;
+  floatDpad.style.bottom = "auto"; floatDpad.style.right = "auto";
+  floatDpad.style.left = `${r.left}px`; floatDpad.style.top = `${r.top}px`;
+  dpadHandle.setPointerCapture?.(e.pointerId);
+});
+
+window.addEventListener("pointermove", (e) => {
+  if (!dpadDragging) return;
+  const dx = e.clientX - dpadStartX, dy = e.clientY - dpadStartY;
+  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) dpadMoved = true;
+  if (dpadMoved) {
+    const [nl, nt] = clampDpadPos(dpadOrigL + dx, dpadOrigT + dy);
+    floatDpad.style.left = `${nl}px`; floatDpad.style.top = `${nt}px`;
+  }
+});
+
+window.addEventListener("pointercancel", () => { dpadDragging = false; });
+window.addEventListener("pointerup", (e) => {
+  if (!dpadDragging) return;
+  dpadDragging = false;
+  if (dpadMoved) {
+    try {
+      localStorage.setItem("ntm_dpad_pos", JSON.stringify({
+        left: parseFloat(floatDpad.style.left) || 16,
+        top: parseFloat(floatDpad.style.top) || 120
+      }));
+    } catch (_) {}
+  } else if (floatDpad.classList.contains("collapsed")) {
+    e.stopPropagation();
+    setDpadCollapsed(false);
+    haptic(6);
+  }
+});
+
+// Tap anywhere outside the D-Pad to collapse it
+document.addEventListener("pointerdown", (e) => {
+  if (!floatDpad.classList.contains("collapsed") && !floatDpad.contains(e.target)) {
+    setDpadCollapsed(true);
+  }
+});
+
+// Floating Draggable Collapsible Quick Bar Capsule
+const floatQuick = document.getElementById("floatQuick");
+const quickHandle = document.getElementById("quickHandle");
+
+function clampQuickPos(left, top) {
+  const r = floatQuick.getBoundingClientRect();
+  const maxL = Math.max(8, window.innerWidth - r.width - 8);
+  const maxT = Math.max(8, window.innerHeight - r.height - 8);
+  return [Math.min(Math.max(8, left), maxL), Math.min(Math.max(8, top), maxT)];
+}
+
+function setQuickCollapsed(collapsed) {
+  floatQuick.classList.toggle("collapsed", collapsed);
+  if (floatQuick.style.top) {
+    const [nl, nt] = clampQuickPos(parseFloat(floatQuick.style.left) || 16, parseFloat(floatQuick.style.top) || 120);
+    floatQuick.style.left = `${nl}px`;
+    floatQuick.style.top = `${nt}px`;
+  }
+}
+
+let quickDragging = false, quickStartX = 0, quickStartY = 0, quickOrigL = 0, quickOrigT = 0, quickMoved = false;
+quickHandle?.addEventListener("pointerdown", (e) => {
+  const r = floatQuick.getBoundingClientRect();
+  quickDragging = true; quickMoved = false;
+  quickStartX = e.clientX; quickStartY = e.clientY;
+  quickOrigL = r.left; quickOrigT = r.top;
+  floatQuick.style.bottom = "auto"; floatQuick.style.right = "auto";
+  floatQuick.style.left = `${r.left}px`; floatQuick.style.top = `${r.top}px`;
+  quickHandle.setPointerCapture?.(e.pointerId);
+});
+
+window.addEventListener("pointermove", (e) => {
+  if (!quickDragging) return;
+  const dx = e.clientX - quickStartX, dy = e.clientY - quickStartY;
+  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) quickMoved = true;
+  if (quickMoved) {
+    const [nl, nt] = clampQuickPos(quickOrigL + dx, quickOrigT + dy);
+    floatQuick.style.left = `${nl}px`; floatQuick.style.top = `${nt}px`;
+  }
+});
+
+window.addEventListener("pointercancel", () => { quickDragging = false; });
+window.addEventListener("pointerup", (e) => {
+  if (!quickDragging) return;
+  quickDragging = false;
+  if (quickMoved) {
+    try {
+      localStorage.setItem("ntm_quick_pos", JSON.stringify({
+        left: parseFloat(floatQuick.style.left) || 16,
+        top: parseFloat(floatQuick.style.top) || 120
+      }));
+    } catch (_) {}
+  } else if (floatQuick.classList.contains("collapsed")) {
+    e.stopPropagation();
+    setQuickCollapsed(false);
+    haptic(6);
+  }
+});
+
+document.addEventListener("pointerdown", (e) => {
+  if (!floatQuick.classList.contains("collapsed") && !floatQuick.contains(e.target)) {
+    setQuickCollapsed(true);
+  }
+});
+
+try {
+  const savedQuickPos = JSON.parse(localStorage.getItem("ntm_quick_pos") || "null");
+  if (savedQuickPos && Number.isFinite(savedQuickPos.left) && Number.isFinite(savedQuickPos.top)) {
+    floatQuick.style.bottom = "auto"; floatQuick.style.right = "auto";
+    const [nl, nt] = clampQuickPos(savedQuickPos.left, savedQuickPos.top);
+    floatQuick.style.left = `${nl}px`; floatQuick.style.top = `${nt}px`;
+  }
+} catch (_) {}
+
+try {
+  const savedPos = JSON.parse(localStorage.getItem("ntm_dpad_pos") || "null");
+  if (savedPos && Number.isFinite(savedPos.left) && Number.isFinite(savedPos.top)) {
+    floatDpad.style.bottom = "auto"; floatDpad.style.right = "auto";
+    const [nl, nt] = clampDpadPos(savedPos.left, savedPos.top);
+    floatDpad.style.left = `${nl}px`; floatDpad.style.top = `${nt}px`;
+  }
+} catch (_) {}
+window.addEventListener("resize", () => {
+  if (floatDpad.style.top) {
+    const [nl, nt] = clampDpadPos(parseFloat(floatDpad.style.left) || 16, parseFloat(floatDpad.style.top) || 120);
+    floatDpad.style.left = `${nl}px`; floatDpad.style.top = `${nt}px`;
+  }
+});
+function requireThemeForDpad() {
+  if (!sim.pkg) { showToast("请先导入 .ntm 主题文件", "warn"); return false; }
+  return true;
+}
+const SET_CAT_LABELS = ["车辆控制", "显示与声音", "主题与动效", "设备信息"];
+function handleDpadMoveDock(dir) {
+  state.dockCursor = (state.dockCursor + dir + 6) % 6;
+  state.menuPopT = 1.45;
+  if (state.modalProg !== null) {
+    const mp = DOCK_TO_MODAL[state.dockCursor];
+    if (sim.pkg.progs.has(mp)) { state.modalProg = mp; state.cardAnim = 0.05; }
+  }
+  showCanvasHud(`Dock · ${DOCK_LABELS[state.dockCursor]}`);
+}
+
+// ↑（MiOS 滚轮上）：待机禁用；设置切分类/上一项；消息切上一条；主界面切上一个菜单
+document.getElementById("dpadUp")?.addEventListener("click", () => {
+  if (!requireThemeForDpad()) return;
+  if (state.chargeMode === "standby") { showCanvasHud("待机充电中，滚轮已禁用"); return; }
+  if (state.modalProg === 9) {
+    if (sim.setFocus === 0) { sim.setCat = (sim.setCat + 3) % 4; showCanvasHud(`设置分类 · ${SET_CAT_LABELS[sim.setCat]}`); }
+    else { sim.setRow = Math.max(0, sim.setRow - 1); showCanvasHud(`设置项 ${sim.setRow + 1}/20`); }
+  } else if (state.modalProg === 6) {
+    sim.msgSel = (sim.msgSel + 4) % 5;
+    showCanvasHud(`消息 · 第 ${sim.msgSel + 1} 条`);
+  } else {
+    handleDpadMoveDock(-1);
+  }
+  haptic(8); syncUI();
+});
+
+// ↓（MiOS 滚轮下）：待机禁用；设置切分类/下一项；消息切下一条；主界面切下一个菜单
+document.getElementById("dpadDown")?.addEventListener("click", () => {
+  if (!requireThemeForDpad()) return;
+  if (state.chargeMode === "standby") { showCanvasHud("待机充电中，滚轮已禁用"); return; }
+  if (state.modalProg === 9) {
+    if (sim.setFocus === 0) { sim.setCat = (sim.setCat + 1) % 4; showCanvasHud(`设置分类 · ${SET_CAT_LABELS[sim.setCat]}`); }
+    else { sim.setRow = Math.min(19, sim.setRow + 1); showCanvasHud(`设置项 ${sim.setRow + 1}/20`); }
+  } else if (state.modalProg === 6) {
+    sim.msgSel = (sim.msgSel + 1) % 5;
+    showCanvasHud(`消息 · 第 ${sim.msgSel + 1} 条`);
+  } else {
+    handleDpadMoveDock(1);
+  }
+  haptic(8); syncUI();
+});
+
+// ←：纯菜单模式（主界面/卡片切上一个 Dock；设置返回分类）
+document.getElementById("dpadLeft")?.addEventListener("click", () => {
+  if (!requireThemeForDpad()) return;
+  if (state.chargeMode === "standby") { showCanvasHud("待机充电中"); return; }
+  if (state.modalProg === 9) {
+    sim.setFocus = 0; sim.setEdit = 0;
+    showCanvasHud(`返回分类 · ${SET_CAT_LABELS[sim.setCat]}`);
+  } else {
+    handleDpadMoveDock(-1);
+  }
+  haptic(8); syncUI();
+});
+
+// →：纯菜单模式（主界面/卡片切下一个 Dock；设置进入列表）
+document.getElementById("dpadRight")?.addEventListener("click", () => {
+  if (!requireThemeForDpad()) return;
+  if (state.chargeMode === "standby") { showCanvasHud("待机充电中"); return; }
+  if (state.modalProg === 9) {
+    sim.setFocus = 1;
+    showCanvasHud(`进入列表 · ${SET_CAT_LABELS[sim.setCat]}`);
+  } else {
+    handleDpadMoveDock(1);
+  }
+  haptic(8); syncUI();
+});
+
+// 确认：主界面打开当前 Dock 卡片 / 消息清除当前消息 / 设置进入或切换开关
+document.getElementById("dpadOk")?.addEventListener("click", () => {
+  if (!requireThemeForDpad()) return;
+  if (state.chargeMode === "standby") { showCanvasHud("待机充电中，按 C 退出"); return; }
+  const mp = DOCK_TO_MODAL[state.dockCursor];
+  if (state.modalProg === 9) {
+    if (sim.setFocus === 0) {
+      sim.setFocus = 1;
+      showCanvasHud(`进入列表 · ${SET_CAT_LABELS[sim.setCat]}`);
+    } else {
+      const idx = clamp(sim.setRow, 0, 19);
+      sim.setVals[idx] = sim.setVals[idx] ? 0 : 1;
+      showCanvasHud(`设置项 ${idx + 1}：${sim.setVals[idx] ? "开启" : "关闭"}`);
+    }
+  } else if (state.modalProg === 6) {
+    if (!sim.msgVisible) {
+      sim.msgVisible = 0b01001;
+      sim.msgSel = 0;
+      showCanvasHud("已恢复演示消息");
+    } else {
+      const selBit = 1 << clamp(sim.msgSel, 0, 4);
+      if (sim.msgVisible & selBit) {
+        sim.msgVisible &= ~selBit;
+      } else {
+        // Clear the lowest set visible bit if cursor points to an empty slot
+        sim.msgVisible &= (sim.msgVisible - 1);
+      }
+      showCanvasHud(sim.msgVisible ? "已清除当前消息" : "消息已全部清空");
+    }
+  } else if (state.modalProg !== null) {
+    state.modalProg = null;
+    showCanvasHud("返回驾驶舱");
+  } else if (sim.pkg.progs.has(mp)) {
+    state.modalProg = mp; state.cardAnim = 0.05;
+    if (mp === 9) { sim.setFocus = 0; sim.setEdit = 0; }
+    showCanvasHud(`打开 · ${DOCK_LABELS[state.dockCursor]}`);
+  } else {
+    showCanvasHud("当前主题未实现该卡片");
+  }
+  haptic(10); syncUI();
+});
+
+// 返回：设置（编辑→分类→退出） / 关闭弹窗或卡片回驾驶舱
+document.getElementById("dpadBack")?.addEventListener("click", () => {
+  if (!requireThemeForDpad()) return;
+  if (state.modalProg === 9 && sim.setEdit) {
+    sim.setEdit = 0;
+    showCanvasHud("退出编辑");
+  } else if (state.modalProg === 9 && sim.setFocus === 1) {
+    sim.setFocus = 0;
+    showCanvasHud(`返回分类 · ${SET_CAT_LABELS[sim.setCat]}`);
+  } else if (state.modalProg !== null) {
+    state.modalProg = null;
+    showCanvasHud("返回驾驶舱");
+  } else if (sim.popupPresetIdx > 0) {
+    sim.popupPresetIdx = 0;
+    showCanvasHud("关闭弹窗");
+  } else {
+    state.menuPopT = 0;
+    showCanvasHud("已在主界面");
+  }
+  haptic(8); syncUI();
+});
+
 // Start empty — requires user to import a .ntm theme file
 resetInspectorEmpty();
-updateSliderFills();
+syncUI();
 requestAnimationFrame(tick);
 })();
 </script>
